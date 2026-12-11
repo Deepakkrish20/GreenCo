@@ -7,9 +7,16 @@ import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/config/site';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
+const PORTAL_LINKS = [
+  { label: 'GreenCo Assessment Portal', href: EXTERNAL_PORTALS.PORTAL_LOGIN },
+  { label: 'GreenCo E-Learning', href: EXTERNAL_PORTALS.ELEARNING },
+  { label: 'Environmental Best Practices Award', href: EXTERNAL_PORTALS.ENV_AWARD },
+  { label: 'CII GreenCo Summit 2026', href: EXTERNAL_PORTALS.GREENCO_SUMMIT },
+];
+
 /**
- * Complete institutional footer preserving GreenCo navigation, official portals,
- * verified CII-Sohrabji Godrej GBC key contacts, and social links.
+ * Complete institutional footer featuring an atmospheric forest-green curved-wave backdrop,
+ * frosted glass query tray containing 4 department contact cards, and scroll-to-top control.
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -24,9 +31,36 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-surface-dark-border bg-[#0B1710] pb-10 pt-16 text-surface-on-dark">
-      <Container size="wide" className="space-y-12">
-        {/* Top Row: Brand Crest + Navigation + Portals */}
+    <footer className="relative overflow-hidden border-t border-white/10 bg-gradient-to-br from-[#163022] via-[#1B3A28] to-[#0E2016] pb-10 pt-16 text-white">
+      {/* Atmospheric Layered Silk Wave Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#2B5E40]/35 blur-3xl" />
+        <div className="absolute right-0 top-10 h-80 w-96 rounded-full bg-[#245338]/30 blur-3xl" />
+        <svg
+          viewBox="0 0 1440 540"
+          preserveAspectRatio="none"
+          className="h-full w-full opacity-90"
+        >
+          <path
+            d="M0,110 C280,220 620,-20 1040,120 C1240,186 1360,90 1440,55 L1440,540 L0,540 Z"
+            fill="#142C1F"
+            fillOpacity="0.45"
+          />
+          <path
+            d="M0,330 C320,170 760,440 1160,250 C1300,185 1390,210 1440,245 L1440,540 L0,540 Z"
+            fill="#1D422C"
+            fillOpacity="0.38"
+          />
+          <path
+            d="M0,455 C420,365 860,515 1440,395 L1440,540 L0,540 Z"
+            fill="#0B1911"
+            fillOpacity="0.6"
+          />
+        </svg>
+      </div>
+
+      <Container size="wide" className="relative z-10 space-y-12">
+        {/* Top Row: Brand Crest + Navigation + Official Portals */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-5">
             <Link
@@ -51,11 +85,11 @@ export function Footer() {
               />
             </Link>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <p className="font-display text-lg font-bold tracking-tight text-white">
                 {siteConfig.fullName}
               </p>
-              <p className="max-w-md text-sm leading-relaxed text-surface-on-dark-muted">
+              <p className="max-w-md text-sm leading-relaxed text-white/75">
                 An initiative of CII — Sohrabji Godrej Green Business Centre supporting industrial
                 resource efficiency, environmental stewardship, and net-zero transitions since 2011.
               </p>
@@ -69,7 +103,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-surface-dark-border bg-surface-dark-elevated px-3.5 py-1.5 text-xs font-medium text-surface-on-dark-muted transition-colors duration-fast hover:border-brand-accent/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/25 px-3.5 py-1.5 text-xs font-medium text-white/80 backdrop-blur-md transition-all duration-fast hover:border-[#4ADE80]/50 hover:bg-black/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
                 >
                   <span>{social.label}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -78,8 +112,8 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer Navigation" className="space-y-3 lg:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          <nav aria-label="Footer Navigation" className="space-y-4 lg:col-span-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
               Navigation
             </p>
             <ul className="space-y-2.5">
@@ -87,7 +121,7 @@ export function Footer() {
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className="text-sm text-surface-on-dark-muted transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                    className="text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
                   >
                     {item.label}
                   </Link>
@@ -96,68 +130,37 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="space-y-3 lg:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          <div className="space-y-4 lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
               Official Portals & Summits
             </p>
             <ul className="space-y-2.5">
-              <li>
-                <a
-                  href={EXTERNAL_PORTALS.PORTAL_LOGIN}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-surface-on-dark-muted transition-colors duration-fast hover:text-white"
-                >
-                  GreenCo Assessment Portal
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={EXTERNAL_PORTALS.ELEARNING}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-surface-on-dark-muted transition-colors duration-fast hover:text-white"
-                >
-                  GreenCo E-Learning
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={EXTERNAL_PORTALS.ENV_AWARD}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-surface-on-dark-muted transition-colors duration-fast hover:text-white"
-                >
-                  Environmental Best Practices Award
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://greenco.in/grncosummit/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-surface-on-dark-muted transition-colors duration-fast hover:text-white"
-                >
-                  CII GreenCo Summit 2026
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
+              {PORTAL_LINKS.map((portal) => (
+                <li key={portal.href}>
+                  <a
+                    href={portal.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                  >
+                    <span>{portal.label}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Middle Row: Verified CII-Sohrabji Godrej GBC Key Contacts */}
-        <div className="border-t border-surface-dark-border pt-10">
+        {/* Middle Row: Frosted Translucent Glass Tray for Verified Key Contacts */}
+        <div className="rounded-[1.75rem] border border-white/15 bg-[#12261A]/55 p-6 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-7">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80]">
               For Queries — CII-Sohrabji Godrej Green Business Centre
             </p>
             <Link
               to={ROUTES.CONTACT}
-              className="text-xs font-semibold text-white/85 underline decoration-brand-accent/50 underline-offset-4 transition-colors hover:text-brand-accent"
+              className="text-xs font-medium text-white/80 transition-colors hover:text-[#4ADE80] hover:underline hover:underline-offset-4"
             >
               Visit Contact Desk
             </Link>
@@ -167,28 +170,28 @@ export function Footer() {
             {siteConfig.contacts.map((person) => (
               <div
                 key={person.email}
-                className="group wave-hover-card relative overflow-hidden rounded-2xl border border-surface-dark-border bg-surface-dark-elevated p-4 transition-colors hover:border-brand-accent/35"
+                className="group wave-hover-card relative overflow-hidden rounded-2xl border border-white/10 bg-[#0D1E14]/65 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4ADE80]/40"
               >
                 <WaveHoverLayer tone="dark" />
-                <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-accent">
+                <span className="block text-[10.5px] font-bold uppercase tracking-wider text-[#4ADE80]">
                   {person.area}
                 </span>
                 <p className="mt-1.5 font-display text-sm font-bold text-white">{person.name}</p>
-                <p className="text-xs text-surface-on-dark-muted">{person.role}</p>
+                <p className="text-xs text-white/70">{person.role}</p>
 
-                <div className="mt-3 space-y-1.5 border-t border-surface-dark-border pt-3 text-xs">
+                <div className="mt-4 space-y-2 border-t border-white/10 pt-3.5 text-xs">
                   <a
                     href={`mailto:${person.email}`}
-                    className="flex items-center gap-2 text-surface-on-dark-muted transition-colors hover:text-white"
+                    className="flex items-center gap-2 text-white/80 transition-colors hover:text-white"
                   >
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-brand-accent" aria-hidden="true" />
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
                     <span className="truncate">{person.email}</span>
                   </a>
                   <a
                     href={`tel:${person.phone.replace(/[^+\d]/g, '')}`}
-                    className="flex items-center gap-2 text-surface-on-dark-muted transition-colors hover:text-white"
+                    className="flex items-center gap-2 text-white/80 transition-colors hover:text-white"
                   >
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-brand-accent" aria-hidden="true" />
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" aria-hidden="true" />
                     <span>{person.phone}</span>
                   </a>
                 </div>
@@ -198,18 +201,18 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright & Back to Top Bar */}
-        <div className="flex flex-col gap-3 border-t border-surface-dark-border pt-6 text-xs text-surface-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} {siteConfig.organization}. All rights reserved.
           </p>
 
-          <div className="flex items-center justify-between gap-6 sm:justify-end">
+          <div className="flex items-center justify-between gap-5 sm:justify-end">
             <span>{siteConfig.address}</span>
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Scroll back to top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-surface-dark-border bg-surface-dark-elevated px-3 py-1 text-xs font-medium text-white transition-colors hover:border-brand-accent/50 hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/25 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-[#4ADE80]/50 hover:text-[#4ADE80] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
             >
               <span>Top</span>
               <ArrowUp className="h-3 w-3" aria-hidden="true" />
