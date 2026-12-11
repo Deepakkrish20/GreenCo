@@ -24,6 +24,28 @@ export const HERO_DATA = {
     poster: '/images/hero-sustainable-facility.jpg',
     title: 'GreenCo Rating System Overview',
     href: `${ROUTES.RESOURCES}#videos`,
+    reel: [
+      {
+        id: 'solar',
+        src: '/media/greenco-hero.mp4',
+        label: 'Renewable Solar Energy',
+      },
+      {
+        id: 'industry',
+        src: '/media/greenco-industry.mp4',
+        label: 'Clean Industrial Facilities',
+      },
+      {
+        id: 'wind',
+        src: '/media/greenco-wind.mp4',
+        label: 'Zero-Carbon Wind Power',
+      },
+      {
+        id: 'forest',
+        src: '/media/greenco-forest.mp4',
+        label: 'Green Ecology & Biodiversity',
+      },
+    ],
   },
   announcements: [
     {
@@ -547,7 +569,7 @@ export const HOME_RESOURCES_LINKS = [
   {
     label: 'GreenCo Case Studies',
     description: 'Verified industry journeys across cement, aviation, FMCG & IT.',
-    to: `${ROUTES.RESOURCES}#publications`,
+    to: `${ROUTES.RESOURCES}#case-studies`,
   },
   {
     label: 'CII Certified GreenCo Facilitators',

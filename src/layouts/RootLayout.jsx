@@ -8,21 +8,44 @@ import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
 /**
  * Root application layout wrapping scroll progress indicator, shared navigation,
- * main landmark, and footer.
+ * main landmark, and footer. Retries hash anchor resolution briefly so lazy-loaded
+ * route chunks scroll accurately to the target section.
  */
 export function RootLayout() {
   const { pathname, hash } = useLocation();
   const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
-    if (hash) {
+    if (!hash) {
+      scrollTo(0, { immediate: true });
+      return undefined;
+    }
+
+    let cancelled = false;
+    let attempts = 0;
+    const maxAttempts = 16;
+
+    const attemptHashScroll = () => {
+      if (cancelled) return;
       const targetEl = document.querySelector(hash);
       if (targetEl) {
         scrollTo(hash, { offset: -80 });
         return;
       }
-    }
-    scrollTo(0, { immediate: true });
+
+      attempts += 1;
+      if (attempts < maxAttempts) {
+        window.setTimeout(() => window.requestAnimationFrame(attemptHashScroll), 50);
+      } else {
+        scrollTo(0, { immediate: true });
+      }
+    };
+
+    window.requestAnimationFrame(attemptHashScroll);
+
+    return () => {
+      cancelled = true;
+    };
   }, [pathname, hash, scrollTo]);
 
   return (

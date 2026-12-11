@@ -59,7 +59,7 @@ export function CertificationsAndServicesSection() {
               return (
                 <Reveal key={cert.title} delay={idx * 0.06}>
                   <Link
-                    to={ROUTES.RATING}
+                    to={`${ROUTES.RATING}#certifications`}
                     data-cert-wave-card
                     className="group relative block overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#14532D]/40 hover:shadow-[0_24px_55px_-22px_rgba(20,83,45,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
@@ -159,11 +159,20 @@ export function CertificationsAndServicesSection() {
           <StaggerGroup className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {CERTIFICATIONS_AND_SERVICES_DATA.services.map((service) => (
               <StaggerItem key={service.code}>
-                <div className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+                <Link
+                  to={`${ROUTES.CONTACT}?service=${encodeURIComponent(service.title)}`}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
                   <div>
-                    <span className="font-mono text-xs font-bold tracking-widest text-primary">
-                      {service.code}
-                    </span>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold tracking-widest text-primary">
+                        {service.code}
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-foreground-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest"
+                        aria-hidden="true"
+                      />
+                    </div>
                     <h3 className="mt-2 font-display text-lg font-bold text-forest transition-colors group-hover:text-primary">
                       {service.title}
                     </h3>
@@ -171,7 +180,14 @@ export function CertificationsAndServicesSection() {
                       {service.summary}
                     </p>
                   </div>
-                </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                    <span>Request Advisory</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-fast group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
               </StaggerItem>
             ))}
           </StaggerGroup>

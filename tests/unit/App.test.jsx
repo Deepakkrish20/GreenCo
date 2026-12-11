@@ -90,6 +90,43 @@ describe('Application Routing & Homepage Hero Experience', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders dedicated Rating, Companies, Resources, Events, and Contact internal pages', async () => {
+    renderWithRoute('/rating');
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Holistic 1,000-Point Environmental Framework\./i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/6-Stage GreenCo Certification Process/i)).toBeInTheDocument();
+
+    renderWithRoute('/companies');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /GreenCo Rated Companies Directory/i })
+    ).toBeInTheDocument();
+
+    renderWithRoute('/resources');
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Guides, Publications & Accredited Experts\./i,
+      })
+    ).toBeInTheDocument();
+
+    renderWithRoute('/events');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /2026 National GreenCo Calendar\./i })
+    ).toBeInTheDocument();
+
+    renderWithRoute('/contact');
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /Connect With the GreenCo Technical Desk\./i,
+      })
+    ).toBeInTheDocument();
+  });
+
   it('renders the 404 NotFound route for unknown paths', async () => {
     renderWithRoute('/non-existent-route');
     expect(

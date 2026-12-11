@@ -45,9 +45,20 @@ function HeroMetricTile({ metric }) {
 export function HeroSection() {
   const pinStageRef = useRef(null);
   const [activeAnnouncementIdx, setActiveAnnouncementIdx] = useState(0);
+  const [activeSceneIdx, setActiveSceneIdx] = useState(0);
 
   const announcements = HERO_DATA.announcements;
   const activeAnnouncement = announcements[activeAnnouncementIdx];
+  const reelScenes = HERO_DATA.video.reel;
+  const activeScene = reelScenes[activeSceneIdx];
+
+  // Auto-cycle the 4 real-world GreenCo sustainability video frames seamlessly
+  useEffect(() => {
+    const reelTimer = window.setInterval(() => {
+      setActiveSceneIdx((prev) => (prev + 1) % reelScenes.length);
+    }, 4500);
+    return () => window.clearInterval(reelTimer);
+  }, [reelScenes.length]);
 
   // Auto-cycle the 3 official https://greenco.in/index.php announcements subtly
   useEffect(() => {
@@ -229,25 +240,34 @@ export function HeroSection() {
           data-hero-media-frame
           className="absolute inset-0 m-auto h-full w-full overflow-hidden bg-[#0E1B12]"
         >
-          <div data-hero-video-layer className="h-full w-full will-change-transform">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={HERO_DATA.video.poster}
-              aria-label="GreenCo Rating System environmental impact highlight reel"
-              className="h-full w-full object-cover object-center"
-            >
-              <source src={HERO_DATA.video.src} type="video/mp4" />
-            </video>
+          <div data-hero-video-layer className="relative h-full w-full will-change-transform">
+            {reelScenes.map((scene, idx) => {
+              const isActive = idx === activeSceneIdx;
+              return (
+                <video
+                  key={scene.id}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload={idx === 0 ? 'auto' : 'metadata'}
+                  poster={idx === 0 ? HERO_DATA.video.poster : undefined}
+                  aria-label={scene.label}
+                  className={cn(
+                    'absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out',
+                    isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+                  )}
+                >
+                  <source src={scene.src} type="video/mp4" />
+                </video>
+              );
+            })}
           </div>
 
-          {/* Balanced natural vignette for editorial contrast */}
+          {/* Balanced natural botanical vignette for crisp text contrast over sunlit horizon */}
           <div
             data-hero-scrim
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09140D]/60 via-[#0C1911]/40 to-[#09140D]/70"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09150E]/70 via-[#0B1A12]/50 to-[#09150E]/75"
             aria-hidden="true"
           />
         </div>
@@ -316,12 +336,13 @@ export function HeroSection() {
             data-hero-enter
             className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end"
           >
-            {/* Bottom-left Mini Video Overview Link */}
-            <Link
-              to={HERO_DATA.video.href}
-              className="group hidden items-center gap-3 rounded-xl border border-white/25 bg-black/45 p-2 pr-4 text-left backdrop-blur-md transition-all duration-fast hover:border-white/50 hover:bg-black/60 md:inline-flex"
-            >
-              <div className="relative h-14 w-24 overflow-hidden rounded-lg">
+            {/* Bottom-left Interactive 4-Frame Reel Widget + Video Archive Link */}
+            <div className="hidden items-center gap-3 rounded-xl border border-white/25 bg-black/50 p-2.5 pr-4 text-left backdrop-blur-md md:inline-flex">
+              <Link
+                to={HERO_DATA.video.href}
+                aria-label="Open GreenCo Video Archive"
+                className="group relative h-14 w-24 shrink-0 overflow-hidden rounded-lg"
+              >
                 <img
                   src={HERO_DATA.video.poster}
                   alt="GreenCo facility aerial preview"
@@ -335,16 +356,42 @@ export function HeroSection() {
                     <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   </span>
                 </span>
-              </div>
-              <div>
-                <span className="block text-[11px] font-medium uppercase tracking-wider text-[#4ADE80]">
-                  Video Archive
+              </Link>
+
+              <div className="min-w-[165px]">
+                <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wider text-[#4ADE80]">
+                  <span>
+                    Scene 0{activeSceneIdx + 1} / 0{reelScenes.length}
+                  </span>
+                  <Link to={HERO_DATA.video.href} className="text-white/75 hover:text-white">
+                    Archive →
+                  </Link>
+                </div>
+                <span className="mt-0.5 block truncate text-xs font-semibold text-white">
+                  {activeScene.label}
                 </span>
-                <span className="mt-0.5 block text-xs font-semibold text-white">
-                  {HERO_DATA.video.title}
-                </span>
+                <div
+                  role="tablist"
+                  aria-label="Hero sustainability scenes"
+                  className="mt-2 flex items-center gap-1.5"
+                >
+                  {reelScenes.map((scene, idx) => (
+                    <button
+                      key={scene.id}
+                      type="button"
+                      role="tab"
+                      aria-label={`Play ${scene.label}`}
+                      aria-selected={idx === activeSceneIdx}
+                      onClick={() => setActiveSceneIdx(idx)}
+                      className={cn(
+                        'h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white',
+                        idx === activeSceneIdx ? 'w-7 bg-[#4ADE80]' : 'w-3 bg-white/35 hover:bg-white/65'
+                      )}
+                    />
+                  ))}
+                </div>
               </div>
-            </Link>
+            </div>
 
             {/* Center Circular Scroll Ring */}
             <div
