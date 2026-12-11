@@ -29,6 +29,13 @@
   }
 }
 
+@layer components {
+  .wave-hover-card > :not([data-wave-layer]) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 /* Reduced-motion accessibility safeguard */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -18,6 +18,7 @@ import { Reveal } from '@/components/animations/Reveal';
 import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
@@ -106,8 +107,9 @@ export default function ResourcesPage() {
                 href={guide.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-surface-natural p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-forest/40 hover:bg-white hover:shadow-md"
+                className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-forest/40 hover:bg-white hover:shadow-md"
               >
+                <WaveHoverLayer />
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="mint">{guide.format}</Badge>
@@ -151,8 +153,9 @@ export default function ResourcesPage() {
                 href={pub.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-5 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-5 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
+                <WaveHoverLayer />
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
@@ -212,8 +215,9 @@ export default function ResourcesPage() {
                 href={cs.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-3 rounded-2xl border border-border bg-surface-natural p-4 transition-colors hover:border-primary/40 hover:bg-white"
+                className="group wave-hover-card relative flex items-start gap-3 overflow-hidden rounded-2xl border border-border bg-surface-natural p-4 transition-colors hover:border-primary/40 hover:bg-white"
               >
+                <WaveHoverLayer />
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-forest shadow-xs group-hover:bg-forest group-hover:text-white">
                   <FileText className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -282,8 +286,9 @@ export default function ResourcesPage() {
             {RESOURCES_PAGE_DATA.facilitatorRules.map((rule) => (
               <div
                 key={rule}
-                className="flex items-start gap-2.5 rounded-2xl border border-border bg-white p-4 text-xs leading-relaxed text-foreground-secondary"
+                className="group wave-hover-card relative flex items-start gap-2.5 overflow-hidden rounded-2xl border border-border bg-white p-4 text-xs leading-relaxed text-foreground-secondary"
               >
+                <WaveHoverLayer />
                 <CheckCircle2
                   className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                   aria-hidden="true"
@@ -382,8 +387,9 @@ export default function ResourcesPage() {
                   href={video.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group overflow-hidden rounded-2xl border border-border bg-surface-natural transition-all hover:-translate-y-0.5 hover:border-forest/40 hover:bg-white hover:shadow-md"
+                  className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-surface-natural transition-all hover:-translate-y-0.5 hover:border-forest/40 hover:bg-white hover:shadow-md"
                 >
+                  <WaveHoverLayer />
                   <div className="relative aspect-video overflow-hidden bg-[#12261A]">
                     <img
                       src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
@@ -426,8 +432,9 @@ export default function ResourcesPage() {
                   href={article.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-2xl border border-border bg-surface-natural p-5 transition-colors hover:border-primary/40 hover:bg-white"
+                  className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-5 transition-colors hover:border-primary/40 hover:bg-white"
                 >
+                  <WaveHoverLayer />
                   <div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
                       <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />

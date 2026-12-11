@@ -7,6 +7,7 @@ import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup'
 import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
@@ -63,8 +64,9 @@ export default function AboutPage() {
                 {ciiOverview.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-2xl border border-border bg-surface-natural p-5"
+                    className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-surface-natural p-5"
                   >
+                    <WaveHoverLayer />
                     <div className="font-display text-2xl font-bold text-forest">
                       {metric.value}
                     </div>
@@ -75,7 +77,8 @@ export default function AboutPage() {
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-border bg-white p-6 shadow-xs">
+              <div className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-xs">
+                <WaveHoverLayer />
                 <span className="text-[11px] font-bold uppercase tracking-widest text-primary">
                   CII National Headquarters
                 </span>
@@ -129,7 +132,8 @@ export default function AboutPage() {
           <StaggerGroup className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {gbcSection.highlights.map((item) => (
               <StaggerItem key={item.title}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-xs">
+                <div className="group wave-hover-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-xs">
+                  <WaveHoverLayer />
                   <div>
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-mist text-forest">
                       <Building2 className="h-5 w-5" aria-hidden="true" />
@@ -150,8 +154,9 @@ export default function AboutPage() {
             {ABOUT_GREENCO_DATA.pillars.map((pillar) => (
               <div
                 key={pillar.key}
-                className="rounded-2xl border border-border bg-white p-6 transition-shadow hover:shadow-md"
+                className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-white p-6 transition-shadow hover:shadow-md"
               >
+                <WaveHoverLayer />
                 <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-primary">
                   {pillar.label}
                 </span>
@@ -197,7 +202,8 @@ export default function AboutPage() {
             </Reveal>
           </div>
 
-          <div className="rounded-2xl border border-primary/20 bg-surface-natural p-6">
+          <div className="group wave-hover-card relative overflow-hidden rounded-2xl border border-primary/20 bg-surface-natural p-6">
+            <WaveHoverLayer />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
@@ -230,8 +236,9 @@ export default function AboutPage() {
             {careers.contacts.map((member) => (
               <div
                 key={member.email}
-                className="rounded-2xl border border-border bg-white p-5 shadow-xs"
+                className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-xs"
               >
+                <WaveHoverLayer />
                 <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
                   {member.area}
                 </span>

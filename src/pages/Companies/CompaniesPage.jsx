@@ -7,6 +7,7 @@ import { Reveal } from '@/components/animations/Reveal';
 import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
@@ -97,8 +98,9 @@ export default function CompaniesPage() {
             {RECENT_RATED_COMPANIES.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-4 rounded-2xl border border-border bg-surface-natural p-4"
+                className="group wave-hover-card relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-surface-natural p-4"
               >
+                <WaveHoverLayer />
                 <img
                   src={item.image}
                   alt={item.company}
@@ -286,8 +288,9 @@ export default function CompaniesPage() {
                 {COMPANIES_PAGE_DATA.forums.stats.map((st) => (
                   <div
                     key={st.label}
-                    className="rounded-2xl border border-border bg-surface-natural p-4 text-center"
+                    className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-surface-natural p-4 text-center"
                   >
+                    <WaveHoverLayer />
                     <div className="font-display text-xl font-bold text-forest sm:text-2xl">
                       {st.value}
                     </div>
@@ -298,7 +301,8 @@ export default function CompaniesPage() {
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-border bg-[#12261A] p-6 text-white">
+              <div className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-[#12261A] p-6 text-white">
+                <WaveHoverLayer tone="dark" />
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4ADE80]">
                   <Users className="h-4 w-4" aria-hidden="true" />
                   <span>Forum Secretariat Contact</span>

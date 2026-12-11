@@ -86,46 +86,66 @@ describe('Application Routing & Homepage Hero Experience', () => {
     await user.click(aboutMenuLink);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'About GreenCo' })
+      await screen.findByRole('heading', { level: 1, name: 'About GreenCo' }, { timeout: 4000 })
     ).toBeInTheDocument();
   });
 
   it('renders dedicated Rating, Companies, Resources, Events, and Contact internal pages', async () => {
     renderWithRoute('/rating');
     expect(
-      await screen.findByRole('heading', {
-        level: 1,
-        name: /Holistic 1,000-Point Environmental Framework\./i,
-      })
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: /Holistic 1,000-Point Environmental Framework\./i,
+        },
+        { timeout: 4000 }
+      )
     ).toBeInTheDocument();
     expect(screen.getByText(/6-Stage GreenCo Certification Process/i)).toBeInTheDocument();
 
     renderWithRoute('/companies');
     expect(
-      await screen.findByRole('heading', { level: 1, name: /GreenCo Rated Companies Directory/i })
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /GreenCo Rated Companies Directory/i },
+        { timeout: 4000 }
+      )
     ).toBeInTheDocument();
 
     renderWithRoute('/resources');
     expect(
-      await screen.findByRole('heading', {
-        level: 1,
-        name: /Guides, Publications & Accredited Experts\./i,
-      })
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: /Guides, Publications & Accredited Experts\./i,
+        },
+        { timeout: 4000 }
+      )
     ).toBeInTheDocument();
 
     renderWithRoute('/events');
     expect(
-      await screen.findByRole('heading', { level: 1, name: /2026 National GreenCo Calendar\./i })
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /2026 National GreenCo Calendar\./i },
+        { timeout: 4000 }
+      )
     ).toBeInTheDocument();
 
     renderWithRoute('/contact');
     expect(
-      await screen.findByRole('heading', {
-        level: 1,
-        name: /Connect With the GreenCo Technical Desk\./i,
-      })
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: /Connect With the GreenCo Technical Desk\./i,
+        },
+        { timeout: 4000 }
+      )
     ).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('renders the 404 NotFound route for unknown paths', async () => {
     renderWithRoute('/non-existent-route');

@@ -7,6 +7,7 @@ import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup'
 import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
@@ -76,7 +77,8 @@ export default function RatingPage() {
           <StaggerGroup className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {RATING_FRAMEWORK_DATA.parameters.map((param, idx) => (
               <StaggerItem key={param.name}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface-natural p-5 transition-all hover:border-primary/40 hover:bg-white hover:shadow-sm">
+                <div className="group wave-hover-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-5 transition-all hover:border-primary/40 hover:bg-white hover:shadow-sm">
+                  <WaveHoverLayer />
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-primary">
@@ -126,8 +128,9 @@ export default function RatingPage() {
             {process.steps.map((stage) => (
               <div
                 key={stage.step}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-xs"
+                className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-xs"
               >
+                <WaveHoverLayer />
                 <div>
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-forest font-mono text-xs font-bold text-white">
                     {stage.step}
@@ -197,8 +200,9 @@ export default function RatingPage() {
             {CERTIFICATIONS_AND_SERVICES_DATA.certifications.map((cert) => (
               <div
                 key={cert.title}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-surface-natural p-6"
+                className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-6"
               >
+                <WaveHoverLayer />
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-3 py-1 text-[11px] font-bold text-[#14532D]">
                     <Award className="h-3.5 w-3.5" aria-hidden="true" />
@@ -239,8 +243,9 @@ export default function RatingPage() {
             {NATIONAL_SCORECARD_DATA.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="rounded-2xl border border-border bg-white p-5 shadow-xs"
+                className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-white p-5 shadow-xs"
               >
+                <WaveHoverLayer />
                 <span className="text-[11px] font-bold uppercase tracking-wider text-foreground-muted">
                   {metric.label}
                 </span>
@@ -254,7 +259,8 @@ export default function RatingPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="rounded-2xl border border-border bg-white p-6 sm:p-8 lg:col-span-7">
+            <div className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-white p-6 sm:p-8 lg:col-span-7">
+              <WaveHoverLayer />
               <h3 className="font-display text-xl font-bold text-forest">
                 Corporate & Operational Benefits
               </h3>
@@ -274,7 +280,8 @@ export default function RatingPage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-border bg-[#12261A] p-6 text-white sm:p-8 lg:col-span-5">
+            <div className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-[#12261A] p-6 text-white sm:p-8 lg:col-span-5">
+              <WaveHoverLayer tone="dark" />
               <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#4ADE80]">
                 New Disciplines
               </span>
@@ -323,7 +330,8 @@ export default function RatingPage() {
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* RSPCB Card */}
-            <div className="space-y-6 rounded-3xl border border-border bg-surface-natural p-6 sm:p-8 lg:col-span-7">
+            <div className="group wave-hover-card relative space-y-6 overflow-hidden rounded-3xl border border-border bg-surface-natural p-6 sm:p-8 lg:col-span-7">
+              <WaveHoverLayer />
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="h-5 w-5 text-forest" aria-hidden="true" />
                 <h3 className="font-display text-xl font-bold text-forest">
@@ -385,7 +393,8 @@ export default function RatingPage() {
             </div>
 
             {/* KSPCB MoU Card */}
-            <div className="flex flex-col justify-between space-y-6 rounded-3xl border border-border bg-[#12261A] p-6 text-white sm:p-8 lg:col-span-5">
+            <div className="group wave-hover-card relative flex flex-col justify-between space-y-6 overflow-hidden rounded-3xl border border-border bg-[#12261A] p-6 text-white sm:p-8 lg:col-span-5">
+              <WaveHoverLayer tone="dark" />
               <div className="space-y-4">
                 <span className="inline-block rounded-full border border-[#D3B67A]/40 bg-[#D3B67A]/15 px-3 py-1 text-[11px] font-bold text-[#F4E8C9]">
                   {statePrograms.kspcb.signedDate}

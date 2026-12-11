@@ -6,6 +6,7 @@ import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
 import { CONTACT_PAGE_DATA } from '@/data/contact';
@@ -88,7 +89,8 @@ export default function ContactPage() {
                 description="Institutional Centre of Excellence coordinating GreenCo Rating assessments, forums, and advisory engagements."
               />
 
-              <div className="space-y-4 rounded-3xl border border-border bg-[#12261A] p-6 text-white sm:p-7">
+              <div className="group wave-hover-card relative space-y-4 overflow-hidden rounded-3xl border border-border bg-[#12261A] p-6 text-white sm:p-7">
+                <WaveHoverLayer tone="dark" />
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />
                   <p className="text-sm leading-relaxed text-white/85">
@@ -284,8 +286,9 @@ export default function ContactPage() {
             {CONTACT_PAGE_DATA.departmentOfficers.map((officer) => (
               <div
                 key={`${officer.area}-${officer.email}`}
-                className="rounded-2xl border border-border bg-white p-6 shadow-xs"
+                className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-xs"
               >
+                <WaveHoverLayer />
                 <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
                   {officer.area}
                 </span>

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowRight, Compass, Eye, Flag, Target } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Reveal } from '@/components/animations/Reveal';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Button } from '@/components/ui/Button';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
@@ -41,7 +42,8 @@ function SecondaryStatItem({ item }) {
   const { elementRef, displayValue } = useCountUp(item.value, { duration: 1.3 });
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-white/80 px-4 py-3.5 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-sm">
+    <div className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border/80 bg-white/80 px-4 py-3.5 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-sm">
+      <WaveHoverLayer />
       <div
         ref={elementRef}
         className="font-display text-xl font-bold tracking-tight tabular-nums text-forest"

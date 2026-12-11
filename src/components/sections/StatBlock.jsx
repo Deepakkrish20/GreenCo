@@ -1,3 +1,4 @@
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { cn } from '@/utils/cn';
 
 /**
@@ -7,13 +8,14 @@ export function StatBlock({ value, label, helper, dark = false, className }) {
   return (
     <div
       className={cn(
-        'flex flex-col justify-between gap-1.5 rounded-xl border p-6',
+        'group wave-hover-card relative flex flex-col justify-between gap-1.5 overflow-hidden rounded-xl border p-6',
         dark
           ? 'border-surface-dark-border bg-surface-dark-elevated text-surface-on-dark'
           : 'border-border bg-card text-foreground',
         className
       )}
     >
+      <WaveHoverLayer tone={dark ? 'dark' : 'light'} />
       <div
         className={cn(
           'font-display text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl',

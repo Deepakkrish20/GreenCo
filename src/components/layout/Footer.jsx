@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUp, ExternalLink, Mail, Phone } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { EXTERNAL_PORTALS, PRIMARY_NAV_ITEMS } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/config/site';
@@ -166,8 +167,9 @@ export function Footer() {
             {siteConfig.contacts.map((person) => (
               <div
                 key={person.email}
-                className="rounded-2xl border border-surface-dark-border bg-surface-dark-elevated p-4 transition-colors hover:border-brand-accent/35"
+                className="group wave-hover-card relative overflow-hidden rounded-2xl border border-surface-dark-border bg-surface-dark-elevated p-4 transition-colors hover:border-brand-accent/35"
               >
+                <WaveHoverLayer tone="dark" />
                 <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand-accent">
                   {person.area}
                 </span>

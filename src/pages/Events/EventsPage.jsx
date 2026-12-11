@@ -6,6 +6,7 @@ import { Reveal } from '@/components/animations/Reveal';
 import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
@@ -59,10 +60,11 @@ export default function EventsPage() {
                 key={ev.id}
                 className={
                   ev.isFlagship
-                    ? 'rounded-3xl border border-[#143A24] bg-[#143A24] p-7 text-white shadow-xl sm:p-9'
-                    : 'rounded-3xl border border-border bg-surface-natural p-7 text-foreground sm:p-9'
+                    ? 'group wave-hover-card relative overflow-hidden rounded-3xl border border-[#143A24] bg-[#143A24] p-7 text-white shadow-xl sm:p-9'
+                    : 'group wave-hover-card relative overflow-hidden rounded-3xl border border-border bg-surface-natural p-7 text-foreground sm:p-9'
                 }
               >
+                <WaveHoverLayer tone={ev.isFlagship ? 'dark' : 'light'} />
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                   {/* Date Leaf */}
                   <div
@@ -170,8 +172,9 @@ export default function EventsPage() {
             {ongoingPrograms.map((item) => (
               <div
                 key={item.title}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-xs"
+                className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 shadow-xs"
               >
+                <WaveHoverLayer />
                 <div>
                   <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
                     {item.frequency}
@@ -210,8 +213,9 @@ export default function EventsPage() {
           {/* Secretariat Desk (#secretariat) */}
           <div
             id="secretariat"
-            className="flex flex-col justify-between gap-6 rounded-3xl border border-border bg-white p-6 sm:p-8 lg:flex-row lg:items-center"
+            className="group wave-hover-card relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl border border-border bg-white p-6 sm:p-8 lg:flex-row lg:items-center"
           >
+            <WaveHoverLayer />
             <div>
               <span className="text-[11px] font-bold uppercase tracking-widest text-primary">
                 Events & Sponsorship Secretariat

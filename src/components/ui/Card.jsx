@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { cn } from '@/utils/cn';
 
 const CARD_VARIANTS = {
@@ -11,17 +12,23 @@ const CARD_VARIANTS = {
     'border-border bg-card text-card-foreground shadow-xs transition-all duration-base ease-standard hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md',
 };
 
-export const Card = forwardRef(function Card({ variant = 'default', className, ...props }, ref) {
+export const Card = forwardRef(function Card(
+  { variant = 'default', className, children, ...props },
+  ref
+) {
   return (
     <div
       ref={ref}
       className={cn(
-        'rounded-xl border',
+        'group wave-hover-card relative overflow-hidden rounded-xl border',
         CARD_VARIANTS[variant] || CARD_VARIANTS.default,
         className
       )}
       {...props}
-    />
+    >
+      <WaveHoverLayer tone={variant === 'dark' ? 'dark' : 'light'} />
+      {children}
+    </div>
   );
 });
 

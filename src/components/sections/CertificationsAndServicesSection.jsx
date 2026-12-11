@@ -5,6 +5,7 @@ import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
 import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup';
 import { SectionHeading } from '@/components/sections/SectionHeading';
+import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { ROUTES } from '@/constants/routes';
 import { CERTIFICATIONS_AND_SERVICES_DATA } from '@/data/home';
 
@@ -161,8 +162,9 @@ export function CertificationsAndServicesSection() {
               <StaggerItem key={service.code}>
                 <Link
                   to={`${ROUTES.CONTACT}?service=${encodeURIComponent(service.title)}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group wave-hover-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
+                  <WaveHoverLayer />
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold tracking-widest text-primary">
