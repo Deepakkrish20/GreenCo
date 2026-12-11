@@ -488,6 +488,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Automotive',
     tier: 'Platinum+',
     image: '/images/rated/1.jpg',
+    website: 'https://www.honda2wheelersindia.com/',
   },
   {
     id: 2,
@@ -496,6 +497,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Paperboards & Packaging',
     tier: 'Platinum+',
     image: '/images/rated/2.jpg',
+    website: 'https://www.itcpspd.com/',
   },
   {
     id: 3,
@@ -504,6 +506,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Appliances & Manufacturing',
     tier: 'Platinum+',
     image: '/images/rated/3.jpg',
+    website: 'https://www.godrejandboyce.com/',
   },
   {
     id: 4,
@@ -512,6 +515,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Engineering & Technology',
     tier: 'Platinum',
     image: '/images/rated/4.jpg',
+    website: 'https://www.cummins.com/en/in/global-presence/india',
   },
   {
     id: 5,
@@ -520,6 +524,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Iron & Steel',
     tier: 'Platinum',
     image: '/images/rated/5.jpg',
+    website: 'https://www.jswsteel.in/',
   },
   {
     id: 6,
@@ -528,6 +533,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Energy & LPG Bottling',
     tier: 'Platinum',
     image: '/images/rated/6.jpg',
+    website: 'https://www.iocl.com/',
   },
   {
     id: 7,
@@ -536,6 +542,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Energy & LPG Bottling',
     tier: 'Gold',
     image: '/images/rated/7.jpg',
+    website: 'https://www.iocl.com/',
   },
   {
     id: 8,
@@ -544,6 +551,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Pharmaceuticals',
     tier: 'Gold',
     image: '/images/rated/8.jpg',
+    website: 'https://www.natcopharma.co.in/',
   },
   {
     id: 9,
@@ -552,6 +560,7 @@ export const RECENT_RATED_COMPANIES = [
     sector: 'Heavy Electricals',
     tier: 'Silver',
     image: '/images/rated/9.jpg',
+    website: 'https://www.bhel.com/',
   },
 ];
 

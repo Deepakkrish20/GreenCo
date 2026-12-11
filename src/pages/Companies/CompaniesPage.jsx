@@ -96,9 +96,13 @@ export default function CompaniesPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {RECENT_RATED_COMPANIES.map((item) => (
-              <div
+              <a
                 key={item.id}
-                className="group wave-hover-card relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-surface-natural p-4"
+                href={item.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${item.company} official website`}
+                className="group wave-hover-card relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-surface-natural p-4 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <WaveHoverLayer />
                 <img
@@ -110,8 +114,14 @@ export default function CompaniesPage() {
                   className="h-16 w-16 shrink-0 rounded-xl border border-border object-cover object-top"
                 />
                 <div className="min-w-0 flex-1">
-                  <Badge variant={LEVEL_BADGE_MAP[item.tier] || 'mint'}>{item.tier}</Badge>
-                  <h3 className="mt-1.5 truncate font-display text-sm font-bold text-forest">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant={LEVEL_BADGE_MAP[item.tier] || 'mint'}>{item.tier}</Badge>
+                    <ExternalLink
+                      className="h-3.5 w-3.5 shrink-0 text-foreground-muted transition-colors group-hover:text-forest"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 className="mt-1.5 truncate font-display text-sm font-bold text-forest group-hover:text-primary">
                     {item.company}
                   </h3>
                   <p className="mt-0.5 flex items-center gap-1 text-xs text-foreground-secondary">
@@ -121,7 +131,7 @@ export default function CompaniesPage() {
                     </span>
                   </p>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </Container>

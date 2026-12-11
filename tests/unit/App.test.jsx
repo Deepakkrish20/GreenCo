@@ -73,6 +73,12 @@ describe('Application Routing & Homepage Hero Experience', () => {
         name: /Recent GreenCo Rated Companies\./i,
       })
     ).toBeInTheDocument();
+
+    const hondaCardLink = screen.getByRole('link', {
+      name: /Visit Honda Motorcycle & Scooter India Pvt Ltd official website/i,
+    });
+    expect(hondaCardLink).toHaveAttribute('href', 'https://www.honda2wheelersindia.com/');
+    expect(hondaCardLink).toHaveAttribute('target', '_blank');
   });
 
   it('navigates between routes via React Router and dropdown menu', async () => {

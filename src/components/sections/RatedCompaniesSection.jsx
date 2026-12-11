@@ -162,6 +162,18 @@ export function RatedCompaniesSection() {
                     <MapPin className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
                     <span>{activeSpotlight.location}</span>
                   </p>
+
+                  {activeSpotlight.website && (
+                    <a
+                      href={activeSpotlight.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#4ADE80]/60 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
+                    >
+                      <span>Visit Company Website</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
+                    </a>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -185,14 +197,21 @@ export function RatedCompaniesSection() {
                     ease: MOTION_EASE.standard,
                   }}
                   onMouseEnter={() => setSpotlightId(entry.id)}
-                  onClick={() => setSpotlightId(entry.id)}
                   className={cn(
-                    'group cursor-pointer rounded-2xl border bg-white p-3.5 transition-all duration-300',
+                    'group rounded-2xl border bg-white transition-all duration-300',
                     isSpotlight
                       ? '-translate-y-0.5 border-forest shadow-[0_14px_32px_-16px_rgba(20,83,45,0.28)]'
                       : 'border-border/90 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-md'
                   )}
                 >
+                  <a
+                    href={entry.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onFocus={() => setSpotlightId(entry.id)}
+                    aria-label={`Visit ${entry.company} official website`}
+                    className="block h-full rounded-2xl p-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
                   {/* Top Compact Row: Small Crisp Cropped Plant Thumb + Tier Badge */}
                   <div className="flex items-start gap-3">
                     <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-natural">
@@ -242,6 +261,7 @@ export function RatedCompaniesSection() {
                       aria-hidden="true"
                     />
                   </div>
+                  </a>
                 </motion.article>
               );
             })}
