@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenCo Brand Direction Preview — Phase 03 Module 01</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest-green: #14532d;
+        --primary-green: #166534;
+        --deep-forest: #0f3d21;
+        --accent-green: #22c55e;
+        --leaf-green: #4ab251;
+        --soft-mint: #dcfce7;
+        --mist-mint: #edf7f0;
+        --pure-white: #ffffff;
+        --natural-white: #f7f9f5;
+        --pine-charcoal: #111c16;
+        --deep-moss: #182920;
+        --charcoal: #17231c;
+        --slate-pine: #4b5950;
+        --muted-grey: #647067;
+        --border: #dce3dd;
+        --border-strong: #c2cdc4;
+        --cii-indigo: #352d74;
+
+        --font-display: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--natural-white);
+        color: var(--charcoal);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .preview-banner {
+        background: var(--pine-charcoal);
+        color: var(--natural-white);
+        padding: 12px 0;
+        font-size: 13px;
+        border-bottom: 1px solid #26392e;
+      }
+
+      .preview-banner .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .badge-mono {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: var(--deep-moss);
+        color: var(--accent-green);
+        border: 1px solid #2a4234;
+      }
+
+      section {
+        padding: 56px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      section.surface-white {
+        background: var(--pure-white);
+      }
+
+      section.surface-dark {
+        background: var(--pine-charcoal);
+        color: var(--natural-white);
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--primary-green);
+        margin: 0 0 8px;
+      }
+
+      .surface-dark .eyebrow {
+        color: var(--accent-green);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      .section-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .section-lead {
+        color: var(--slate-pine);
+        max-width: 66ch;
+        margin: 0 0 32px;
+        font-size: 15px;
+      }
+
+      .surface-dark .section-lead {
+        color: #b8c4bc;
+      }
+
+      /* 1. Brand Header & Hero Composition Study */
+      .study-frame {
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--pure-white);
+        box-shadow: 0 12px 32px rgba(17, 28, 22, 0.06);
+      }
+
+      .study-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 28px;
+        border-bottom: 1px solid var(--border);
+        background: var(--pure-white);
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .cii-mark {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border: 1.5px solid var(--cii-indigo);
+        border-radius: 4px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--cii-indigo);
+        letter-spacing: 0.04em;
+      }
+
+      .brand-divider {
+        width: 1px;
+        height: 28px;
+        background: var(--border-strong);
+      }
+
+      .greenco-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--charcoal);
+      }
+
+      .study-nav {
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--slate-pine);
+        flex-wrap: wrap;
+      }
+
+      .study-nav span.active {
+        color: var(--primary-green);
+        font-weight: 600;
+      }
+
+      .study-hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        padding: 56px 40px 44px;
+        background:
+          radial-gradient(circle at 92% 12%, rgba(220, 252, 231, 0.65), transparent 46%),
+          linear-gradient(180deg, #ffffff 0%, #f7f9f5 100%);
+        align-items: center;
+      }
+
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--soft-mint);
+        color: var(--forest-green);
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      .hero-pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--primary-green);
+      }
+
+      .hero-h1 {
+        font-size: clamp(32px, 3.8vw, 48px);
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--charcoal);
+        margin-bottom: 16px;
+      }
+
+      .hero-h1 span {
+        color: var(--primary-green);
+      }
+
+      .hero-copy {
+        color: var(--slate-pine);
+        font-size: 16px;
+        max-width: 54ch;
+        margin: 0 0 28px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero-visual {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--pine-charcoal);
+        aspect-ratio: 4 / 3;
+      }
+
+      .hero-visual-overlay {
+        position: absolute;
+        inset: auto 16px 16px 16px;
+        background: rgba(17, 28, 22, 0.88);
+        border: 1px solid #2b4436;
+        border-radius: 10px;
+        padding: 14px 16px;
+        color: var(--natural-white);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .study-kpi-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--border);
+        background: var(--pure-white);
+      }
+
+      .kpi-cell {
+        padding: 20px 28px;
+        border-right: 1px solid var(--border);
+      }
+
+      .kpi-cell:last-child {
+        border-right: none;
+      }
+
+      .kpi-num {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--forest-green);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .kpi-label {
+        font-size: 13px;
+        color: var(--muted-grey);
+        margin-top: 4px;
+      }
+
+      /* 2. Colour Swatches */
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+      }
+
+      .swatch-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--pure-white);
+      }
+
+      .swatch-color {
+        height: 92px;
+        padding: 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+
+      .swatch-meta {
+        padding: 14px;
+      }
+
+      .swatch-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      .swatch-role {
+        font-size: 12px;
+        color: var(--muted-grey);
+        margin-top: 2px;
+      }
+
+      .wcag-chip {
+        display: inline-block;
+        margin-top: 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: var(--mist-mint);
+        color: var(--forest-green);
+        border: 1px solid #cce7d5;
+      }
+
+      /* 3. Typography */
+      .type-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+      }
+
+      .type-panel {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        background: var(--pure-white);
+      }
+
+      .type-row {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .type-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .type-spec {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted-grey);
+        margin-bottom: 4px;
+      }
+
+      /* 4. Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background-color 150ms ease,
+          border-color 150ms ease,
+          color 150ms ease;
+      }
+
+      .btn-primary {
+        background: var(--primary-green);
+        color: var(--pure-white);
+      }
+
+      .btn-primary:hover {
+        background: var(--deep-forest);
+      }
+
+      .btn-forest {
+        background: var(--forest-green);
+        color: var(--pure-white);
+      }
+
+      .btn-forest:hover {
+        background: var(--deep-forest);
+      }
+
+      .btn-mint {
+        background: var(--soft-mint);
+        color: var(--forest-green);
+      }
+
+      .btn-mint:hover {
+        background: #bbf7d0;
+      }
+
+      .btn-outline {
+        background: var(--pure-white);
+        color: var(--charcoal);
+        border-color: var(--border-strong);
+      }
+
+      .btn-outline:hover {
+        background: var(--natural-white);
+        border-color: var(--primary-green);
+        color: var(--primary-green);
+      }
+
+      .btn-accent {
+        background: var(--accent-green);
+        color: var(--charcoal);
+      }
+
+      .btn-disabled {
+        background: #e5ebe7;
+        color: #7c8880;
+        cursor: not-allowed;
+      }
+
+      .button-showcase {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        padding: 24px;
+        background: var(--pure-white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      /* 5. Cards & Image Treatment */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        background: var(--pure-white);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .card-dark {
+        background: var(--deep-moss);
+        border-color: #294033;
+        color: var(--natural-white);
+      }
+
+      .icon-well {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--soft-mint);
+        color: var(--forest-green);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tier-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        width: fit-content;
+      }
+
+      .tier-platinum {
+        background: #f1f5f9;
+        color: #1e293b;
+        border: 1px solid #94a3b8;
+      }
+
+      .tier-gold {
+        background: #fef3c7;
+        color: #78350f;
+        border: 1px solid #d97706;
+      }
+
+      .tier-silver {
+        background: #f8fafc;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+      }
+
+      .media-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .media-card {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--pure-white);
+      }
+
+      .media-caption {
+        padding: 16px 20px;
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+        color: var(--slate-pine);
+      }
+
+      @media (max-width: 900px) {
+        .study-hero,
+        .type-grid,
+        .cards-grid,
+        .media-grid {
+          grid-template-columns: 1fr;
+        }
+        .study-kpi-bar {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-banner">
+      <div class="container">
+        <span
+          ><strong>GreenCo Redesign — Phase 03 / Module 01</strong> Isolated Brand Direction
+          Preview</span
+        >
+        <span class="badge-mono">Not Final Page UI • Visual System Study</span>
+      </div>
+    </div>
+
+    <!-- 1. EXAMPLE CORPORATE HERO COMPOSITION -->
+    <section>
+      <div class="container">
+        <p class="eyebrow">01 / Brand Integration &amp; Hero Study</p>
+        <h2 class="section-title">Example Corporate Hero Composition</h2>
+        <p class="section-lead">
+          Demonstrates clean white header placement for existing CII (<code>#352D74</code>) and
+          GreenCo (<code>#4AB251</code>) marks, restrained Forest/Primary green hierarchy,
+          high-contrast CTAs, and an integrated footprint KPI strip.
+        </p>
+
+        <div class="study-frame">
+          <div class="study-header">
+            <div class="brand-lockup">
+              <span class="cii-mark">CII</span>
+              <span class="brand-divider"></span>
+              <span class="greenco-mark">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13.5" stroke="#4AB251" stroke-width="2.5" />
+                  <path
+                    d="M11 19.5C11 14.8 14.8 11 19.5 11C19.5 15.7 15.7 19.5 11 19.5Z"
+                    fill="#4AB251"
+                  />
+                  <path
+                    d="M16 11.5C18 10.5 20.5 11 21.5 12.8"
+                    stroke="#D7C12F"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                GreenCo
+              </span>
+            </div>
+
+            <div class="study-nav">
+              <span class="active">Home</span>
+              <span>About</span>
+              <span>Rating System</span>
+              <span>Rated Companies</span>
+              <span>Resources</span>
+              <span>Events</span>
+              <span>Contact</span>
+            </div>
+
+            <a href="#buttons" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px"
+              >Portal Login</a
+            >
+          </div>
+
+          <div class="study-hero">
+            <div>
+              <div class="hero-pill">
+                <span class="hero-pill-dot"></span>
+                CII-Godrej Green Business Centre • Version 3 Framework
+              </div>
+              <h1 class="hero-h1">
+                Advancing <span>Industrial Sustainability</span> Through Measurable Performance
+              </h1>
+              <p class="hero-copy">
+                India’s pioneering life-cycle-based environmental rating framework enabling
+                manufacturing and service enterprises to benchmark resource efficiency,
+                decarbonization, and circular operations.
+              </p>
+              <div class="cta-row">
+                <a href="#buttons" class="btn btn-primary">Apply for GreenCo Rating →</a>
+                <a href="#cards" class="btn btn-outline">Explore Rated Companies</a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <svg
+                viewBox="0 0 560 420"
+                width="100%"
+                height="100%"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#14532D" />
+                    <stop offset="100%" stop-color="#111C16" />
+                  </linearGradient>
+                </defs>
+                <rect width="560" height="420" fill="url(#sky)" />
+                <g opacity="0.12" stroke="#DCFCE7" stroke-width="1">
+                  <line x1="0" y1="70" x2="560" y2="70" />
+                  <line x1="0" y1="140" x2="560" y2="140" />
+                  <line x1="0" y1="210" x2="560" y2="210" />
+                  <line x1="140" y1="0" x2="140" y2="420" />
+                  <line x1="280" y1="0" x2="280" y2="420" />
+                  <line x1="420" y1="0" x2="420" y2="420" />
+                </g>
+                <!-- Architectural industrial solar facility silhouette -->
+                <rect
+                  x="64"
+                  y="190"
+                  width="220"
+                  height="120"
+                  rx="6"
+                  fill="#182920"
+                  stroke="#2D4A39"
+                />
+                <polygon
+                  points="74,190 174,148 274,190"
+                  fill="#1F3A2B"
+                  stroke="#4AB251"
+                  stroke-opacity="0.5"
+                />
+                <g fill="#22C55E" fill-opacity="0.22" stroke="#22C55E" stroke-opacity="0.6">
+                  <polygon points="315,245 495,215 510,295 330,325" />
+                  <line x1="375" y1="235" x2="390" y2="315" />
+                  <line x1="435" y1="225" x2="450" y2="305" />
+                </g>
+                <circle
+                  cx="445"
+                  cy="95"
+                  r="46"
+                  fill="#22C55E"
+                  fill-opacity="0.14"
+                  stroke="#22C55E"
+                  stroke-opacity="0.45"
+                />
+              </svg>
+              <div class="hero-visual-overlay">
+                <div>
+                  <div
+                    style="
+                      font-size: 11px;
+                      color: #22c55e;
+                      font-weight: 600;
+                      text-transform: uppercase;
+                      letter-spacing: 0.06em;
+                    "
+                  >
+                    Featured Event
+                  </div>
+                  <div style="font-size: 14px; font-weight: 600">
+                    CII GreenCo Summit — Annual Industry Forum
+                  </div>
+                </div>
+                <span class="badge-mono">10 LCA Parameters</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="study-kpi-bar">
+            <div class="kpi-cell">
+              <div class="kpi-num">1,106+</div>
+              <div class="kpi-label">Companies Working on GreenCo</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num">737+</div>
+              <div class="kpi-label">GreenCo Rated Companies</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num">75+</div>
+              <div class="kpi-label">Indian Railway Units Rated</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-num">₹3,420+ Cr</div>
+              <div class="kpi-label">Recurring Savings Achieved</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COLOUR PALETTE SWATCHES -->
+    <section class="surface-white">
+      <div class="container">
+        <p class="eyebrow">02 / Colour System</p>
+        <h2 class="section-title">Corporate Palette &amp; Accessibility Verification</h2>
+        <p class="section-lead">
+          Refined neutral-dominant palette preserving GreenCo’s leaf heritage (<code>#4AB251</code>)
+          alongside WCAG AA/AAA verified Forest, Primary, and Charcoal tones.
+        </p>
+
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #14532d; color: #ffffff">
+              <span>#14532D</span><span>AAA 9.11:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Forest Green</div>
+              <div class="swatch-role">Primary Brand Dark / Badges</div>
+              <span class="wcag-chip">White text verified</span>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #166534; color: #ffffff">
+              <span>#166534</span><span>AAA 7.13:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Primary Green</div>
+              <div class="swatch-role">Primary CTAs &amp; Active Links</div>
+              <span class="wcag-chip">Hover: #0F3D21</span>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #22c55e; color: #17231c">
+              <span>#22C55E</span><span>AAA 7.12:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Accent Green</div>
+              <div class="swatch-role">Dark-surface icons &amp; live cues</div>
+              <span class="wcag-chip">Dark ink only</span>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #dcfce7; color: #14532d">
+              <span>#DCFCE7</span><span>AAA 8.30:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Soft Mint</div>
+              <div class="swatch-role">Icon wells &amp; pill surfaces</div>
+              <span class="wcag-chip">Forest ink verified</span>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div
+              class="swatch-color"
+              style="background: #f7f9f5; color: #17231c; border-bottom: 1px solid #dce3dd"
+            >
+              <span>#F7F9F5</span><span>AAA 15.32:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Natural White</div>
+              <div class="swatch-role">Secondary mineral canvas</div>
+              <span class="wcag-chip">Alternating bands</span>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div
+              class="swatch-color"
+              style="background: #ffffff; color: #17231c; border-bottom: 1px solid #dce3dd"
+            >
+              <span>#FFFFFF</span><span>AAA 16.23:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Pure White</div>
+              <div class="swatch-role">Header, cards &amp; primary canvas</div>
+              <span class="wcag-chip">Logo-safe surface</span>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #17231c; color: #f7f9f5">
+              <span>#17231C</span><span>AAA 16.23:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Charcoal</div>
+              <div class="swatch-role">Primary display &amp; body ink</div>
+              <span class="wcag-chip">Secondary: #4B5950</span>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #647067; color: #ffffff">
+              <span>#647067</span><span>AA 5.18:1</span>
+            </div>
+            <div class="swatch-meta">
+              <div class="swatch-name">Muted Grey</div>
+              <div class="swatch-role">Metadata, captions &amp; labels</div>
+              <span class="wcag-chip">Passes AA on #F7F9F5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TYPOGRAPHY SAMPLES -->
+    <section>
+      <div class="container">
+        <p class="eyebrow">03 / Typography System</p>
+        <h2 class="section-title">Manrope Display + Inter UI Pairing</h2>
+        <p class="section-lead">
+          Geometric authority for executive headings paired with crisp humanist legibility and
+          tabular numerals for scorecards and company directories.
+        </p>
+
+        <div class="type-grid">
+          <div class="type-panel">
+            <div class="type-row">
+              <div class="type-spec">Manrope Bold • 44px / 1.16 • -0.02em</div>
+              <div
+                style="
+                  font-family: var(--font-display);
+                  font-size: 36px;
+                  font-weight: 700;
+                  line-height: 1.15;
+                "
+              >
+                Holistic Life-Cycle Environmental Rating
+              </div>
+            </div>
+            <div class="type-row">
+              <div class="type-spec">Manrope SemiBold • 28px / 1.25 • -0.015em</div>
+              <div
+                style="
+                  font-family: var(--font-display);
+                  font-size: 24px;
+                  font-weight: 600;
+                  line-height: 1.25;
+                "
+              >
+                Ten Core Assessment Parameters Across Manufacturing
+              </div>
+            </div>
+            <div class="type-row">
+              <div class="type-spec">Inter Regular • 16px / 1.62 • Slate Pine #4B5950</div>
+              <p style="margin: 0; color: var(--slate-pine); font-size: 16px; max-width: 60ch">
+                GreenCo evaluates companies beyond statutory compliance — guiding energy efficiency,
+                water stewardship, renewable transition, and green supply chains toward measurable
+                net-zero milestones.
+              </p>
+            </div>
+          </div>
+
+          <div class="type-panel">
+            <div class="type-spec" style="margin-bottom: 12px">
+              Tabular Numerals &amp; Hierarchy Specimen
+            </div>
+            <div style="display: grid; gap: 16px">
+              <div
+                style="
+                  padding: 16px;
+                  border-radius: 8px;
+                  background: var(--natural-white);
+                  border: 1px solid var(--border);
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    color: var(--muted-grey);
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                  "
+                >
+                  Certified Facilities
+                </div>
+                <div
+                  style="
+                    font-family: var(--font-display);
+                    font-size: 34px;
+                    font-weight: 800;
+                    font-variant-numeric: tabular-nums;
+                    color: var(--forest-green);
+                  "
+                >
+                  1,201
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 14px;
+                  border-bottom: 1px solid var(--border);
+                  padding-bottom: 8px;
+                  font-variant-numeric: tabular-nums;
+                "
+              >
+                <span>Version 3 Guidelines</span>
+                <span style="font-family: var(--font-mono); color: var(--primary-green)"
+                  >REV-2026.01</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 14px;
+                  font-variant-numeric: tabular-nums;
+                "
+              >
+                <span>Validity Period</span>
+                <span style="font-weight: 600">36 Months</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BUTTON APPEARANCE -->
+    <section id="buttons" class="surface-white">
+      <div class="container">
+        <p class="eyebrow">04 / Interactive Controls</p>
+        <h2 class="section-title">Button Variants &amp; States</h2>
+        <p class="section-lead">
+          Accessible button hierarchy with verified text contrast and crisp
+          <code>8px</code> architectural radius.
+        </p>
+
+        <div class="button-showcase">
+          <button type="button" class="btn btn-primary">Apply for Rating (Primary)</button>
+          <button type="button" class="btn btn-forest">Download Guidelines (Forest)</button>
+          <button type="button" class="btn btn-mint">View Scorecard (Soft Mint)</button>
+          <button type="button" class="btn btn-outline">Explore Directory (Outline)</button>
+          <button type="button" class="btn btn-accent">Live Portal Status (Accent)</button>
+          <button type="button" class="btn btn-disabled" disabled>Disabled State</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CARD APPEARANCE & DARK CONTRAST -->
+    <section id="cards">
+      <div class="container">
+        <p class="eyebrow">05 / Component Surface System</p>
+        <h2 class="section-title">Card Archetypes &amp; Certification Tiers</h2>
+        <p class="section-lead">
+          Clean hairline-bordered cards across light and pine-charcoal surfaces for framework
+          parameters, rated enterprises, and national impact scorecards.
+        </p>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="icon-well" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <h3 style="font-size: 19px">Energy &amp; GHG Management</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--slate-pine)">
+              Structured benchmarking of specific energy consumption, renewable energy share, and
+              Scope 1 &amp; 2 carbon mitigation pathways.
+            </p>
+          </div>
+
+          <div class="card">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; gap: 8px"
+            >
+              <span class="tier-badge tier-platinum">GreenCo Platinum</span>
+              <span class="tier-badge tier-gold">Gold</span>
+              <span class="tier-badge tier-silver">Silver</span>
+            </div>
+            <h3 style="font-size: 19px">Certified Enterprise Entry</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--slate-pine)">
+              Manufacturing &amp; service units verified across 10 life-cycle sustainability
+              parameters with 3-year certification validity.
+            </p>
+          </div>
+
+          <div class="card card-dark">
+            <span class="badge-mono" style="width: fit-content">Dark Contrast Band</span>
+            <h3 style="font-size: 19px; color: #f7f9f5">National Footprint KPI</h3>
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 32px;
+                font-weight: 800;
+                color: #22c55e;
+                font-variant-numeric: tabular-nums;
+              "
+            >
+              ₹3,420+ Cr
+            </div>
+            <p style="margin: 0; font-size: 14px; color: #b8c4bc">
+              Verified annual resource and energy cost savings achieved across rated Indian
+              facilities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. IMAGE TREATMENT -->
+    <section class="surface-white">
+      <div class="container">
+        <p class="eyebrow">06 / Photography &amp; Framing</p>
+        <h2 class="section-title">Industrial Imagery &amp; Scrim Treatment</h2>
+        <p class="section-lead">
+          Documentary industrial framing with crisp <code>14px</code> corners, restrained geometric
+          accents, and dark mineral scrims wherever text overlays imagery.
+        </p>
+
+        <div class="media-grid">
+          <div class="media-card">
+            <svg viewBox="0 0 600 320" width="100%" style="display: block" aria-hidden="true">
+              <rect width="600" height="320" fill="#E8EFEA" />
+              <rect x="40" y="90" width="240" height="170" rx="8" fill="#17231C" />
+              <rect x="65" y="115" width="75" height="55" rx="4" fill="#294033" />
+              <rect x="155" y="115" width="95" height="55" rx="4" fill="#294033" />
+              <path
+                d="M310 260 L405 140 L560 140 L520 260 Z"
+                fill="#166534"
+                fill-opacity="0.22"
+                stroke="#166534"
+                stroke-width="2"
+              />
+              <circle cx="485" cy="74" r="32" fill="#DCFCE7" stroke="#4AB251" stroke-width="2" />
+            </svg>
+            <div class="media-caption">
+              <strong>Clean Architectural Split:</strong> Natural daylight balance with subtle
+              geometric framing; zero artificial neon tints.
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div style="position: relative">
+              <svg viewBox="0 0 600 320" width="100%" style="display: block" aria-hidden="true">
+                <defs>
+                  <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#111C16" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#111C16" stop-opacity="0.88" />
+                  </linearGradient>
+                </defs>
+                <rect width="600" height="320" fill="#253A2E" />
+                <circle cx="470" cy="110" r="85" fill="#4AB251" fill-opacity="0.25" />
+                <rect x="0" y="0" width="600" height="320" fill="url(#scrim)" />
+              </svg>
+              <div
+                style="position: absolute; bottom: 20px; left: 24px; right: 24px; color: #ffffff"
+              >
+                <div
+                  style="
+                    font-size: 11px;
+                    color: #22c55e;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.06em;
+                  "
+                >
+                  Case Study Spotlight
+                </div>
+                <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700">
+                  Zero Liquid Discharge &amp; Circular Water Stewardship
+                </div>
+              </div>
+            </div>
+            <div class="media-caption">
+              <strong>Mineral Scrim Overlay:</strong> Guarantees <code>&gt; 7:1</code> headline
+              legibility over rich plant photography.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

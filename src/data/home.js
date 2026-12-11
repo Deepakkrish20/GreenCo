@@ -1,0 +1,563 @@
+import { EXTERNAL_PORTALS } from '@/constants/navigation';
+import { ROUTES } from '@/constants/routes';
+
+/**
+ * Verified GreenCo homepage hero, live announcements, and footprint data
+ * sourced from https://greenco.in/index.php and https://greenco.in/aboutgreencorating.php.
+ */
+export const HERO_DATA = {
+  eyebrow: 'CII-Godrej Green Business Centre • Since 2011',
+  headline: "Indian Industry's Benchmark for Environmental Performance.",
+  subheadline:
+    'Voluntary life-cycle approach guiding manufacturing and service enterprises to measurable ecological and financial gains.',
+  primaryCta: {
+    label: 'Apply for GreenCo Rating',
+    href: EXTERNAL_PORTALS.PORTAL_LOGIN,
+    external: true,
+  },
+  secondaryCta: {
+    label: 'Explore Rating System',
+    to: ROUTES.RATING,
+  },
+  video: {
+    src: '/media/greenco-hero.mp4',
+    poster: '/images/hero-sustainable-facility.jpg',
+    title: 'GreenCo Rating System Overview',
+    href: `${ROUTES.RESOURCES}#videos`,
+  },
+  announcements: [
+    {
+      id: 'summit-2026',
+      tag: 'Flagship Event',
+      title: 'CII GreenCo Summit 2026',
+      subtitle: 'International Conference & Exhibition • Bharat Mandapam, New Delhi',
+      date: '18–19 June 2026',
+      href: 'https://greenco.in/grncosummit/',
+      external: true,
+    },
+    {
+      id: 'igcl-2026',
+      tag: 'Sustainability Quiz',
+      title: 'CII Indian Green Champions League 2026',
+      subtitle: 'National Online Quiz on Environmental Sustainability',
+      date: '23 Apr – 23 May 2026',
+      href: 'https://greenco.in/indexigclv3.php',
+      external: true,
+    },
+    {
+      id: 'env-award-2026',
+      tag: 'Awards & Summit',
+      title: 'CII National Award for Environmental Best Practices 2026',
+      subtitle: '& Waste Management Summit • Hotel Feathers, Chennai',
+      date: '8–9 October 2026',
+      href: ROUTES.EVENTS,
+      external: false,
+    },
+  ],
+};
+
+export const HERO_OVERLAY_CARDS = {
+  centerScore: {
+    eyebrow: 'National Adoption',
+    value: '1,000+',
+    unit: 'Rated Units',
+    sublabel: '1,500+ Companies Working on GreenCo',
+  },
+  footprintBars: [
+    { label: 'Working Units', value: '1,500+', barWidth: '94%', tone: 'bg-emerald-400' },
+    { label: 'Rated Companies', value: '1,000+', barWidth: '82%', tone: 'bg-emerald-400' },
+    { label: 'SMEs Working', value: '150', barWidth: '58%', tone: 'bg-amber-300' },
+    { label: 'Rated SMEs', value: '120', barWidth: '50%', tone: 'bg-emerald-300' },
+    { label: 'Railway Units', value: '102', barWidth: '46%', tone: 'bg-lime-300' },
+    { label: 'GreenCo Forums', value: '12', barWidth: '34%', tone: 'bg-teal-300' },
+  ],
+  certifications: {
+    title: 'Our Certifications',
+    status: '3 Specialized Standards Active',
+    items: ['Zero Waste to Landfill', 'Water Neutrality', 'Net Zero Operational Carbon'],
+  },
+  benchmarkBadge: {
+    label: 'Rating Tiers',
+    value: 'Platinum+',
+    subtitle: 'Bronze to Platinum+ • Voluntary Life-Cycle Standard',
+  },
+  savingsCallout: {
+    label: 'Monetary Savings',
+    value: '₹5,136 Cr',
+    highlight: '20.4 GWp RE',
+  },
+  missionMini: {
+    label: 'CII-Godrej GBC',
+    value: 'Since 2011',
+  },
+};
+
+export const HERO_FOOTPRINT_METRICS = [
+  {
+    value: 1500,
+    suffix: '+',
+    label: 'Companies Working on GreenCo',
+    helper: 'Manufacturing & service units',
+  },
+  {
+    value: 1000,
+    suffix: '+',
+    label: 'GreenCo Rated Companies',
+    helper: 'Verified life-cycle assessments',
+  },
+  {
+    value: 102,
+    suffix: '',
+    label: 'Indian Railway Units',
+    helper: 'Workshops, depots & stations',
+  },
+  {
+    value: 5136,
+    prefix: '₹',
+    suffix: ' Cr',
+    label: 'Savings Achieved',
+    helper: 'Verified resource & cost gains',
+  },
+];
+
+/**
+ * About GreenCo narrative, pillars, and verified adoption metrics from index.php.
+ */
+export const ABOUT_GREENCO_DATA = {
+  eyebrow: 'About Us',
+  title: 'A Pioneering Standard Built With Indian Industry.',
+  description:
+    'Launched in 2011 by CII-Godrej Green Business Centre, the CII GreenCo Rating System was developed as a voluntary standard through extensive stakeholder consultation with industry leaders, policymakers, and environmental experts—going beyond regulatory compliance toward continual life-cycle excellence.',
+  pillars: [
+    {
+      key: 'purpose',
+      label: 'Purpose',
+      text: 'Make India one of the Global Leaders in Green Businesses.',
+    },
+    {
+      key: 'vision',
+      label: 'Vision',
+      text: "GreenCo rating system aspires to be Indian industry's benchmark for environmental performance.",
+    },
+    {
+      key: 'mission',
+      label: 'Mission',
+      text: 'Help Indian industry make a substantial improvement in environmental performance, saving both natural and financial resources.',
+    },
+    {
+      key: 'strategy',
+      label: 'Strategy',
+      points: [
+        'Create a GreenCo movement across the country.',
+        'Build widespread awareness on green practices in Indian industry.',
+        'Partner with enterprises across diverse manufacturing and service sectors.',
+      ],
+    },
+  ],
+  image: {
+    src: '/images/hero-sustainable-facility.jpg',
+    alt: 'Aerial view of CII-GreenCo benchmark green manufacturing and renewable energy facility',
+  },
+  adoptionGrid: [
+    { value: 1500, suffix: '+', label: 'Companies Working on GreenCo Ratings' },
+    { value: 1000, suffix: '+', label: 'GreenCo Rated Companies' },
+    { value: 102, suffix: '', label: 'Railway Units Certified' },
+    { value: 12, suffix: '', label: 'Active GreenCo Forums' },
+    { value: 16, suffix: '', label: 'Forum Participating Companies' },
+    { value: 5136, prefix: '₹', suffix: ' Cr', label: 'Savings by GreenCo Companies' },
+    { value: 150, suffix: '', label: 'SMEs Working on Rating' },
+    { value: 120, suffix: '', label: 'GreenCo Rated SMEs' },
+    { value: 35, prefix: '₹', suffix: 'M / yr', label: 'Annual Savings by GreenCo SMEs' },
+  ],
+};
+
+/**
+ * Official 1,000-point rating matrix and tier hierarchy from aboutgreencorating.php.
+ */
+export const RATING_FRAMEWORK_DATA = {
+  eyebrow: 'Rating Framework',
+  title: '1,000-Point Holistic Performance Evaluation.',
+  description:
+    'Applicable to both manufacturing plants and service facilities (minimum 3 years in operation, 2 years for new units), valid for 3 years from award and completed within a 6-month cycle.',
+  levels: [
+    { tier: 'Platinum+', note: 'Highest distinction for industry leaders' },
+    { tier: 'Platinum', note: 'Benchmark holistic performance' },
+    { tier: 'Gold', note: 'Advanced resource & GHG efficiency' },
+    { tier: 'Silver', note: 'Strong system & life-cycle maturity' },
+    { tier: 'Bronze / Certified', note: 'Foundational green transition' },
+  ],
+  parameters: [
+    {
+      name: 'Energy Management',
+      points: 175,
+      focus: 'Energy efficiency benchmarks, specific energy reduction, and renewable energy mix.',
+    },
+    {
+      name: 'GHG Management',
+      points: 150,
+      focus: 'Scope 1 & 2 greenhouse gas inventory, reduction roadmaps, and decarbonization.',
+    },
+    {
+      name: 'Water Management',
+      points: 125,
+      focus:
+        'Specific water reduction, zero liquid discharge, rainwater harvesting, and water positivity.',
+    },
+    {
+      name: 'Material Resource Management',
+      points: 125,
+      focus: 'Raw material conservation, circular economy integration, and waste diversion.',
+    },
+    {
+      name: 'Product Stewardship & Life Cycle',
+      points: 125,
+      focus: 'Life Cycle Assessment (LCA), eco-design, packaging optimization, and recyclability.',
+    },
+    {
+      name: 'Green Supply Chain',
+      points: 100,
+      focus: 'Supplier sustainability evaluation, green procurement, and scope-wide engagement.',
+    },
+    {
+      name: 'Green Built Environment & Ecology',
+      points: 100,
+      focus: 'Site ecology, green buildings, biodiversity conservation, and zero-waste campus.',
+    },
+    {
+      name: 'Management System',
+      points: 75,
+      focus:
+        'Environmental governance, policy accountability, monitoring, and continuous improvement.',
+    },
+    {
+      name: 'Innovation for Environment',
+      points: 50,
+      focus: 'Breakthrough process innovations, clean technologies, and sectoral leadership.',
+    },
+  ],
+};
+
+/**
+ * Verified National Footprint environmental scorecard metrics from index.php lines 791–836.
+ */
+export const NATIONAL_SCORECARD_DATA = {
+  eyebrow: 'Scorecard',
+  title: 'Our National Environmental Footprint.',
+  description:
+    'Verified cumulative ecological and monetary gains delivered across rated Indian manufacturing units, railways, and service campuses.',
+  highlightMetric: {
+    value: '₹5,136 Crores',
+    label: 'Cumulative Monetary Savings',
+    sublabel:
+      'Realized alongside 20.4 GWp Renewable Energy Addition & 5.7 Million MT CO₂ eq. GHG Reduction',
+  },
+  metrics: [
+    {
+      id: 'ghg',
+      domain: 'climate',
+      label: 'GHG Reductions',
+      value: 5.7,
+      decimals: 1,
+      unit: 'Million MT CO₂ eq.',
+    },
+    {
+      id: 'electricity',
+      domain: 'energy',
+      label: 'Electricity Savings',
+      value: 604,
+      decimals: 0,
+      unit: 'Million Units',
+    },
+    {
+      id: 're',
+      domain: 'energy',
+      label: 'RE Addition',
+      value: 20.4,
+      decimals: 1,
+      unit: 'GWp Installed',
+    },
+    {
+      id: 'thermal',
+      domain: 'energy',
+      label: 'Thermal Savings',
+      value: 362,
+      decimals: 0,
+      unit: 'Million ToE',
+    },
+    {
+      id: 'waste-reduction',
+      domain: 'circularity',
+      label: 'Waste Reduction',
+      value: 0.1,
+      decimals: 1,
+      unit: 'Million MT',
+    },
+    {
+      id: 'waste-diverted',
+      domain: 'circularity',
+      label: 'Waste Diverted',
+      value: 0.25,
+      decimals: 2,
+      unit: 'Million MT',
+    },
+    {
+      id: 'water',
+      domain: 'water',
+      label: 'Water Conservation',
+      value: 194,
+      decimals: 0,
+      unit: 'Million kL',
+    },
+    {
+      id: 'resource',
+      domain: 'circularity',
+      label: 'Resource Conservation',
+      value: 22,
+      decimals: 0,
+      unit: 'Million MT',
+    },
+  ],
+  programs: [
+    {
+      label: 'RSPCB CII GreenCo Program',
+      to: `${ROUTES.RATING}#programs`,
+      summary: 'Joint Rajasthan State Pollution Control Board & CII initiative',
+    },
+    {
+      label: 'KSPCB CII-GreenCo MoU',
+      to: `${ROUTES.RATING}#programs`,
+      summary: 'Karnataka State Pollution Control Board green industry partnership',
+    },
+  ],
+  chapters: [
+    {
+      id: 'climate',
+      code: '01',
+      title: 'Climate & Decarbonization',
+      tagline: 'Measurable facility-level emissions abatement across Indian industry.',
+      headlineMetric: {
+        value: '5.7',
+        unit: 'Million MT CO₂ eq.',
+        label: 'Cumulative GHG Reductions',
+      },
+      supporting: [
+        { label: 'Financial Value Unlocked', value: '₹5,136 Cr' },
+        { label: 'Rated Campus Network', value: '1,000+ Units' },
+      ],
+      accentHex: '#15803D',
+    },
+    {
+      id: 'energy',
+      code: '02',
+      title: 'Clean Power & Thermal',
+      tagline: 'Scaling industrial renewable transition alongside specific energy savings.',
+      headlineMetric: { value: '20.4', unit: 'GWp Installed', label: 'Renewable Energy Addition' },
+      supporting: [
+        { label: 'Electricity Savings', value: '604 Million Units' },
+        { label: 'Thermal Savings', value: '362 Million ToE' },
+      ],
+      accentHex: '#B45309',
+    },
+    {
+      id: 'water',
+      code: '03',
+      title: 'Water Stewardship',
+      tagline: 'Closed-loop campus recovery, zero liquid discharge, and rainwater positive sites.',
+      headlineMetric: { value: '194', unit: 'Million kL', label: 'Freshwater Conservation' },
+      supporting: [
+        { label: 'Dedicated Standard', value: 'Water Neutrality' },
+        { label: 'State SPCB Alliances', value: 'RSPCB & KSPCB' },
+      ],
+      accentHex: '#0F766E',
+    },
+    {
+      id: 'circularity',
+      code: '04',
+      title: 'Material Circularity',
+      tagline: 'Diverting industrial waste from landfills into closed manufacturing loops.',
+      headlineMetric: { value: '22', unit: 'Million MT', label: 'Natural Resource Conservation' },
+      supporting: [
+        { label: 'Waste Diverted', value: '0.25 Million MT' },
+        { label: 'Waste Reduction', value: '0.1 Million MT' },
+      ],
+      accentHex: '#4D7C0F',
+    },
+  ],
+};
+
+/**
+ * Verified specialized certifications & technical services from index.php lines 682–785.
+ */
+export const CERTIFICATIONS_AND_SERVICES_DATA = {
+  certificationsEyebrow: 'Specialized Recognition',
+  certificationsTitle: 'Targeted Sustainability Certifications.',
+  certifications: [
+    {
+      tier: 'Zero Waste',
+      title: 'CII GreenCo Zero Waste to Landfill Certification',
+      description:
+        'Independent verification recognizing industrial sites achieving near-total waste diversion from landfill through circular recovery and reuse.',
+    },
+    {
+      tier: 'Water Stewardship',
+      title: 'CII GreenCo Water Neutrality Certification',
+      description:
+        'Validates watershed stewardship, closed-loop recycling, and balanced water positive operations across industrial campuses.',
+    },
+    {
+      tier: 'Decarbonization',
+      title: 'CII GreenCo Net Zero Operational Carbon Certification',
+      description:
+        'Recognizes verified deep decarbonization pathways across Scope 1 and Scope 2 operational emissions and clean power transition.',
+    },
+  ],
+  servicesEyebrow: 'Advisory & Technical Services',
+  servicesTitle: 'Expert Sustainability Practice.',
+  servicesDescription:
+    'Alongside facility-level ratings, CII-Godrej GBC partners directly with organizations to operationalize net-zero and regulatory readiness.',
+  services: [
+    {
+      code: '01',
+      title: 'Life Cycle Assessment (LCA)',
+      summary:
+        'Cradle-to-gate and cradle-to-grave environmental footprint quantification aligned with ISO standards.',
+    },
+    {
+      code: '02',
+      title: 'Net Zero Roadmap',
+      summary:
+        'Long-term Science Based Targets and multi-horizon decarbonization engineering pathways.',
+    },
+    {
+      code: '03',
+      title: 'Green Strategy and Roadmap',
+      summary: 'Corporate-wide resource efficiency blueprints and capital allocation frameworks.',
+    },
+    {
+      code: '04',
+      title: 'Carbon Border Adjustment Mechanism (CBAM)',
+      summary:
+        'Export compliance readiness, embedded emissions accounting, and reporting methodologies.',
+    },
+    {
+      code: '05',
+      title: 'GHG Inventorization',
+      summary:
+        'Comprehensive Scope 1, 2, and 3 corporate greenhouse gas baseline auditing and verification.',
+    },
+    {
+      code: '06',
+      title: 'Climate Risk Assessment',
+      summary:
+        'Physical and transition climate risk modeling across manufacturing plants and supply chains.',
+    },
+  ],
+};
+
+/**
+ * Recent GreenCo Rated Companies verified from https://greenco.in/index.php
+ * (public/images/rated/1.jpg through 9.jpg).
+ */
+export const RECENT_RATED_COMPANIES = [
+  {
+    id: 1,
+    company: 'Honda Motorcycle & Scooter India Pvt Ltd',
+    location: 'Tapukara, Rajasthan',
+    sector: 'Automotive',
+    tier: 'Platinum+',
+    image: '/images/rated/1.jpg',
+  },
+  {
+    id: 2,
+    company: 'ITC Bhadrachalam',
+    location: 'Telangana',
+    sector: 'Paperboards & Packaging',
+    tier: 'Platinum+',
+    image: '/images/rated/2.jpg',
+  },
+  {
+    id: 3,
+    company: 'Godrej & Boyce Appliance Division',
+    location: 'Shirwal, Maharashtra',
+    sector: 'Appliances & Manufacturing',
+    tier: 'Platinum+',
+    image: '/images/rated/3.jpg',
+  },
+  {
+    id: 4,
+    company: 'Cummins Technology India Pvt Ltd (CTCI)',
+    location: 'Pune, Maharashtra',
+    sector: 'Engineering & Technology',
+    tier: 'Platinum',
+    image: '/images/rated/4.jpg',
+  },
+  {
+    id: 5,
+    company: 'JSW Steel Limited',
+    location: 'Vijayanagar Works, Karnataka',
+    sector: 'Iron & Steel',
+    tier: 'Platinum',
+    image: '/images/rated/5.jpg',
+  },
+  {
+    id: 6,
+    company: 'Indian Oil Corporation Ltd — Indane LPG Plant',
+    location: 'Vizag, Andhra Pradesh',
+    sector: 'Energy & LPG Bottling',
+    tier: 'Platinum',
+    image: '/images/rated/6.jpg',
+  },
+  {
+    id: 7,
+    company: 'IOCL Indane LPG Bottling Plant',
+    location: 'Vijayawada, Andhra Pradesh',
+    sector: 'Energy & LPG Bottling',
+    tier: 'Gold',
+    image: '/images/rated/7.jpg',
+  },
+  {
+    id: 8,
+    company: 'Natco Pharma Limited — Chemical Division',
+    location: 'Mekaguda Unit, Telangana',
+    sector: 'Pharmaceuticals',
+    tier: 'Gold',
+    image: '/images/rated/8.jpg',
+  },
+  {
+    id: 9,
+    company: 'Bharat Heavy Electricals Limited (BHEL HPEP)',
+    location: 'Hyderabad, Telangana',
+    sector: 'Heavy Electricals',
+    tier: 'Silver',
+    image: '/images/rated/9.jpg',
+  },
+];
+
+export const HOME_RESOURCES_LINKS = [
+  {
+    label: 'Version 3 Reference Guides',
+    description: 'Guidelines for Manufacturing & Rating System specifications.',
+    to: ROUTES.RESOURCES,
+  },
+  {
+    label: 'Publications & Annual Reports',
+    description: 'Annual sustainability reports (2018–2025) & Net Zero brochures.',
+    to: `${ROUTES.RESOURCES}#publications`,
+  },
+  {
+    label: 'GreenCo Case Studies',
+    description: 'Verified industry journeys across cement, aviation, FMCG & IT.',
+    to: `${ROUTES.RESOURCES}#publications`,
+  },
+  {
+    label: 'CII Certified GreenCo Facilitators',
+    description: 'Accredited professionals guiding plants toward rating certification.',
+    to: `${ROUTES.RESOURCES}#facilitators`,
+  },
+  {
+    label: 'GreenCo E-Learning Portal',
+    description: 'Online sustainability & rating training modules by CII.',
+    href: EXTERNAL_PORTALS.ELEARNING,
+    external: true,
+  },
+];

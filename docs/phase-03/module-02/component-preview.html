@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenCo Component System Preview — Phase 03 Module 02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface-natural: #f7f9f5;
+        --surface-mist: #edf7f0;
+        --surface-dark: #111c16;
+        --surface-dark-elevated: #182920;
+        --surface-dark-border: #283e31;
+        --fg: #17231c;
+        --fg-secondary: #4b5950;
+        --muted: #647067;
+        --primary: #166534;
+        --primary-hover: #0f3d21;
+        --forest: #14532d;
+        --accent: #22c55e;
+        --mint: #dcfce7;
+        --border: #dce3dd;
+        --border-strong: #c2cdc4;
+        --cii-indigo: #352d74;
+
+        --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+        --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        color: var(--fg);
+        background: var(--surface-natural);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .topbar {
+        background: var(--surface-dark);
+        color: var(--surface-natural);
+        padding: 10px 0;
+        font-size: 13px;
+        border-bottom: 1px solid var(--surface-dark-border);
+      }
+
+      .topbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .tag-dark {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        background: var(--surface-dark-elevated);
+        border: 1px solid var(--surface-dark-border);
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      /* Interactive Header Showcase */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--fg);
+      }
+
+      .cii-chip {
+        border: 1.5px solid rgba(53, 45, 116, 0.45);
+        color: var(--cii-indigo);
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .nav-link,
+      .nav-trigger {
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--fg-secondary);
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition:
+          background-color 150ms var(--ease),
+          color 150ms var(--ease);
+      }
+
+      .nav-link:hover,
+      .nav-trigger:hover {
+        background: var(--surface-mist);
+        color: var(--forest);
+      }
+
+      .nav-link.active,
+      .nav-trigger[aria-expanded='true'] {
+        background: var(--mint);
+        color: var(--forest);
+        font-weight: 600;
+      }
+
+      .dropdown-wrap {
+        position: relative;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        width: 270px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px;
+        box-shadow: 0 12px 28px -6px rgba(17, 28, 22, 0.12);
+        display: none;
+      }
+
+      .dropdown-menu.open {
+        display: block;
+      }
+
+      .dropdown-desc {
+        font-size: 12px;
+        color: var(--muted);
+        padding: 6px 10px 8px;
+        margin: 0 0 4px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dropdown-item {
+        display: block;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--fg);
+        text-decoration: none;
+      }
+
+      .dropdown-item:hover {
+        background: var(--surface-mist);
+        color: var(--forest);
+      }
+
+      .mobile-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+        color: var(--fg);
+      }
+
+      .mobile-drawer {
+        display: none;
+        border-top: 1px solid var(--border);
+        background: var(--bg);
+        padding: 16px 24px;
+      }
+
+      .mobile-drawer.open {
+        display: block;
+      }
+
+      @media (max-width: 960px) {
+        .nav-list,
+        .desktop-login {
+          display: none;
+        }
+        .mobile-toggle {
+          display: inline-flex;
+        }
+      }
+
+      /* Sections */
+      .section {
+        padding: 56px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-white {
+        background: var(--bg);
+      }
+
+      .section-dark {
+        background: var(--surface-dark);
+        color: var(--surface-natural);
+        border-color: var(--surface-dark-border);
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--primary);
+        margin: 0 0 8px;
+      }
+
+      .section-dark .eyebrow {
+        color: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      .sec-head {
+        margin-bottom: 28px;
+        max-width: 680px;
+      }
+
+      .sec-head p {
+        color: var(--fg-secondary);
+        margin: 8px 0 0;
+      }
+
+      .section-dark .sec-head p {
+        color: #b8c4bc;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 8px;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 14px;
+        height: 40px;
+        padding: 0 20px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background-color 150ms var(--ease),
+          border-color 150ms var(--ease),
+          color 150ms var(--ease),
+          transform 150ms var(--ease);
+      }
+
+      .btn:active {
+        transform: scale(0.99);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-forest {
+        background: var(--forest);
+        color: #ffffff;
+      }
+      .btn-forest:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-mint {
+        background: var(--mint);
+        color: var(--forest);
+      }
+      .btn-mint:hover {
+        background: #bbf7d0;
+      }
+
+      .btn-outline {
+        background: var(--bg);
+        color: var(--fg);
+        border-color: var(--border-strong);
+      }
+      .btn-outline:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--surface-natural);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--fg);
+      }
+      .btn-ghost:hover {
+        background: var(--surface-mist);
+        color: var(--forest);
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        color: var(--fg);
+      }
+
+      .btn-sm {
+        height: 36px;
+        padding: 0 14px;
+        font-size: 12px;
+      }
+      .btn-lg {
+        height: 48px;
+        padding: 0 24px;
+        font-size: 16px;
+      }
+
+      .row-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      /* Badges & TextLinks */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .badge-brand {
+        background: var(--forest);
+        color: #ffffff;
+      }
+      .badge-mint {
+        background: var(--mint);
+        color: var(--forest);
+        border-color: rgba(22, 101, 52, 0.2);
+      }
+      .badge-neutral {
+        background: var(--surface-natural);
+        color: var(--fg-secondary);
+        border-color: var(--border);
+      }
+      .badge-platinum {
+        background: #f1f5f9;
+        color: #1e293b;
+        border-color: #94a3b8;
+      }
+      .badge-gold {
+        background: #fef3c7;
+        color: #78350f;
+        border-color: #d97706;
+      }
+      .badge-silver {
+        background: #f8fafc;
+        color: #334155;
+        border-color: #cbd5e1;
+      }
+      .badge-bronze {
+        background: #ffedd5;
+        color: #7c2d12;
+        border-color: #ea580c;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .text-link:hover {
+        color: var(--primary-hover);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Grids & Cards */
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        align-items: center;
+      }
+
+      .card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+      }
+
+      .card-interactive {
+        transition:
+          transform 220ms var(--ease),
+          box-shadow 220ms var(--ease),
+          border-color 220ms var(--ease);
+      }
+      .card-interactive:hover {
+        transform: translateY(-2px);
+        border-color: rgba(22, 101, 52, 0.4);
+        box-shadow: 0 4px 12px -2px rgba(17, 28, 22, 0.08);
+      }
+
+      .card-dark {
+        background: var(--surface-dark-elevated);
+        border-color: var(--surface-dark-border);
+        color: var(--surface-natural);
+      }
+
+      .icon-well {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--mint);
+        color: var(--forest);
+        border: 1px solid rgba(22, 101, 52, 0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+
+      .stat-val {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .cta-banner {
+        background: var(--forest);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 36px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .media-box {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface-dark);
+      }
+
+      .media-scrim {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 24px;
+        background: linear-gradient(to top, rgba(17, 28, 22, 0.92), transparent);
+        color: #ffffff;
+      }
+
+      footer {
+        background: var(--surface-dark);
+        color: var(--surface-natural);
+        padding: 48px 0 32px;
+      }
+
+      @media (max-width: 900px) {
+        .grid-4,
+        .grid-3,
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container">
+        <span
+          ><strong>GreenCo Design System</strong> — Phase 03 / Module 02 Component Showcase</span
+        >
+        <span class="tag-dark">Isolated Preview • Interactive States Verified</span>
+      </div>
+    </div>
+
+    <!-- 1. NAVIGATION COMPONENT SHOWCASE -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="cii-chip">CII</span>
+          <span style="width: 1px; height: 20px; background: var(--border-strong)"></span>
+          <span style="font-family: var(--font-display); font-weight: 700; font-size: 18px"
+            >GreenCo</span
+          >
+        </a>
+
+        <nav class="nav-list" aria-label="Component Preview Navigation">
+          <a href="#ui-elements" class="nav-link active">Home</a>
+          <div class="dropdown-wrap">
+            <button
+              type="button"
+              id="ratingDropdownBtn"
+              class="nav-trigger"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-controls="ratingDropdownMenu"
+            >
+              Rating System ▾
+            </button>
+            <div id="ratingDropdownMenu" class="dropdown-menu" role="menu">
+              <p class="dropdown-desc">
+                Life-cycle framework, certification workflow &amp; state MoUs.
+              </p>
+              <a href="#content-components" class="dropdown-item" role="menuitem"
+                >Framework &amp; 10 Parameters</a
+              >
+              <a href="#content-components" class="dropdown-item" role="menuitem"
+                >Certification Process</a
+              >
+              <a href="#stats-band" class="dropdown-item" role="menuitem"
+                >Benefits &amp; Scorecard</a
+              >
+              <a href="#cta-section" class="dropdown-item" role="menuitem"
+                >State Programs (RSPCB / KSPCB)</a
+              >
+            </div>
+          </div>
+          <a href="#cert-cards" class="nav-link">Rated Companies</a>
+          <a href="#media-split" class="nav-link">Resources</a>
+          <a href="#cta-section" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="row-wrap">
+          <a href="#cta-section" class="btn btn-primary btn-sm desktop-login">Portal Login ↗</a>
+          <button type="button" id="mobileToggleBtn" class="mobile-toggle" aria-expanded="false">
+            ☰ Menu
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" class="mobile-drawer">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <a href="#ui-elements" class="nav-link active">Home</a>
+          <a href="#content-components" class="nav-link">Rating System</a>
+          <a href="#cert-cards" class="nav-link">Rated Companies</a>
+          <a href="#media-split" class="nav-link">Resources</a>
+          <a href="#cta-section" class="btn btn-primary" style="margin-top: 8px">Portal Login ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. UI ELEMENTS -->
+    <section id="ui-elements" class="section section-white">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">01 / UI Primitives</p>
+          <h2>Buttons, Badges &amp; Text Links</h2>
+          <p>
+            Accessible controls built with consistent padding, focus-visible rings, and
+            WCAG-verified palettes.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px">
+          <div class="row-wrap" style="margin-bottom: 16px">
+            <button type="button" class="btn btn-primary">Primary Button</button>
+            <button type="button" class="btn btn-forest">Forest Button</button>
+            <button type="button" class="btn btn-mint">Soft Mint Button</button>
+            <button type="button" class="btn btn-outline">Outline Button</button>
+            <button type="button" class="btn btn-ghost">Ghost Button</button>
+            <button type="button" class="btn btn-accent">Accent Green</button>
+            <button type="button" class="btn btn-primary btn-lg">Large CTA</button>
+            <button type="button" class="btn btn-outline btn-sm">Small Action</button>
+          </div>
+
+          <div class="row-wrap" style="padding-top: 16px; border-top: 1px solid var(--border)">
+            <span class="badge badge-brand">Brand Forest</span>
+            <span class="badge badge-mint">Version 3 Framework</span>
+            <span class="badge badge-neutral">Manufacturing</span>
+            <span class="badge badge-platinum">Platinum</span>
+            <span class="badge badge-gold">Gold</span>
+            <span class="badge badge-silver">Silver</span>
+            <span class="badge badge-bronze">Bronze</span>
+            <a href="#content-components" class="text-link" style="margin-left: auto"
+              >Explore Guidelines →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STATISTICS BLOCKS (DARK CONTRAST BAND) -->
+    <section id="stats-band" class="section section-dark">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">02 / Statistics Component</p>
+          <h2>National Footprint Metrics (Dark Surface)</h2>
+          <p>
+            Tabular numerals inside Pine Charcoal elevated cards for high-contrast scorecard
+            presentation.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card card-dark">
+            <div class="stat-val" style="color: var(--accent)">1,106+</div>
+            <div style="font-size: 14px; font-weight: 600; margin-top: 6px">
+              Companies Working on GreenCo
+            </div>
+            <div style="font-size: 12px; color: #b8c4bc; margin-top: 2px">
+              Across 27+ industrial sectors
+            </div>
+          </div>
+          <div class="card card-dark">
+            <div class="stat-val" style="color: var(--accent)">737+</div>
+            <div style="font-size: 14px; font-weight: 600; margin-top: 6px">
+              GreenCo Rated Companies
+            </div>
+            <div style="font-size: 12px; color: #b8c4bc; margin-top: 2px">
+              Verified 3-year assessments
+            </div>
+          </div>
+          <div class="card card-dark">
+            <div class="stat-val" style="color: var(--accent)">75+</div>
+            <div style="font-size: 14px; font-weight: 600; margin-top: 6px">
+              Indian Railway Units
+            </div>
+            <div style="font-size: 12px; color: #b8c4bc; margin-top: 2px">
+              Workshops, depots &amp; stations
+            </div>
+          </div>
+          <div class="card card-dark">
+            <div class="stat-val" style="color: var(--accent)">₹3,420+ Cr</div>
+            <div style="font-size: 14px; font-weight: 600; margin-top: 6px">
+              Annual Recurring Savings
+            </div>
+            <div style="font-size: 12px; color: #b8c4bc; margin-top: 2px">
+              Energy, water &amp; material gains
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURE & CERTIFICATION CARDS -->
+    <section id="content-components" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">03 / Feature &amp; Certification Cards</p>
+          <h2>Interactive Card Archetypes</h2>
+          <p>
+            Hover cards lift subtly (<code>-2px</code>, <code>220ms</code>) while displaying
+            structured IconContainers and tier badges.
+          </p>
+        </div>
+
+        <div id="cert-cards" class="grid-3">
+          <div class="card card-interactive">
+            <div class="icon-well">⚡</div>
+            <h3 style="font-size: 20px; margin-bottom: 8px">Energy &amp; GHG Management</h3>
+            <p style="font-size: 14px; color: var(--fg-secondary); margin: 0 0 16px">
+              FeatureCard component for the 10 LCA parameters and advisory services.
+            </p>
+            <a href="#media-split" class="text-link">View Parameter →</a>
+          </div>
+
+          <div class="card card-interactive">
+            <div style="margin-bottom: 10px">
+              <span class="badge badge-platinum">GreenCo Platinum</span>
+            </div>
+            <h3 style="font-size: 20px; margin-bottom: 6px">CertificationCard Component</h3>
+            <p style="font-size: 14px; color: var(--fg-secondary); margin: 0 0 16px">
+              Structured card for rated enterprise listings and special certification pathways.
+            </p>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                border-top: 1px solid var(--border);
+                padding-top: 12px;
+                font-size: 12px;
+              "
+            >
+              <div>
+                <span style="color: var(--muted)">Sector</span><br /><strong>Cement</strong>
+              </div>
+              <div>
+                <span style="color: var(--muted)">Validity</span><br /><strong>36 Months</strong>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card card-interactive"
+            style="background: var(--surface-mist); border-color: rgba(22, 101, 52, 0.2)"
+          >
+            <div style="margin-bottom: 10px">
+              <span class="badge badge-gold">State Program</span>
+            </div>
+            <h3 style="font-size: 20px; margin-bottom: 6px">Mist Mint Highlight Card</h3>
+            <p style="font-size: 14px; color: var(--fg-secondary); margin: 0 0 16px">
+              Used for RSPCB / KSPCB state pollution board joint initiatives and featured guides.
+            </p>
+            <a href="#cta-section" class="text-link">Read MoU Details →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MEDIA + TEXT SPLIT & CTA BANNER -->
+    <section id="media-split" class="section section-white">
+      <div class="container">
+        <div class="grid-2" style="margin-bottom: 56px">
+          <div>
+            <p class="eyebrow">04 / MediaTextSection Component</p>
+            <h2 style="font-size: 32px; margin-bottom: 12px">
+              Structured Process &amp; Case Study Split
+            </h2>
+            <p style="color: var(--fg-secondary); margin: 0 0 20px">
+              Responsive 12-column image and text layout supporting left/right media alignment and
+              high-contrast mineral scrim captions.
+            </p>
+            <a href="#cta-section" class="text-link">Explore Case Studies →</a>
+          </div>
+          <div class="media-box">
+            <svg viewBox="0 0 600 340" width="100%" style="display: block" aria-hidden="true">
+              <rect width="600" height="340" fill="#182920" />
+              <circle cx="470" cy="110" r="85" fill="#4AB251" fill-opacity="0.22" />
+              <rect
+                x="48"
+                y="130"
+                width="210"
+                height="130"
+                rx="8"
+                fill="#111C16"
+                stroke="#283E31"
+              />
+              <polygon
+                points="300,250 385,155 540,155 510,250"
+                fill="#22C55E"
+                fill-opacity="0.2"
+                stroke="#22C55E"
+              />
+            </svg>
+            <div class="media-scrim">
+              <div
+                style="
+                  font-size: 12px;
+                  color: var(--accent);
+                  font-weight: 600;
+                  text-transform: uppercase;
+                "
+              >
+                Verified Assessment
+              </div>
+              <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px">
+                Life-Cycle Environmental Performance Across Operations
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cta-section" class="cta-banner">
+          <div>
+            <p class="eyebrow" style="color: var(--accent)">05 / CTABanner Component</p>
+            <h2 style="font-size: 26px; color: #ffffff; margin-bottom: 6px">
+              Ready to Start Your GreenCo Rating Journey?
+            </h2>
+            <p style="margin: 0; color: #b8c4bc; max-width: 58ch; font-size: 15px">
+              Register online through the CII GreenCo Assessment Portal or access Version 3
+              Manufacturing Guidelines.
+            </p>
+          </div>
+          <div class="row-wrap">
+            <a
+              href="https://portal.greenco.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent btn-lg"
+            >
+              Apply on Portal ↗
+            </a>
+            <a
+              href="#ui-elements"
+              class="btn btn-outline"
+              style="background: transparent; color: #ffffff; border-color: #3d634d"
+            >
+              Download Guidelines
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer>
+      <div
+        class="container"
+        style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px"
+      >
+        <div>
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 18px">
+            CII GreenCo Rating System
+          </div>
+          <p style="font-size: 13px; color: #b8c4bc; max-width: 42ch; margin: 6px 0 0">
+            CII — Sohrabji Godrej Green Business Centre, Hyderabad. Footer architecture on Pine
+            Charcoal (#111C16).
+          </p>
+        </div>
+        <div style="font-size: 13px; color: #b8c4bc">
+          © 2026 Confederation of Indian Industry (CII)
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const ratingBtn = document.getElementById('ratingDropdownBtn');
+      const ratingMenu = document.getElementById('ratingDropdownMenu');
+      const mobileBtn = document.getElementById('mobileToggleBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      ratingBtn.addEventListener('click', () => {
+        const next = ratingBtn.getAttribute('aria-expanded') !== 'true';
+        ratingBtn.setAttribute('aria-expanded', String(next));
+        ratingMenu.classList.toggle('open', next);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ratingBtn.setAttribute('aria-expanded', 'false');
+          ratingMenu.classList.remove('open');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!ratingBtn.contains(e.target) && !ratingMenu.contains(e.target)) {
+          ratingBtn.setAttribute('aria-expanded', 'false');
+          ratingMenu.classList.remove('open');
+        }
+      });
+
+      mobileBtn.addEventListener('click', () => {
+        const next = mobileBtn.getAttribute('aria-expanded') !== 'true';
+        mobileBtn.setAttribute('aria-expanded', String(next));
+        mobileDrawer.classList.toggle('open', next);
+      });
+    </script>
+  </body>
+</html>

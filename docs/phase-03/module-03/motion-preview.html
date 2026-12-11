@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenCo Motion & Interaction Preview — Phase 03 Module 03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --natural: #f7f9f5;
+        --mist: #edf7f0;
+        --dark: #111c16;
+        --dark-card: #182920;
+        --dark-border: #283e31;
+        --fg: #17231c;
+        --fg-secondary: #4b5950;
+        --muted: #647067;
+        --primary: #166534;
+        --primary-hover: #0f3d21;
+        --forest: #14532d;
+        --accent: #22c55e;
+        --mint: #dcfce7;
+        --border: #dce3dd;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: var(--fg);
+        background: var(--natural);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body.reduce-motion *,
+      body.reduce-motion *::before,
+      body.reduce-motion *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* 1. Scroll Progress Bar */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--primary);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 100;
+        pointer-events: none;
+      }
+
+      /* 2. Sticky Header with Scroll Elevation */
+      .preview-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        transition: box-shadow 220ms var(--ease);
+      }
+
+      .preview-header.scrolled {
+        box-shadow: 0 6px 20px -4px rgba(17, 28, 22, 0.12);
+      }
+
+      .header-inner {
+        min-height: 72px;
+        padding: 10px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .nav-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dropdown-wrap {
+        position: relative;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        height: 40px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background-color 150ms var(--ease),
+          border-color 150ms var(--ease),
+          color 150ms var(--ease),
+          transform 150ms var(--ease);
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-outline {
+        background: #fff;
+        color: var(--fg);
+        border-color: #c2cdc4;
+      }
+      .btn-outline:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .dropdown-panel {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        width: 260px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px;
+        box-shadow: 0 12px 28px -6px rgba(17, 28, 22, 0.14);
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+        pointer-events: none;
+        transition:
+          opacity 150ms var(--ease),
+          transform 150ms var(--ease);
+      }
+
+      .dropdown-panel.open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .dropdown-link {
+        display: block;
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: var(--fg);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .dropdown-link:hover {
+        background: var(--mist);
+        color: var(--forest);
+      }
+
+      section {
+        padding: 72px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .surface-white {
+        background: #fff;
+      }
+
+      .surface-dark {
+        background: var(--dark);
+        color: var(--natural);
+        border-color: var(--dark-border);
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--primary);
+        margin: 0 0 8px;
+      }
+
+      .surface-dark .eyebrow {
+        color: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: 'Manrope', system-ui, sans-serif;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      /* 3. Motion Reveal Classes */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 500ms var(--ease),
+          transform 500ms var(--ease);
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .stagger-item {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 500ms var(--ease),
+          transform 500ms var(--ease);
+      }
+
+      .stagger-grid.in-view .stagger-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-grid.in-view .stagger-item:nth-child(2) {
+        transition-delay: 80ms;
+      }
+      .stagger-grid.in-view .stagger-item:nth-child(3) {
+        transition-delay: 160ms;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        transition:
+          transform 220ms var(--ease),
+          box-shadow 220ms var(--ease),
+          border-color 220ms var(--ease);
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(22, 101, 52, 0.4);
+        box-shadow: 0 6px 18px -4px rgba(17, 28, 22, 0.09);
+      }
+
+      /* 4. Image Scale Reveal & Parallax Frame */
+      .split-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .media-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--dark);
+      }
+
+      .image-reveal-inner {
+        opacity: 0;
+        transform: scale(1.04);
+        transition:
+          opacity 650ms var(--ease),
+          transform 650ms var(--ease);
+      }
+
+      .image-reveal-inner.in-view {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .parallax-inner {
+        will-change: transform;
+        transition: transform 60ms linear;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .kpi-card {
+        background: var(--dark-card);
+        border: 1px solid var(--dark-border);
+        border-radius: 12px;
+        padding: 24px;
+      }
+
+      .kpi-val {
+        font-family: 'Manrope', sans-serif;
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .replay-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      @media (max-width: 900px) {
+        .stagger-grid,
+        .split-grid,
+        .kpi-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="scrollBar" class="scroll-progress" aria-hidden="true"></div>
+
+    <header id="siteHeader" class="preview-header">
+      <div class="container header-inner">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span
+            style="
+              font-family: Manrope, sans-serif;
+              font-weight: 800;
+              font-size: 16px;
+              color: var(--forest);
+            "
+            >GreenCo Motion Study</span
+          >
+        </div>
+
+        <div class="nav-group">
+          <div class="dropdown-wrap">
+            <button
+              type="button"
+              id="dropdownBtn"
+              class="btn btn-outline"
+              aria-expanded="false"
+              aria-controls="dropdownPanel"
+            >
+              Dropdown Motion ▾
+            </button>
+            <div id="dropdownPanel" class="dropdown-panel" role="menu">
+              <a href="#reveal-section" class="dropdown-link" role="menuitem"
+                >Fade &amp; Stagger Reveals</a
+              >
+              <a href="#kpi-section" class="dropdown-link" role="menuitem">Count-Up KPIs</a>
+              <a href="#parallax-section" class="dropdown-link" role="menuitem"
+                >Desktop Parallax &amp; Image Reveal</a
+              >
+            </div>
+          </div>
+
+          <button type="button" id="reducedMotionBtn" class="btn btn-primary" aria-pressed="false">
+            Reduced Motion: OFF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="surface-white">
+      <div class="container">
+        <div class="reveal in-view">
+          <p class="eyebrow">Phase 03 / Module 03 — Motion &amp; Interaction System</p>
+          <h1 style="font-size: 40px; max-width: 24ch; line-height: 1.15; margin-bottom: 14px">
+            Restrained, GPU-Composited Enterprise Motion
+          </h1>
+          <p style="max-width: 62ch; color: var(--fg-secondary); margin: 0">
+            Scroll down to observe the top scroll-progress bar, sticky header shadow shift,
+            staggered card entrances, count-up metrics, image scale reveals, and desktop-only
+            parallax. Toggle <strong>Reduced Motion</strong> in the header at any time to verify
+            accessibility parity.
+          </p>
+          <div class="replay-bar">
+            <a href="#reveal-section" class="btn btn-primary">Scroll to Stagger Reveals ↓</a>
+            <button type="button" id="replayBtn" class="btn btn-outline">
+              Replay Viewport Reveals
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reveal-section">
+      <div class="container">
+        <div class="reveal" data-observe style="margin-bottom: 32px">
+          <p class="eyebrow">01 / StaggerGroup &amp; StaggerItem</p>
+          <h2 style="font-size: 30px">Coordinated Card Entrances (80ms Stagger)</h2>
+        </div>
+
+        <div class="stagger-grid" data-observe>
+          <div class="card stagger-item">
+            <h3 style="font-size: 19px; margin-bottom: 8px">Motion Reveals</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--fg-secondary)">
+              Transform + opacity entrances (`20px` slide, `500ms`) with `once: true` so content
+              remains visible when scrolling back up.
+            </p>
+          </div>
+          <div class="card stagger-item">
+            <h3 style="font-size: 19px; margin-bottom: 8px">Hover Micro-Lift</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--fg-secondary)">
+              Hovering elevates interactive cards by `-2px` over `220ms` with a crisp border shift
+              (`#166534`).
+            </p>
+          </div>
+          <div class="card stagger-item">
+            <h3 style="font-size: 19px; margin-bottom: 8px">Zero Layout Shift</h3>
+            <p style="margin: 0; font-size: 14px; color: var(--fg-secondary)">
+              No `width`, `height`, or `margin` animations; elements reserve full layout geometry
+              prior to reveal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kpi-section" class="surface-dark">
+      <div class="container">
+        <div class="reveal" data-observe style="margin-bottom: 32px">
+          <p class="eyebrow">02 / GSAP ScrollTrigger Count-Up</p>
+          <h2 style="font-size: 30px; color: #fff">Impact Metric Count-Up</h2>
+        </div>
+
+        <div class="kpi-grid" data-observe id="kpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="1106" data-suffix="+">1106+</div>
+            <div style="font-size: 14px; margin-top: 4px">Companies Working</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="737" data-suffix="+">737+</div>
+            <div style="font-size: 14px; margin-top: 4px">GreenCo Rated</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="75" data-suffix="+">75+</div>
+            <div style="font-size: 14px; margin-top: 4px">Railway Units</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" data-count="3420" data-prefix="₹" data-suffix="+ Cr">
+              ₹3420+ Cr
+            </div>
+            <div style="font-size: 14px; margin-top: 4px">Verified Savings</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="parallax-section" class="surface-white">
+      <div class="container">
+        <div class="split-grid">
+          <div class="reveal" data-observe>
+            <p class="eyebrow">03 / ImageReveal &amp; Desktop ParallaxFrame</p>
+            <h2 style="font-size: 30px; margin-bottom: 12px">
+              Subtle Scroll-Driven Depth (`>= 1024px` Only)
+            </h2>
+            <p style="color: var(--fg-secondary); margin: 0">
+              Media containers perform a `1.04 → 1.0` scale settle on entry while desktop
+              fine-pointer viewports apply subtle vertical parallax (`<= 10%`), automatically
+              disabled on tablet, mobile, and reduced-motion setups.
+            </p>
+          </div>
+
+          <div class="media-frame">
+            <div class="image-reveal-inner" data-observe>
+              <div id="parallaxEl" class="parallax-inner">
+                <svg viewBox="0 0 600 380" width="100%" style="display: block" aria-hidden="true">
+                  <rect width="600" height="380" fill="#14532D" />
+                  <circle cx="460" cy="100" r="85" fill="#22C55E" fill-opacity="0.24" />
+                  <rect
+                    x="60"
+                    y="140"
+                    width="230"
+                    height="150"
+                    rx="10"
+                    fill="#111C16"
+                    stroke="#283E31"
+                  />
+                  <polygon
+                    points="310,275 405,155 545,155 510,275"
+                    fill="#22C55E"
+                    fill-opacity="0.22"
+                    stroke="#22C55E"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const scrollBar = document.getElementById('scrollBar');
+      const header = document.getElementById('siteHeader');
+      const parallaxEl = document.getElementById('parallaxEl');
+      const dropdownBtn = document.getElementById('dropdownBtn');
+      const dropdownPanel = document.getElementById('dropdownPanel');
+      const reducedMotionBtn = document.getElementById('reducedMotionBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      let manualReduceMotion = false;
+
+      function isReduced() {
+        return manualReduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      // Dropdown interaction
+      dropdownBtn.addEventListener('click', () => {
+        const next = dropdownBtn.getAttribute('aria-expanded') !== 'true';
+        dropdownBtn.setAttribute('aria-expanded', String(next));
+        dropdownPanel.classList.toggle('open', next);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dropdownBtn.setAttribute('aria-expanded', 'false');
+          dropdownPanel.classList.remove('open');
+        }
+      });
+
+      // Reduced-motion toggle
+      reducedMotionBtn.addEventListener('click', () => {
+        manualReduceMotion = !manualReduceMotion;
+        document.body.classList.toggle('reduce-motion', manualReduceMotion);
+        reducedMotionBtn.setAttribute('aria-pressed', String(manualReduceMotion));
+        reducedMotionBtn.textContent = manualReduceMotion
+          ? 'Reduced Motion: ON'
+          : 'Reduced Motion: OFF';
+        if (manualReduceMotion) {
+          parallaxEl.style.transform = 'none';
+          document.querySelectorAll('[data-observe]').forEach((el) => el.classList.add('in-view'));
+        }
+      });
+
+      // Scroll progress + header elevation + desktop parallax
+      window.addEventListener(
+        'scroll',
+        () => {
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+          scrollBar.style.transform = `scaleX(${progress})`;
+          header.classList.toggle('scrolled', window.scrollY > 12);
+
+          if (!isReduced() && window.innerWidth >= 1024) {
+            const rect = parallaxEl.getBoundingClientRect();
+            const centerOffset =
+              (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+            parallaxEl.style.transform = `translate3d(0, ${(-centerOffset * 18).toFixed(1)}px, 0)`;
+          } else {
+            parallaxEl.style.transform = 'none';
+          }
+        },
+        { passive: true }
+      );
+
+      // Intersection Observer reveals & KPI Count-Up
+      function animateCounters() {
+        document.querySelectorAll('.kpi-val[data-count]').forEach((el) => {
+          const target = Number(el.dataset.count);
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          if (isReduced()) {
+            el.textContent = `${prefix}${target}${suffix}`;
+            return;
+          }
+          const start = performance.now();
+          const duration = 900;
+          function tick(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              if (entry.target.id === 'kpiGrid') {
+                animateCounters();
+              }
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      function observeAll() {
+        document.querySelectorAll('[data-observe]').forEach((el) => {
+          el.classList.remove('in-view');
+          observer.observe(el);
+        });
+      }
+
+      observeAll();
+      replayBtn.addEventListener('click', () => {
+        observeAll();
+      });
+    </script>
+  </body>
+</html>
