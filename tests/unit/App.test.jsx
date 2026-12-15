@@ -32,7 +32,7 @@ describe('Application Routing & Homepage Hero Experience', () => {
     expect(screen.getByRole('main')).toBeInTheDocument();
 
     const applyCtas = screen.getAllByRole('link', { name: /Apply for GreenCo Rating/i });
-    expect(applyCtas[0]).toHaveAttribute('href', 'https://portal.greenco.in/');
+    expect(applyCtas[0]).toHaveAttribute('href', 'https://green-co.cubegtp.com');
 
     const exploreCta = screen.getByRole('link', { name: /Explore Rating System/i });
     expect(exploreCta).toHaveAttribute('href', '/rating');

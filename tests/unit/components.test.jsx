@@ -29,7 +29,7 @@ describe('Design System Reusable Components', () => {
 
     const mobileNav = screen.getByRole('navigation', { name: 'Mobile Navigation' });
     expect(mobileNav).toBeInTheDocument();
-    expect(mobileNav.querySelector('a[href="https://portal.greenco.in/"]')).toBeInTheDocument();
+    expect(mobileNav.querySelector('a[href="https://green-co.cubegtp.com"]')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Close navigation menu' }));
     await waitForElementToBeRemoved(() =>

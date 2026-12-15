@@ -4,7 +4,7 @@ import { ROUTES } from './routes';
  * External official CII GreenCo portals preserved from the existing website.
  */
 export const EXTERNAL_PORTALS = {
-  PORTAL_LOGIN: 'https://portal.greenco.in/',
+  PORTAL_LOGIN: 'https://green-co.cubegtp.com',
   ELEARNING: 'https://ciielearn.in/',
   ENV_AWARD: 'https://envaward.greenco.in/ciienv/envaward.php',
   CII_HOME: 'https://www.cii.in/',
