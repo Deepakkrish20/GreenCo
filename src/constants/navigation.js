@@ -18,73 +18,101 @@ export const EXTERNAL_PORTALS = {
 };
 
 /**
- * Primary navigation items aligned with the verified greenco.in sitemap.
+ * Primary navigation items matching the 8 approved GreenCo navbar labels
+ * and verified dropdown sub-pages.
  */
 export const PRIMARY_NAV_ITEMS = [
-  { label: 'Home', path: ROUTES.HOME },
+  { label: 'HOME', path: ROUTES.HOME },
   {
-    label: 'About',
+    label: 'ABOUT US',
     path: ROUTES.ABOUT,
     description: 'Confederation of Indian Industry & CII-Godrej GBC overview.',
     children: [
-      { label: 'About CII & GreenCo', path: ROUTES.ABOUT },
-      { label: 'Careers & GreenCo Team', path: `${ROUTES.ABOUT}#careers` },
-      { label: 'CII Official Portal', href: EXTERNAL_PORTALS.CII_HOME, external: true },
+      { label: 'Council overview & purpose', path: ROUTES.ABOUT_COUNCIL },
+      { label: 'Vision, mission & journey', path: ROUTES.ABOUT_VISION_MISSION },
+      { label: 'Leadership & governance', path: ROUTES.ABOUT_LEADERSHIP },
+      { label: 'CII Green Business Centre', path: ROUTES.ABOUT_CII_GBC },
     ],
   },
   {
-    label: 'Rating System',
+    label: 'GREENCO RATING',
     path: ROUTES.RATING,
-    description: 'Life-cycle framework, certification workflow, and state MoUs.',
+    description: 'Life-cycle framework, criteria, rating levels, and registration.',
     children: [
-      { label: 'Framework & 10 Parameters', path: ROUTES.RATING },
-      { label: 'Certification Process', path: `${ROUTES.RATING}#process` },
-      { label: 'Benefits & Scorecard', path: `${ROUTES.RATING}#scorecard` },
-      { label: 'State Programs (RSPCB / KSPCB)', path: `${ROUTES.RATING}#programs` },
-      {
-        label: 'Apply for GreenCo Rating',
-        href: EXTERNAL_PORTALS.PORTAL_LOGIN,
-        external: true,
-      },
+      { label: 'Framework & criteria', path: ROUTES.RATING_FRAMEWORK },
+      { label: 'Rating levels & benefits', path: ROUTES.RATING_LEVELS },
+      { label: 'Process, eligibility & FAQs', path: ROUTES.RATING_PROCESS },
+      { label: 'GreenCo Lite', path: ROUTES.RATING_LITE },
+      { label: 'Apply / register', href: EXTERNAL_PORTALS.PORTAL_LOGIN, external: true },
     ],
   },
   {
-    label: 'Rated Companies',
+    label: 'SOLUTIONS & SERVICES',
+    path: `${ROUTES.RATING}#certifications`,
+    description: 'Targeted certifications, technical advisory, and implementation.',
+    children: [
+      { label: 'Sustainability strategy', path: ROUTES.SOLUTIONS_STRATEGY },
+      { label: 'Net zero & decarbonisation', path: ROUTES.SOLUTIONS_NET_ZERO },
+      { label: 'Water, waste & circularity', path: ROUTES.SOLUTIONS_WATER_WASTE },
+      { label: 'LCA, carbon & supply chain', path: ROUTES.SOLUTIONS_LCA_CARBON },
+      { label: 'Training & implementation', path: ROUTES.SOLUTIONS_TRAINING },
+    ],
+  },
+  {
+    label: 'INDUSTRY IMPACT',
     path: ROUTES.COMPANIES,
-    description: 'Certified enterprise directory and GreenCo Forums.',
+    description: 'National impact metrics, rated directory, and sector reports.',
     children: [
-      { label: 'Rated Companies Directory', path: ROUTES.COMPANIES },
-      { label: 'GreenCo Forums', path: `${ROUTES.COMPANIES}#forum` },
+      { label: 'Impact dashboard', path: ROUTES.IMPACT_DASHBOARD },
+      { label: 'Rated company directory', path: ROUTES.IMPACT_DIRECTORY },
+      { label: 'Sector-wise impact', path: ROUTES.IMPACT_SECTOR_WISE },
+      { label: 'Success stories & annual reports', path: ROUTES.IMPACT_SUCCESS_STORIES },
     ],
   },
   {
-    label: 'Resources',
+    label: 'INITIATIVES',
+    path: ROUTES.INITIATIVES_FORUMS,
+    description: 'Industry coalitions, materials circularity, regional forums, and MSME programs.',
+    children: [
+      { label: 'Auto supply chain coalition', path: ROUTES.INITIATIVES_AUTO_COALITION },
+      { label: 'Materials circularity', path: ROUTES.INITIATIVES_CIRCULARITY },
+      { label: 'GreenCo Forums', path: ROUTES.INITIATIVES_FORUMS },
+      { label: 'MSME & sector programmes', path: ROUTES.INITIATIVES_MSME },
+    ],
+  },
+  {
+    label: 'KNOWLEDGE CENTRE',
     path: ROUTES.RESOURCES,
-    description: 'Reference guides, annual reports, case studies, and facilitators.',
+    description: 'Reports, guidelines, toolkits, articles, and video coverage.',
     children: [
-      { label: 'Reference Guides (v3)', path: ROUTES.RESOURCES },
-      { label: 'Publications & Annual Reports', path: `${ROUTES.RESOURCES}#publications` },
-      { label: 'GreenCo Case Studies', path: `${ROUTES.RESOURCES}#case-studies` },
-      { label: 'GreenCo Facilitators', path: `${ROUTES.RESOURCES}#facilitators` },
-      { label: 'GreenCo Videos & Media', path: `${ROUTES.RESOURCES}#videos` },
-      {
-        label: 'GreenCo E-Learning',
-        href: EXTERNAL_PORTALS.ELEARNING,
-        external: true,
-      },
+      { label: 'Reports & guidelines', path: ROUTES.KNOWLEDGE_REPORTS },
+      { label: 'Case studies & toolkits', path: ROUTES.KNOWLEDGE_CASE_STUDIES },
+      { label: 'Blogs and Expert articles', path: ROUTES.KNOWLEDGE_BLOGS },
+      { label: 'Videos & media coverage', path: ROUTES.KNOWLEDGE_VIDEOS },
     ],
   },
   {
-    label: 'Events',
+    label: 'EVENTS & ENGAGEMENT',
     path: ROUTES.EVENTS,
-    description: 'National summits, sustainability leagues, and best practice awards.',
+    alignRight: true,
+    description: 'National summits, workshops, webinars, and training calendars.',
     children: [
-      { label: '2026 Events Calendar', path: ROUTES.EVENTS },
-      { label: 'CII GreenCo Summit', href: EXTERNAL_PORTALS.GREENCO_SUMMIT, external: true },
-      { label: 'Indian Green Champions League', href: EXTERNAL_PORTALS.IGCL, external: true },
-      { label: 'Environmental Best Practices Award', href: EXTERNAL_PORTALS.ENV_AWARD, external: true },
-      { label: 'Waste Management Summit', href: EXTERNAL_PORTALS.WASTE_SUMMIT, external: true },
+      { label: 'Summits & awards', path: ROUTES.EVENTS_SUMMITS },
+      { label: 'Workshops & webinars', path: ROUTES.EVENTS_WORKSHOPS },
+      { label: 'Training calendar', path: ROUTES.EVENTS_TRAINING },
+      { label: 'Past event highlights', path: ROUTES.EVENTS_HIGHLIGHTS },
     ],
   },
-  { label: 'Contact', path: ROUTES.CONTACT },
+  {
+    label: 'GET INVOLVED',
+    path: ROUTES.CONTACT,
+    alignRight: true,
+    description: 'Apply for rating, request technical advisory, or partner with CII-GreenCo.',
+    children: [
+      { label: 'Apply for a rating', href: EXTERNAL_PORTALS.PORTAL_LOGIN, external: true },
+      { label: 'Request consultation', path: ROUTES.GET_INVOLVED_CONSULTATION },
+      { label: 'Partner / participate', path: ROUTES.GET_INVOLVED_PARTNER },
+      { label: 'Contact the GreenCo team', path: ROUTES.GET_INVOLVED_CONTACT },
+    ],
+  },
 ];

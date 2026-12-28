@@ -45,13 +45,45 @@ describe('Design System Reusable Components', () => {
       </MemoryRouter>
     );
 
-    const trigger = screen.getByRole('button', { name: /Rating System/i });
+    const trigger = screen.getByRole('button', { name: /GREENCO RATING/i });
     await user.click(trigger);
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('menu', { name: 'Rating System submenu' })).toBeInTheDocument();
+    expect(screen.getByRole('menu', { name: 'GREENCO RATING submenu' })).toBeInTheDocument();
+    const applyMenuItem = screen.getByRole('menuitem', { name: 'Apply / register' });
+    expect(applyMenuItem).toHaveAttribute('href', 'https://green-co.cubegtp.com');
+    expect(applyMenuItem).toHaveAttribute('target', '_blank');
 
     await user.keyboard('{Escape}');
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('keeps at most one desktop dropdown open when hovering across navbar items', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter>
+        <Header />
+      </MemoryRouter>
+    );
+
+    const aboutTrigger = screen.getByRole('button', { name: /ABOUT US/i });
+    const ratingTrigger = screen.getByRole('button', { name: /GREENCO RATING/i });
+    const homeLink = screen.getByRole('link', { name: 'HOME' });
+
+    await user.hover(aboutTrigger);
+    expect(aboutTrigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getAllByRole('menu')).toHaveLength(1);
+    expect(screen.getByRole('menu', { name: 'ABOUT US submenu' })).toBeInTheDocument();
+
+    await user.hover(ratingTrigger);
+    expect(aboutTrigger).toHaveAttribute('aria-expanded', 'false');
+    expect(ratingTrigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getAllByRole('menu')).toHaveLength(1);
+    expect(screen.getByRole('menu', { name: 'GREENCO RATING submenu' })).toBeInTheDocument();
+    expect(screen.queryByRole('menu', { name: 'ABOUT US submenu' })).not.toBeInTheDocument();
+
+    await user.hover(homeLink);
+    expect(ratingTrigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
   it('renders UI primitives, layout sections, and content cards accurately', () => {

@@ -62,9 +62,9 @@ export function RatedCompaniesSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="GreenCo Rated Leaders"
+              eyebrow="Success Stories & Rated Leaders"
               title="Recent GreenCo Rated Companies."
-              description="Leading Indian industrial plants and service campuses verified under CII-GreenCo environmental standards."
+              description="Verified outcomes and leading Indian manufacturing plants certified under CII-GreenCo environmental standards."
             />
           </Reveal>
 
@@ -278,12 +278,20 @@ export function RatedCompaniesSection() {
             </span>
           </div>
 
-          <Button asChild size="lg" className="rounded-full">
-            <Link to={ROUTES.COMPANIES}>
-              View All Rated Companies
-              <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button asChild variant="outline" size="lg" className="rounded-full bg-white">
+              <Link to={ROUTES.IMPACT_SUCCESS_STORIES}>
+                Explore Case Studies
+                <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" className="rounded-full">
+              <Link to={ROUTES.COMPANIES}>
+                View All Rated Companies
+                <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         </Reveal>
       </Container>
     </Section>

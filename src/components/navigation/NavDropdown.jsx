@@ -1,14 +1,23 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import { DROPDOWN_TRANSITION } from '@/constants/motion';
 import { cn } from '@/utils/cn';
 
 /**
  * Accessible desktop dropdown supporting light and rich botanical dark header surfaces.
+ * When controlled by Header, only one dropdown can remain open at a time with instant switching.
  */
-export function NavDropdown({ item, dark = false }) {
+export function NavDropdown({
+  item,
+  dark = false,
+  isControlled = false,
+  isOpen: controlledOpen = false,
+  openedByHover: controlledOpenedByHover = false,
+  onOpenRequest,
+  onCloseRequest,
+}) {
   const { pathname } = useLocation();
   const [openAtPath, setOpenAtPath] = useState(null);
   const hoverOpenedRef = useRef(false);
@@ -16,7 +25,7 @@ export function NavDropdown({ item, dark = false }) {
   const containerRef = useRef(null);
   const menuId = useId();
 
-  const isOpen = openAtPath === pathname;
+  const isOpen = isControlled ? controlledOpen : openAtPath === pathname;
   const isRouteActive = pathname === item.path;
 
   const clearCloseTimer = () => {
@@ -27,18 +36,27 @@ export function NavDropdown({ item, dark = false }) {
   };
 
   const openMenu = (viaHover = false) => {
+    if (isControlled) {
+      onOpenRequest?.(viaHover);
+      return;
+    }
     clearCloseTimer();
     hoverOpenedRef.current = viaHover;
     setOpenAtPath(pathname);
   };
 
   const closeMenu = () => {
+    if (isControlled) {
+      onCloseRequest?.();
+      return;
+    }
     clearCloseTimer();
     hoverOpenedRef.current = false;
     setOpenAtPath(null);
   };
 
   const scheduleHoverClose = () => {
+    if (isControlled) return;
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
       if (hoverOpenedRef.current) {
@@ -51,8 +69,16 @@ export function NavDropdown({ item, dark = false }) {
   useEffect(() => () => clearCloseTimer(), []);
 
   const handleToggleClick = () => {
-    if (isOpen && hoverOpenedRef.current) {
-      hoverOpenedRef.current = false;
+    const currentlyOpenedByHover = isControlled
+      ? controlledOpenedByHover
+      : hoverOpenedRef.current;
+
+    if (isOpen && currentlyOpenedByHover) {
+      if (isControlled) {
+        onOpenRequest?.(false);
+      } else {
+        hoverOpenedRef.current = false;
+      }
       return;
     }
     if (isOpen) {
@@ -63,7 +89,7 @@ export function NavDropdown({ item, dark = false }) {
   };
 
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (isControlled || !isOpen) return undefined;
 
     const handlePointerDown = (event) => {
       if (containerRef.current && !containerRef.current.contains(event.target)) {
@@ -93,7 +119,7 @@ export function NavDropdown({ item, dark = false }) {
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isControlled, isOpen]);
 
   return (
     <div
@@ -101,10 +127,15 @@ export function NavDropdown({ item, dark = false }) {
       className="relative"
       onMouseEnter={() => {
         clearCloseTimer();
-        if (!isOpen) openMenu(true);
+        if (isControlled) {
+          // Immediately claim active dropdown so any previously hovered sibling closes at once.
+          if (!isOpen) onOpenRequest?.(true);
+        } else if (!isOpen) {
+          openMenu(true);
+        }
       }}
       onMouseLeave={() => {
-        if (hoverOpenedRef.current) scheduleHoverClose();
+        if (!isControlled && hoverOpenedRef.current) scheduleHoverClose();
       }}
     >
       <button
@@ -114,7 +145,7 @@ export function NavDropdown({ item, dark = false }) {
         aria-controls={menuId}
         onClick={handleToggleClick}
         className={cn(
-          'inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-fast ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          'inline-flex items-center gap-0.5 whitespace-nowrap rounded-full px-1.5 py-1.5 text-[9.5px] font-medium tracking-tight transition-colors duration-fast ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-2 xl:text-[10.5px]',
           dark
             ? isRouteActive || isOpen
               ? 'bg-white/15 text-white'
@@ -127,29 +158,30 @@ export function NavDropdown({ item, dark = false }) {
         <span>{item.label}</span>
         <ChevronDown
           className={cn(
-            'h-3.5 w-3.5 transition-transform duration-fast ease-standard',
+            'h-3 w-3 transition-transform duration-fast ease-standard',
             isOpen && 'rotate-180'
           )}
           aria-hidden="true"
         />
       </button>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id={menuId}
-            role="menu"
-            data-lenis-prevent
-            aria-label={`${item.label} submenu`}
-            initial={DROPDOWN_TRANSITION.initial}
-            animate={DROPDOWN_TRANSITION.animate}
-            exit={DROPDOWN_TRANSITION.exit}
-            transition={DROPDOWN_TRANSITION.transition}
-            className="absolute left-0 top-full z-50 w-72 pt-2"
-          >
-            <div
-              className={cn(
-                'max-h-[75vh] overflow-y-auto rounded-2xl border p-2 shadow-2xl',
+      {isOpen && (
+        <motion.div
+          id={menuId}
+          role="menu"
+          data-lenis-prevent
+          aria-label={`${item.label} submenu`}
+          initial={DROPDOWN_TRANSITION.initial}
+          animate={DROPDOWN_TRANSITION.animate}
+          transition={DROPDOWN_TRANSITION.transition}
+          className={cn(
+            'absolute top-full z-50 w-72 pt-2',
+            item.alignRight ? 'right-0' : 'left-0'
+          )}
+        >
+          <div
+            className={cn(
+              'max-h-[75vh] overflow-y-auto overscroll-contain rounded-2xl border p-2 shadow-2xl',
                 dark
                   ? 'border-white/15 bg-[#101C14]/95 text-white backdrop-blur-xl'
                   : 'border-border bg-card text-foreground'
@@ -209,10 +241,9 @@ export function NavDropdown({ item, dark = false }) {
                   )
                 )}
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 }

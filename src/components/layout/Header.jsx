@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ExternalLink, Menu, X } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
@@ -20,6 +20,65 @@ export function Header() {
   const isHomeHero = pathname === ROUTES.HOME;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const navRef = useRef(null);
+  const dropdownTimerRef = useRef(null);
+
+  const clearDropdownTimer = useCallback(() => {
+    if (dropdownTimerRef.current) {
+      window.clearTimeout(dropdownTimerRef.current);
+      dropdownTimerRef.current = null;
+    }
+  }, []);
+
+  const openDropdown = useCallback(
+    (label, viaHover = false) => {
+      clearDropdownTimer();
+      setActiveDropdown({ label, pathname, viaHover });
+    },
+    [clearDropdownTimer, pathname]
+  );
+
+  const closeDropdown = useCallback(() => {
+    clearDropdownTimer();
+    setActiveDropdown(null);
+  }, [clearDropdownTimer]);
+
+  const scheduleHoverClose = useCallback(() => {
+    clearDropdownTimer();
+    dropdownTimerRef.current = window.setTimeout(() => {
+      setActiveDropdown((prev) => (prev?.viaHover ? null : prev));
+    }, 110);
+  }, [clearDropdownTimer]);
+
+  const openDropdownLabel = activeDropdown?.pathname === pathname ? activeDropdown.label : null;
+  const openedByHover =
+    activeDropdown?.pathname === pathname ? Boolean(activeDropdown.viaHover) : false;
+
+  useEffect(() => () => clearDropdownTimer(), [clearDropdownTimer]);
+
+  useEffect(() => {
+    if (!openDropdownLabel) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        closeDropdown();
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeDropdown();
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openDropdownLabel, closeDropdown]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
@@ -59,14 +118,14 @@ export function Header() {
         Skip to main content
       </a>
 
-      <Container size="wide" className="flex h-[72px] items-center justify-between gap-4">
+      <Container size="wide" className="flex h-[72px] items-center justify-between gap-2 lg:px-4">
         <Link
           to={ROUTES.HOME}
           onClick={closeMenu}
           aria-label="CII GreenCo Rating System Home"
           className={cn(
-            'inline-flex shrink-0 items-center gap-2.5 rounded-full transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            isTransparentHeroHeader ? 'bg-white/95 px-3 py-1 shadow-sm' : 'py-1'
+            'inline-flex shrink-0 items-center gap-1.5 rounded-full transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            isTransparentHeroHeader ? 'bg-white/95 px-2 py-1 shadow-sm' : 'py-1'
           )}
         >
           <img
@@ -74,50 +133,71 @@ export function Header() {
             alt="Confederation of Indian Industry"
             width={112}
             height={35}
-            className="h-6 w-auto object-contain sm:h-7"
+            className="h-5 w-auto object-contain"
           />
-          <span className="h-5 w-px bg-border-strong" aria-hidden="true" />
+          <span className="h-4 w-px bg-border-strong" aria-hidden="true" />
           <img
             src="/logos/greenco-logo.png"
             alt="GreenCo"
             width={34}
             height={34}
-            className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+            className="h-6 w-6 object-contain"
           />
         </Link>
 
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-0.5 lg:flex">
+        <nav
+          ref={navRef}
+          aria-label="Primary Navigation"
+          className="hidden items-center gap-0 lg:flex"
+          onMouseEnter={clearDropdownTimer}
+          onMouseLeave={scheduleHoverClose}
+        >
           {PRIMARY_NAV_ITEMS.map((item) =>
             item.children ? (
-              <NavDropdown key={item.path} item={item} dark={isTransparentHeroHeader} />
+              <NavDropdown
+                key={item.path}
+                item={item}
+                dark={isTransparentHeroHeader}
+                isControlled
+                isOpen={openDropdownLabel === item.label}
+                openedByHover={openDropdownLabel === item.label && openedByHover}
+                onOpenRequest={(viaHover) => openDropdown(item.label, viaHover)}
+                onCloseRequest={closeDropdown}
+              />
             ) : (
               <NavItem
                 key={item.path}
                 to={item.path}
                 label={item.label}
                 dark={isTransparentHeroHeader}
+                onMouseEnter={closeDropdown}
+                onClick={closeDropdown}
                 end={item.path === ROUTES.HOME}
               />
             )
           )}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {isTransparentHeroHeader ? (
             <a
               href={EXTERNAL_PORTALS.PORTAL_LOGIN}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-white/25 bg-black/30 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-all duration-fast hover:border-white/50 hover:bg-black/45 lg:inline-flex"
+              className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-black/30 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md transition-all duration-fast hover:border-white/50 hover:bg-black/45 lg:inline-flex"
             >
               Portal Login
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
           ) : (
-            <Button asChild size="sm" className="hidden rounded-full lg:inline-flex">
+            <Button
+              asChild
+              size="sm"
+              className="hidden shrink-0 whitespace-nowrap rounded-full px-3 text-[11px] lg:inline-flex"
+            >
               <a href={EXTERNAL_PORTALS.PORTAL_LOGIN} target="_blank" rel="noopener noreferrer">
                 Portal Login
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             </Button>
           )}

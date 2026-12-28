@@ -312,16 +312,16 @@ export function EventsAndResourcesSection() {
         <Reveal>
           <CTABanner
             variant="forest"
-            eyebrow="Start Your Certification Journey"
-            title="Ready to benchmark your facility's environmental performance?"
-            description="Register your plant or service campus via the CII-GreenCo Assessment Portal or review the step-by-step rating methodology."
+            eyebrow="Measure • Improve • Transform"
+            title="Ready to make your facility greener, smarter and more competitive?"
+            description="Submit your plant assessment via the CII GreenCo Portal or schedule a direct technical consultation with CII-Godrej GBC engineers."
             primaryAction={{
               label: 'Apply for GreenCo Rating',
               href: EXTERNAL_PORTALS.PORTAL_LOGIN,
             }}
             secondaryAction={{
-              label: 'Explore Certification Process',
-              to: `${ROUTES.RATING}#process`,
+              label: 'Request a Consultation',
+              to: ROUTES.GET_INVOLVED_CONSULTATION,
             }}
           />
         </Reveal>

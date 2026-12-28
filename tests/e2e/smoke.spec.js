@@ -10,7 +10,7 @@ test('home page renders complete editorial experience, navigation, and instituti
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: /Indian Industry's Benchmark for Environmental Performance\./i,
+      name: /Transforming Industry\. Advancing Sustainability\./i,
     })
   ).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Primary Navigation' })).toBeVisible();

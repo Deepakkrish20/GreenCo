@@ -6,18 +6,18 @@ import { ROUTES } from '@/constants/routes';
  * sourced from https://greenco.in/index.php and https://greenco.in/aboutgreencorating.php.
  */
 export const HERO_DATA = {
-  eyebrow: 'CII-Godrej Green Business Centre • Since 2011',
-  headline: "Indian Industry's Benchmark for Environmental Performance.",
+  eyebrow: 'CII GreenCo Council • Measure • Improve • Transform',
+  headline: 'Transforming Industry. Advancing Sustainability.',
   subheadline:
-    'Voluntary life-cycle approach guiding manufacturing and service enterprises to measurable ecological and financial gains.',
+    'Making Indian industry greener, smarter and more competitive through the flagship CII GreenCo Rating, life-cycle advisory, and collective sustainability leadership.',
   primaryCta: {
     label: 'Apply for GreenCo Rating',
     href: EXTERNAL_PORTALS.PORTAL_LOGIN,
     external: true,
   },
   secondaryCta: {
-    label: 'Explore Rating System',
-    to: ROUTES.RATING,
+    label: 'Request a Consultation',
+    to: ROUTES.GET_INVOLVED_CONSULTATION,
   },
   video: {
     src: '/media/greenco-hero.mp4',
@@ -146,7 +146,7 @@ export const HERO_FOOTPRINT_METRICS = [
  * About GreenCo narrative, pillars, and verified adoption metrics from index.php.
  */
 export const ABOUT_GREENCO_DATA = {
-  eyebrow: 'About Us',
+  eyebrow: 'Discover GreenCo',
   title: 'A Pioneering Standard Built With Indian Industry.',
   description:
     'Launched in 2011 by CII-Godrej Green Business Centre, the CII GreenCo Rating System was developed as a voluntary standard through extensive stakeholder consultation with industry leaders, policymakers, and environmental experts—going beyond regulatory compliance toward continual life-cycle excellence.',
@@ -263,7 +263,7 @@ export const RATING_FRAMEWORK_DATA = {
  * Verified National Footprint environmental scorecard metrics from index.php lines 791–836.
  */
 export const NATIONAL_SCORECARD_DATA = {
-  eyebrow: 'Scorecard',
+  eyebrow: 'GreenCo at a Glance',
   title: 'Our National Environmental Footprint.',
   description:
     'Verified cumulative ecological and monetary gains delivered across rated Indian manufacturing units, railways, and service campuses.',
@@ -564,26 +564,71 @@ export const RECENT_RATED_COMPANIES = [
   },
 ];
 
+export const COLLECTIVE_ACTION_DATA = {
+  eyebrow: 'Collective Action',
+  title: 'Coalitions, Forums & National Initiatives.',
+  description:
+    'Guided by the CII GreenCo Council umbrella, Indian enterprises collaborate across supply chains, city chapters, and state regulatory programmes.',
+  items: [
+    {
+      code: '01',
+      tag: 'Scope 3 Value Chain',
+      title: 'Auto Supply Chain Coalition',
+      summary:
+        'Unifying OEMs and Tier 1–3 automotive component suppliers under a common ESG framework and Scope 3 decarbonisation platform.',
+      to: ROUTES.INITIATIVES_AUTO_COALITION,
+      ctaLabel: 'Explore Coalition',
+    },
+    {
+      code: '02',
+      tag: '22 MMT Conserved',
+      title: 'Materials Circularity & Zero Waste',
+      summary:
+        'Structured CII GreenCo Circularity Guidelines and Zero Waste to Landfill verification shifting factories to closed-loop recovery.',
+      to: ROUTES.INITIATIVES_CIRCULARITY,
+      ctaLabel: 'View Circularity',
+    },
+    {
+      code: '03',
+      tag: '12 City Chapters',
+      title: 'GreenCo Regional Forums',
+      summary:
+        'Triannual host-plant walkthroughs connecting 16+ companies per chapter to replicate proven energy, water, and cost savings.',
+      to: ROUTES.INITIATIVES_FORUMS,
+      ctaLabel: 'Join Regional Forum',
+    },
+    {
+      code: '04',
+      tag: 'State MoUs & MSMEs',
+      title: 'MSME & Sector Programmes',
+      summary:
+        'GreenCo Lite for SMEs, 102+ Indian Railway units, RSPCB Rajasthan consent fee rebates (up to 50%), and the KSPCB Karnataka MoU.',
+      to: ROUTES.INITIATIVES_MSME,
+      ctaLabel: 'View Programmes',
+    },
+  ],
+};
+
 export const HOME_RESOURCES_LINKS = [
   {
-    label: 'Version 3 Reference Guides',
-    description: 'Guidelines for Manufacturing & Rating System specifications.',
-    to: ROUTES.RESOURCES,
+    label: 'Reports & Guidelines (v3)',
+    description: 'Guidelines for Manufacturing, Reference Guides & Annual Reports.',
+    to: ROUTES.KNOWLEDGE_REPORTS,
   },
   {
-    label: 'Publications & Annual Reports',
-    description: 'Annual sustainability reports (2018–2025) & Net Zero brochures.',
-    to: `${ROUTES.RESOURCES}#publications`,
+    label: 'Case Studies & Toolkits',
+    description: '128 verified plant journeys across cement, aviation, FMCG & IT.',
+    to: ROUTES.KNOWLEDGE_CASE_STUDIES,
   },
   {
-    label: 'GreenCo Case Studies',
-    description: 'Verified industry journeys across cement, aviation, FMCG & IT.',
-    to: `${ROUTES.RESOURCES}#case-studies`,
+    label: 'Blogs & Expert Articles',
+    description: 'Net Zero milestones, chapter newsletters & sectoral briefings.',
+    to: ROUTES.KNOWLEDGE_BLOGS,
   },
   {
-    label: 'CII Certified GreenCo Facilitators',
-    description: 'Accredited professionals guiding plants toward rating certification.',
-    to: `${ROUTES.RESOURCES}#facilitators`,
+    label: 'Videos & Media Coverage',
+    description: 'Official CII-GreenCo films and national press coverage archive.',
+    to: ROUTES.KNOWLEDGE_VIDEOS,
   },
   {
     label: 'GreenCo E-Learning Portal',

@@ -70,7 +70,7 @@ function KineticVectorIllustration({ chapterId, accentHex }) {
         />
       </svg>
     );
-  }
+  }                                                                                                             
 
   if (chapterId === 'energy') {
     const bars = [26, 44, 38, 60, 54, 78, 70, 96, 88, 112];
@@ -111,7 +111,7 @@ function KineticVectorIllustration({ chapterId, accentHex }) {
         <motion.circle
           cx="130"
           cy="60"
-          r="46"
+          r="46" 
           fill="none"
           stroke={accentHex}
           strokeWidth="7"
@@ -334,8 +334,8 @@ export function NationalFootprintSection() {
 
             <svg
               data-scorecard-rings
-              viewBox="0 0 96 96"
-              className="h-20 w-20 shrink-0 will-change-transform"
+              viewBox="0 0 96 96" 
+              className="h-20 w-20 shrink-0 will-change-transform" 
               aria-hidden="true"
             >
               <circle cx="48" cy="48" r="40" fill="none" stroke="#E5EBE6" strokeWidth="5.5" />
@@ -362,7 +362,7 @@ export function NationalFootprintSection() {
                 transform="rotate(20 48 48)"
               />
               <circle
-                cx="48"
+                cx="48" 
                 cy="48"
                 r="15"
                 fill="none"

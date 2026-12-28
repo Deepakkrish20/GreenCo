@@ -13,6 +13,7 @@ export function PageHeader({
   title,
   description,
   breadcrumbLabel,
+  parentBreadcrumb = null,
   anchors = [],
   actions = null,
 }) {
@@ -29,10 +30,21 @@ export function PageHeader({
       />
 
       <Container size="wide" className="relative z-10 space-y-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/70">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs text-white/70"
+        >
           <Link to={ROUTES.HOME} className="transition-colors hover:text-white">
             Home
           </Link>
+          {parentBreadcrumb && (
+            <>
+              <ChevronRight className="h-3.5 w-3.5 text-white/40" aria-hidden="true" />
+              <Link to={parentBreadcrumb.to} className="transition-colors hover:text-white">
+                {parentBreadcrumb.label}
+              </Link>
+            </>
+          )}
           <ChevronRight className="h-3.5 w-3.5 text-white/40" aria-hidden="true" />
           <span className="font-semibold text-[#D3B67A]">{breadcrumbLabel || title}</span>
         </nav>
