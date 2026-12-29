@@ -168,6 +168,197 @@ describe('Application Routing & Homepage Hero Experience', () => {
     ).toBeInTheDocument();
   }, 20000);
 
+  it('renders visual-first interactive About subpages accurately', async () => {
+    const user = userEvent.setup();
+
+    renderWithRoute('/about/council-overview');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Council Overview & Purpose' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'National & State Ecosystem' }));
+    expect(
+      await screen.findByText(/Industry–Government–Civil Society Convergence/i)
+    ).toBeInTheDocument();
+
+    renderWithRoute('/about/vision-mission');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Vision, Mission & Journey' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: '2022–2026' }));
+    expect(
+      await screen.findByText(/Specialized Decarbonization & 1,201\+ Rated Entries/i)
+    ).toBeInTheDocument();
+
+    renderWithRoute('/about/leadership-governance');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Leadership & Governance' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByText('Mr. Vikram Kasbekar')).toBeInTheDocument();
+    expect(screen.getByText('N Muthusezhiyan')).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /STAGE 03/i }));
+    expect(await screen.findByText(/Independent Judges’ Panel Award/i)).toBeInTheDocument();
+
+    renderWithRoute('/about/cii-gbc');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'CII Green Business Centre' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Open Assessment Portal/i })
+    ).toHaveAttribute('href', 'https://green-co.cubegtp.com');
+  }, 20000);
+
+  it('renders interactive visual Rating subpages accurately', async () => {
+    const user = userEvent.setup();
+
+    renderWithRoute('/rating/framework-criteria');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Framework & Criteria' }, { timeout: 4000 })
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Version / RSPCB Specification' }));
+    expect(await screen.findByText('Energy Efficiency')).toBeInTheDocument();
+
+    renderWithRoute('/rating/levels-benefits');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Rating Levels & Benefits' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /550 – 649 pts/i }));
+    expect(await screen.findByText('25% Reduction')).toBeInTheDocument();
+
+    renderWithRoute('/rating/process-eligibility');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Process, Eligibility & FAQs' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /STEP 04/i }));
+    expect(await screen.findByText(/STAGE 04 OF 06/i)).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Filter eligible sectors'), 'Airports');
+    expect(screen.getByText(/Showing 1 of 24 Verified Sectors/i)).toBeInTheDocument();
+
+    renderWithRoute('/rating/greenco-lite');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'GreenCo Lite' }, { timeout: 4000 })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Energy Efficiency & Utilities')).toBeInTheDocument();
+  }, 20000);
+
+  it('renders interactive innovative Solutions & Services subpages accurately', async () => {
+    const user = userEvent.setup();
+
+    renderWithRoute('/solutions/sustainability-strategy');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Sustainability Strategy' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /PHASE 02/i }));
+    expect(
+      await screen.findByText(/Strategic Roadmap & Capex Prioritization/i)
+    ).toBeInTheDocument();
+
+    renderWithRoute('/solutions/net-zero-decarbonisation');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Net Zero & Decarbonisation' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /LEVER 03/i }));
+    expect(
+      await screen.findByText(/Eliminate Hard-to-Abate Thermal Scope 1 Emissions/i)
+    ).toBeInTheDocument();
+
+    renderWithRoute('/solutions/water-waste-circularity');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Water, Waste & Circularity' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /CERT 02/i }));
+    expect(
+      await screen.findByRole('link', { name: /Inquire for Water Neutrality Certification/i })
+    ).toBeInTheDocument();
+
+    renderWithRoute('/solutions/lca-carbon-supply-chain');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'LCA, Carbon & Supply Chain' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole('button', { name: /Carbon Border Adjustment Mechanism/i })
+    );
+    expect(
+      await screen.findByText(/Embedded Intensity → EU Importer XML/i)
+    ).toBeInTheDocument();
+
+    renderWithRoute('/solutions/training-implementation');
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Training & Implementation' },
+        { timeout: 4000 }
+      )
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /Day 02/i }));
+    expect(
+      await screen.findByText(/Ecofriendly Environment & Innovation/i)
+    ).toBeInTheDocument();
+  }, 25000);
+
+  it('renders redesigned AboutPage preserving all CII, GBC, pillar, and careers content', async () => {
+    renderWithRoute('/about');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'About GreenCo' }, { timeout: 4000 })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Confederation of Indian Industry \(CII\)/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /CII–Sohrabji Godrej Green Business Centre \(GBC\)/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Work With CII-GreenCo Technical Leadership/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText('N Muthusezhiyan')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Portal Registration/i })).toHaveAttribute(
+      'href',
+      'https://green-co.cubegtp.com'
+    );
+  }, 15000);
+
   it('supports interactive sector propositions and proof-driven case studies in Module 2', async () => {
     const user = userEvent.setup();
     renderWithRoute('/impact/sector-wise');

@@ -12,16 +12,16 @@ import {
   Search,
   Users,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { Container } from '@/components/layout/Container';
-import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
-import { CTABanner } from '@/components/sections/CTABanner';
-import { SectionHeading } from '@/components/sections/SectionHeading';
-import { PageHeader } from '@/components/shared/PageHeader';
-import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
+import { BotanicalWaveBackdrop } from '@/components/about/AboutVisualBlocks';
+import { PortalShowcaseHero } from '@/components/shared/PortalShowcaseHero';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
+import { MOTION_EASE, MOTION_VIEWPORT } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
 import {
   CASE_STUDIES_DATA,
@@ -30,15 +30,16 @@ import {
 } from '@/data/resources';
 
 /**
- * Resources Knowledge Hub featuring Version 3 Reference Guides, Publications (#publications),
- * 128 Searchable Case Studies (#case-studies), 135 Accredited Facilitators (#facilitators),
- * Official GreenCo Video Series & Media Coverage (#videos).
+ * Resources Knowledge Hub styled in deep botanical forest & mint featuring Version 3
+ * Reference Guides, Publications (#publications), 128 Searchable Case Studies (#case-studies),
+ * 135 Accredited Facilitators (#facilitators), and Official Video Series & Media (#videos).
  */
 export default function ResourcesPage() {
   const [caseQuery, setCaseQuery] = useState('');
   const [showAllCases, setShowAllCases] = useState(false);
   const [facilitatorQuery, setFacilitatorQuery] = useState('');
   const [showAllFacilitators, setShowAllFacilitators] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const filteredCases = useMemo(() => {
     const q = caseQuery.trim().toLowerCase();
@@ -67,9 +68,10 @@ export default function ResourcesPage() {
 
   return (
     <>
-      <PageHeader
+      <PortalShowcaseHero
         eyebrow={RESOURCES_PAGE_DATA.eyebrow}
         title={RESOURCES_PAGE_DATA.title}
+        accentLine="Version 3 manuals, annual reports, 128 case studies & 135 certified facilitators."
         description={RESOURCES_PAGE_DATA.description}
         breadcrumbLabel="Resources"
         anchors={[
@@ -80,36 +82,97 @@ export default function ResourcesPage() {
           { label: 'Videos & Press', href: '#videos' },
         ]}
         actions={
-          <Button asChild size="lg" variant="secondary" className="rounded-full">
-            <a href={EXTERNAL_PORTALS.ELEARNING} target="_blank" rel="noopener noreferrer">
-              Open CII E-Learning Portal
-              <ExternalLink className="ml-1.5 h-4 w-4" aria-hidden="true" />
-            </a>
-          </Button>
+          <>
+            <Button
+              asChild
+              size="lg"
+              className="rounded-full bg-[#C7F9DF] px-6 font-semibold text-[#082D1E] hover:bg-white"
+            >
+              <a href={EXTERNAL_PORTALS.ELEARNING} target="_blank" rel="noopener noreferrer">
+                Open CII E-Learning Portal
+                <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full border-white/25 bg-transparent px-6 text-white hover:border-[#55E6A0] hover:bg-white/10 hover:text-white"
+            >
+              <a href="#case-studies">Browse {CASE_STUDIES_DATA.length} Case Studies</a>
+            </Button>
+          </>
+        }
+        spotlightCard={
+          <div className="space-y-3">
+            <div className="relative overflow-hidden rounded-[22px]">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster="/images/hero-sustainable-facility.jpg"
+                aria-label="Ecological sustainability research and GreenCo resources"
+                className="h-44 w-full object-cover"
+              >
+                <source src="/media/greenco-forest.mp4" type="video/mp4" />
+              </video>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#052116] via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-[#052116]/80 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#7AF0B6]">
+                Knowledge Repository
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center">
+              {[
+                { value: `${CASE_STUDIES_DATA.length}`, label: 'Case Studies' },
+                { value: `${FACILITATORS_DIRECTORY.length}`, label: 'Facilitators' },
+                { value: '2018–25', label: 'Publications' },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="rounded-2xl border border-white/10 bg-white/[0.05] p-2.5"
+                >
+                  <div className="font-display text-base font-extrabold text-[#55E6A0]">
+                    {s.value}
+                  </div>
+                  <div className="text-[10px] text-white/75">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         }
       />
 
       {/* Section 1: Reference Guides (#guides) */}
-      <Section id="guides" surface="white" spacing="lg">
+      <section id="guides" className="relative overflow-hidden bg-white py-20 sm:py-24">
         <Container size="wide" className="space-y-10">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Technical Manuals"
-              title="Reference Guides & Official Handbooks"
-              description="Essential Version 3 technical handbooks, enrollment forms, and facilitator qualification standards."
-            />
+          <Reveal className="max-w-2xl space-y-2">
+            <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+              Technical Manuals
+            </span>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              Reference Guides & Official Handbooks
+            </h2>
+            <p className="text-sm leading-relaxed text-foreground-secondary sm:text-base">
+              Essential Version 3 technical handbooks, enrollment forms, and facilitator qualification
+              standards.
+            </p>
           </Reveal>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {RESOURCES_PAGE_DATA.referenceGuides.map((guide) => (
-              <a
+            {RESOURCES_PAGE_DATA.referenceGuides.map((guide, idx) => (
+              <motion.a
                 key={guide.title}
                 href={guide.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-6 transition-all duration-fast hover:-translate-y-0.5 hover:border-forest/40 hover:bg-white hover:shadow-md"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={MOTION_VIEWPORT}
+                transition={{ duration: 0.4, delay: idx * 0.05, ease: MOTION_EASE.standard }}
+                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                className="group flex flex-col justify-between rounded-3xl border border-border bg-surface-natural p-6 transition-all hover:border-primary/40 hover:bg-white hover:shadow-lg"
               >
-                <WaveHoverLayer />
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="mint">{guide.format}</Badge>
@@ -129,72 +192,91 @@ export default function ResourcesPage() {
                   <span>Download Official PDF</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-              </a>
+              </motion.a>
             ))}
           </div>
         </Container>
-      </Section>
+      </section>
 
-      {/* Section 2: Publications & Annual Reports (#publications) */}
-      <Section id="publications" surface="natural" spacing="lg" className="border-t border-border">
-        <Container size="wide" className="space-y-10">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Reports & Compendiums"
-              title="GreenCo Publications & Annual Reports (2018–2025)"
-              description="Official CII-GreenCo annual reports, net-zero milestones, and sectoral sustainability compendiums."
-            />
+      {/* Section 2: Deep Forest Publications & Annual Reports (#publications) */}
+      <section
+        id="publications"
+        className="relative overflow-hidden bg-[#082E20] py-20 text-white sm:py-24"
+      >
+        <BotanicalWaveBackdrop variant="dark" />
+        <Container size="wide" className="relative z-10 space-y-10">
+          <Reveal className="max-w-2xl space-y-2">
+            <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#55E6A0]">
+              Reports & Compendiums
+            </span>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              GreenCo Publications & Annual Reports (2018–2025)
+            </h2>
+            <p className="text-sm leading-relaxed text-white/75 sm:text-base">
+              Official CII-GreenCo annual reports, net-zero milestones, and sectoral sustainability
+              compendiums.
+            </p>
           </Reveal>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {RESOURCES_PAGE_DATA.publications.map((pub) => (
-              <a
+            {RESOURCES_PAGE_DATA.publications.map((pub, idx) => (
+              <motion.a
                 key={pub.title}
                 href={pub.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-white p-5 transition-all duration-fast hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={MOTION_VIEWPORT}
+                transition={{ duration: 0.4, delay: (idx % 3) * 0.05, ease: MOTION_EASE.standard }}
+                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                className="group flex flex-col justify-between rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md transition-colors hover:border-[#55E6A0]/50 hover:bg-white/[0.1]"
               >
-                <WaveHoverLayer />
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#55E6A0]">
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       {pub.tag}
                     </span>
-                    <span className="font-mono text-xs font-bold text-foreground-muted">
-                      {pub.year}
-                    </span>
+                    <span className="font-mono text-xs font-bold text-white/60">{pub.year}</span>
                   </div>
-                  <h3 className="mt-3 font-display text-base font-bold text-forest group-hover:text-primary">
+                  <h3 className="mt-3 font-display text-base font-bold text-white group-hover:text-[#C7F9DF]">
                     {pub.title}
                   </h3>
                 </div>
-                <div className="mt-4 flex items-center gap-1.5 border-t border-border pt-3 text-xs font-semibold text-forest">
-                  <FileDown className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <div className="mt-5 flex items-center gap-1.5 border-t border-white/10 pt-3 text-xs font-semibold text-[#7AF0B6]">
+                  <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Open Publication PDF</span>
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
         </Container>
-      </Section>
+      </section>
 
       {/* Section 3: GreenCo Case Studies (#case-studies) */}
-      <Section id="case-studies" surface="white" spacing="lg" className="border-t border-border">
+      <section
+        id="case-studies"
+        className="relative overflow-hidden border-t border-border bg-white py-20 sm:py-24"
+      >
         <Container size="wide" className="space-y-8">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <Reveal>
-              <SectionHeading
-                eyebrow={`Industry Archive (${CASE_STUDIES_DATA.length} Case Studies)`}
-                title="GreenCo Rated Unit Case Studies"
-                description="Verified technical presentations and implementation journeys from cement, aviation, FMCG, automotive, IT, and chemical leaders."
-              />
+            <Reveal className="max-w-2xl space-y-2">
+              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+                Industry Archive ({CASE_STUDIES_DATA.length} Case Studies)
+              </span>
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                GreenCo Rated Unit Case Studies
+              </h2>
+              <p className="text-sm leading-relaxed text-foreground-secondary sm:text-base">
+                Verified technical presentations and implementation journeys from cement, aviation,
+                FMCG, automotive, IT, and chemical leaders.
+              </p>
             </Reveal>
 
             <div className="relative w-full lg:max-w-sm">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-muted"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden="true"
               />
               <input
@@ -203,7 +285,7 @@ export default function ResourcesPage() {
                 onChange={(e) => setCaseQuery(e.target.value)}
                 placeholder="Search e.g. ACC, ITC, Godrej, Solar, Water..."
                 aria-label="Search GreenCo case studies"
-                className="w-full rounded-full border border-border bg-surface-natural py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-foreground-muted focus:border-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full rounded-full border border-border bg-surface-natural py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-forest focus:bg-white focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
           </div>
@@ -215,10 +297,9 @@ export default function ResourcesPage() {
                 href={cs.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group wave-hover-card relative flex items-start gap-3 overflow-hidden rounded-2xl border border-border bg-surface-natural p-4 transition-colors hover:border-primary/40 hover:bg-white"
+                className="group flex items-start gap-3 rounded-2xl border border-border bg-surface-natural p-4 transition-all hover:border-primary/40 hover:bg-white hover:shadow-md"
               >
-                <WaveHoverLayer />
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-forest shadow-xs group-hover:bg-forest group-hover:text-white">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-forest shadow-xs group-hover:bg-[#0A3A28] group-hover:text-[#7AF0B6]">
                   <FileText className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -230,7 +311,7 @@ export default function ResourcesPage() {
                   </h3>
                 </div>
                 <ExternalLink
-                  className="mt-1 h-3.5 w-3.5 shrink-0 text-foreground-muted group-hover:text-forest"
+                  className="mt-1 h-3.5 w-3.5 shrink-0 text-muted-foreground group-hover:text-forest"
                   aria-hidden="true"
                 />
               </a>
@@ -252,23 +333,32 @@ export default function ResourcesPage() {
             </div>
           )}
         </Container>
-      </Section>
+      </section>
 
       {/* Section 4: CII Certified GreenCo Facilitators (#facilitators) */}
-      <Section id="facilitators" surface="natural" spacing="lg" className="border-t border-border">
-        <Container size="wide" className="space-y-8">
+      <section
+        id="facilitators"
+        className="relative overflow-hidden border-t border-border bg-surface-natural py-20 sm:py-24"
+      >
+        <BotanicalWaveBackdrop variant="light" />
+        <Container size="wide" className="relative z-10 space-y-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <Reveal>
-              <SectionHeading
-                eyebrow={`Accredited Network (${FACILITATORS_DIRECTORY.length} Facilitators)`}
-                title="CII Certified GreenCo Facilitators"
-                description="Accredited environmental sustainability consultants qualified by CII-Godrej GBC to handhold plants through GreenCo certification."
-              />
+            <Reveal className="max-w-2xl space-y-2">
+              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+                Accredited Network ({FACILITATORS_DIRECTORY.length} Facilitators)
+              </span>
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                CII Certified GreenCo Facilitators
+              </h2>
+              <p className="text-sm leading-relaxed text-foreground-secondary sm:text-base">
+                Accredited environmental sustainability consultants qualified by CII-Godrej GBC to
+                handhold plants through GreenCo certification.
+              </p>
             </Reveal>
 
             <div className="relative w-full lg:max-w-sm">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-muted"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden="true"
               />
               <input
@@ -277,7 +367,7 @@ export default function ResourcesPage() {
                 onChange={(e) => setFacilitatorQuery(e.target.value)}
                 placeholder="Search by organisation, city, or name..."
                 aria-label="Search accredited GreenCo facilitators"
-                className="w-full rounded-full border border-border bg-white py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-foreground-muted focus:border-forest focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full rounded-full border border-border bg-white py-2.5 pl-10 pr-4 text-sm text-foreground shadow-xs placeholder:text-muted-foreground focus:border-forest focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
           </div>
@@ -286,9 +376,8 @@ export default function ResourcesPage() {
             {RESOURCES_PAGE_DATA.facilitatorRules.map((rule) => (
               <div
                 key={rule}
-                className="group wave-hover-card relative flex items-start gap-2.5 overflow-hidden rounded-2xl border border-border bg-white p-4 text-xs leading-relaxed text-foreground-secondary"
+                className="flex items-start gap-2.5 rounded-2xl border border-border bg-white p-4 text-xs leading-relaxed text-foreground-secondary shadow-xs"
               >
-                <WaveHoverLayer />
                 <CheckCircle2
                   className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                   aria-hidden="true"
@@ -298,9 +387,9 @@ export default function ResourcesPage() {
             ))}
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-border bg-white shadow-xs">
+          <div className="overflow-x-auto rounded-3xl border border-border bg-white shadow-sm">
             <table className="w-full min-w-[660px] text-left text-sm">
-              <thead className="border-b border-border bg-surface-natural text-xs font-bold uppercase tracking-wider text-forest">
+              <thead className="border-b border-border bg-[#0A3A28] text-xs font-bold uppercase tracking-wider text-[#C7F9DF]">
                 <tr>
                   <th className="px-4 py-3.5">#</th>
                   <th className="px-4 py-3.5">Organisation</th>
@@ -311,8 +400,8 @@ export default function ResourcesPage() {
               </thead>
               <tbody className="divide-y divide-border text-foreground-secondary">
                 {visibleFacilitators.map((person) => (
-                  <tr key={`${person.id}-${person.name}`} className="hover:bg-surface-natural/60">
-                    <td className="px-4 py-3 font-mono text-xs text-foreground-muted">
+                  <tr key={`${person.id}-${person.name}`} className="hover:bg-surface-mist/50">
+                    <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
                       {person.id}
                     </td>
                     <td className="px-4 py-3 font-semibold text-forest">{person.organisation}</td>
@@ -356,7 +445,7 @@ export default function ResourcesPage() {
               <Button
                 type="button"
                 variant="outline"
-                className="rounded-full"
+                className="rounded-full bg-white"
                 onClick={() => setShowAllFacilitators((prev) => !prev)}
               >
                 {showAllFacilitators
@@ -366,18 +455,24 @@ export default function ResourcesPage() {
             </div>
           )}
         </Container>
-      </Section>
+      </section>
 
-      {/* Section 5: Videos & Press Coverage (#videos) */}
-      <Section id="videos" surface="white" spacing="lg" className="border-t border-border">
-        <Container size="wide" className="space-y-14">
+      {/* Section 5: Deep Forest Videos & Press Coverage (#videos) */}
+      <section id="videos" className="relative overflow-hidden bg-[#082E20] py-20 text-white sm:py-24">
+        <BotanicalWaveBackdrop variant="dark" />
+        <Container size="wide" className="relative z-10 space-y-14">
           <div className="space-y-8">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Multimedia Library"
-                title="GreenCo Video Series"
-                description="Official CII-GreenCo overview films, rated leader interviews, and industrial sustainability documentaries."
-              />
+            <Reveal className="max-w-2xl space-y-2">
+              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#55E6A0]">
+                Multimedia Library
+              </span>
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                GreenCo Video Series
+              </h2>
+              <p className="text-sm leading-relaxed text-white/75 sm:text-base">
+                Official CII-GreenCo overview films, rated leader interviews, and industrial
+                sustainability documentaries.
+              </p>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -387,10 +482,9 @@ export default function ResourcesPage() {
                   href={video.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group wave-hover-card relative overflow-hidden rounded-2xl border border-border bg-surface-natural transition-all hover:-translate-y-0.5 hover:border-forest/40 hover:bg-white hover:shadow-md"
+                  className="group overflow-hidden rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[#55E6A0]/55"
                 >
-                  <WaveHoverLayer />
-                  <div className="relative aspect-video overflow-hidden bg-[#12261A]">
+                  <div className="relative aspect-video overflow-hidden bg-[#052116]">
                     <img
                       src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
                       alt={video.title}
@@ -398,16 +492,16 @@ export default function ResourcesPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute inset-0 flex items-center justify-center bg-black/30">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-forest shadow-lg transition-transform group-hover:scale-110">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#C7F9DF] text-[#082D1E] shadow-lg transition-transform group-hover:scale-110">
                         <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
                       </span>
                     </span>
                   </div>
-                  <div className="p-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
+                  <div className="p-5">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#55E6A0]">
                       {video.category}
                     </span>
-                    <h3 className="mt-1 font-display text-sm font-bold text-forest group-hover:text-primary">
+                    <h3 className="mt-1 font-display text-sm font-bold text-white group-hover:text-[#C7F9DF]">
                       {video.title}
                     </h3>
                   </div>
@@ -416,13 +510,17 @@ export default function ResourcesPage() {
             </div>
           </div>
 
-          <div className="space-y-6 border-t border-border pt-12">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Press & Media Archive"
-                title="GreenCo in News"
-                description="Selected coverage from national business and trade publications."
-              />
+          <div className="space-y-6 border-t border-white/10 pt-12">
+            <Reveal className="max-w-2xl space-y-2">
+              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#55E6A0]">
+                Press & Media Archive
+              </span>
+              <h2 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                GreenCo in News
+              </h2>
+              <p className="text-sm text-white/75">
+                Selected coverage from national business and trade publications.
+              </p>
             </Reveal>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -432,19 +530,18 @@ export default function ResourcesPage() {
                   href={article.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group wave-hover-card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-5 transition-colors hover:border-primary/40 hover:bg-white"
+                  className="group flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm transition-colors hover:border-[#55E6A0]/50 hover:bg-white/[0.1]"
                 >
-                  <WaveHoverLayer />
                   <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#55E6A0]">
                       <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
                       {article.outlet}
                     </span>
-                    <h3 className="mt-2 font-display text-sm font-bold leading-snug text-forest group-hover:text-primary">
+                    <h3 className="mt-2 font-display text-sm font-bold leading-snug text-white group-hover:text-[#C7F9DF]">
                       {article.title}
                     </h3>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-foreground-secondary group-hover:text-forest">
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#7AF0B6]">
                     Read Article
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </span>
@@ -453,16 +550,39 @@ export default function ResourcesPage() {
             </div>
           </div>
 
-          <CTABanner
-            variant="forest"
-            eyebrow="Need Technical Guidance?"
-            title="Connect With CII-GreenCo Specialists"
-            description="Reach our Hyderabad team for facilitator onboarding, sector manuals, or enterprise orientation."
-            primaryAction={{ label: 'Contact Technical Desk', to: ROUTES.CONTACT }}
-            secondaryAction={{ label: 'Explore 2026 Events', to: ROUTES.EVENTS }}
-          />
+          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-white/15 bg-white/[0.05] p-8 backdrop-blur-md lg:flex-row lg:items-center lg:p-10">
+            <div className="max-w-2xl space-y-2">
+              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#55E6A0]">
+                Need Technical Guidance?
+              </span>
+              <h2 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                Connect With CII-GreenCo Specialists
+              </h2>
+              <p className="text-sm text-white/75 sm:text-base">
+                Reach our Hyderabad team for facilitator onboarding, sector manuals, or enterprise
+                orientation.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="rounded-full bg-[#C7F9DF] px-6 font-semibold text-[#082D1E] hover:bg-white"
+              >
+                <Link to={ROUTES.CONTACT}>Contact Technical Desk</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="rounded-full border-white/30 bg-transparent px-6 text-white hover:border-[#55E6A0] hover:bg-white/10 hover:text-white"
+              >
+                <Link to={ROUTES.EVENTS}>Explore 2026 Events</Link>
+              </Button>
+            </div>
+          </div>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

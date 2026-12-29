@@ -195,7 +195,7 @@ function SwissLedgerMetric({ item }) {
       </div>
 
       <div className="mt-4">
-        <div
+        <div 
           ref={elementRef}
           className="font-display text-3xl font-semibold tracking-tight tabular-nums text-forest transition-transform duration-fast group-hover:translate-x-0.5 sm:text-[2.2rem]"
         >
@@ -205,7 +205,7 @@ function SwissLedgerMetric({ item }) {
           {item.unit}
         </span>
       </div>
-    </div>
+    </div> 
   );
 }
 
