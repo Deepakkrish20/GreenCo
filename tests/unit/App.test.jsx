@@ -39,7 +39,7 @@ describe('Application Routing & Homepage Hero Experience', () => {
 
     expect(screen.getAllByAltText('Confederation of Indian Industry')).toHaveLength(2);
     expect(screen.getAllByAltText('GreenCo')).toHaveLength(2);
-    expect(screen.getByText('Companies Working on GreenCo')).toBeInTheDocument();
+    expect(screen.getByText(/1,500\+ Companies Working on GreenCo/i)).toBeInTheDocument();
     expect(screen.getAllByText(/CII GreenCo Summit 2026/i).length).toBeGreaterThan(0);
 
     // Module 02 homepage sections

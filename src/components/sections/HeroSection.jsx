@@ -12,35 +12,38 @@ import {
   Recycle,
   TrendingUp,
 } from 'lucide-react';
-import { Container } from '@/components/layout/Container';
-import { HERO_DATA, HERO_FOOTPRINT_METRICS, HERO_OVERLAY_CARDS } from '@/data/home';
-import { useCountUp } from '@/hooks/useCountUp';
+import { HERO_DATA, HERO_OVERLAY_CARDS } from '@/data/home';
 import { GSAP_MEDIA_QUERIES, getGsap } from '@/utils/gsap';
 import { cn } from '@/utils/cn';
 
-function HeroMetricTile({ metric }) {
-  const { elementRef, displayValue } = useCountUp(metric.value, { duration: 1.4 });
-
-  return (
-    <div className="flex flex-col border-l border-border pl-5 first:border-l-0 first:pl-0">
-      <span
-        ref={elementRef}
-        className="font-display text-2xl font-bold tracking-tight text-forest sm:text-3xl"
-      >
-        {metric.prefix ?? ''}
-        {Number(displayValue).toLocaleString()}
-        {metric.suffix ?? ''}
-      </span>
-      <span className="mt-1 text-xs font-semibold text-foreground sm:text-sm">{metric.label}</span>
-      <span className="mt-0.5 text-xs text-foreground-muted">{metric.helper}</span>
-    </div>
-  );
+function renderPrintedLine(text, colorClass) {
+  const words = text.split(' ');
+  return words.map((word, wordIdx) => (
+    <span key={`${word}-${wordIdx}`} className="inline-block whitespace-nowrap">
+      {Array.from(word).map((ch, charIdx) => (
+        <span
+          key={`${wordIdx}-${charIdx}`}
+          data-hero-char
+          className={cn('inline-block will-change-[opacity,transform]', colorClass)}
+        >
+          {ch}
+        </span>
+      ))}
+      {wordIdx < words.length - 1 ? (
+        <span
+          data-hero-char
+          className={cn('inline-block w-[0.26em] will-change-[opacity,transform]', colorClass)}
+        >
+          &nbsp;
+        </span>
+      ) : null}
+    </span>
+  ));
 }
 
 /**
- * EcoVadis-inspired full-bleed background video hero that pins and shrinks smoothly
- * into a centered rounded showcase surrounded by authentic GreenCo floating data cards,
- * with seamless bidirectional scroll reversal and responsive fallback.
+ * Full-bleed background video hero with character-by-character studio printing entrance,
+ * slow video bloom, and seamless panoramic split-wing telemetry scroll transition.
  */
 export function HeroSection() {
   const pinStageRef = useRef(null);
@@ -79,11 +82,11 @@ export function HeroSection() {
       const videoShell = stageNode.querySelector('[data-hero-video-shell]');
       const apertureRing = stageNode.querySelector('[data-hero-aperture]');
       const eyebrow = stageNode.querySelector('[data-hero-eyebrow]');
-      const headlineLines = stageNode.querySelectorAll('[data-hero-line]');
+      const heroChars = stageNode.querySelectorAll('[data-hero-char]');
       const enterItems = stageNode.querySelectorAll('[data-hero-enter]');
       const dockItems = stageNode.querySelectorAll('[data-hero-dock]');
 
-      // Hold background video hidden initially so crisp typography establishes first
+      // Hold background video hidden initially so letter-by-letter typography renders cleanly first
       if (videoShell) {
         gsap.set(videoShell, { opacity: 0, scale: 1.07, transformOrigin: '50% 50%' });
       }
@@ -93,48 +96,50 @@ export function HeroSection() {
 
       const introTl = gsap.timeline({ defaults: { force3D: true } });
 
-      // Phase 1: Pure, glitch-free typography reveal over deep forest studio canvas
+      // Phase 1: Studio precision printing effect (letter after letter, zero line shift)
       if (eyebrow) {
         introTl.fromTo(
           eyebrow,
-          { y: 12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity' },
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', clearProps: 'transform,opacity' },
           0
         );
       }
 
-      if (headlineLines.length) {
+      if (heroChars.length) {
         introTl.fromTo(
-          headlineLines,
-          { yPercent: 108 },
+          heroChars,
+          { opacity: 0, y: 6, scale: 0.9, color: '#4ADE80' },
           {
-            yPercent: 0,
-            duration: 0.72,
-            stagger: 0.11,
-            ease: 'power4.out',
-            clearProps: 'transform',
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.14,
+            stagger: 0.034,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity,color',
           },
-          0.06
+          0.1
         );
       }
 
       if (enterItems.length) {
         introTl.fromTo(
           enterItems,
-          { y: 16, opacity: 0 },
+          { y: 14, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.55,
             stagger: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
-          0.34
+          1.55
         );
       }
 
-      // Phase 2: After text settles, slowly fade and de-zoom real industrial video behind it
+      // Phase 2: After letter-by-letter printing settles, slowly fade and de-zoom real video behind it
       if (videoShell) {
         introTl.to(
           videoShell,
@@ -145,7 +150,7 @@ export function HeroSection() {
             ease: 'power2.inOut',
             clearProps: 'transform',
           },
-          0.85
+          1.95
         );
       }
 
@@ -158,7 +163,7 @@ export function HeroSection() {
             duration: 1.25,
             ease: 'power2.out',
           },
-          0.85
+          1.95
         );
       }
 
@@ -169,19 +174,19 @@ export function HeroSection() {
           {
             y: 0,
             opacity: 1,
-            duration: 0.58,
+            duration: 0.56,
             stagger: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
-          1.12
+          2.2
         );
       }
 
       return introTl;
     };
 
-    // Mobile & tablet choreography (same text-first -> slow video reveal without ScrollTrigger pin)
+    // Mobile & tablet choreography (same text-first printing -> slow video reveal without ScrollTrigger pin)
     mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         buildEntranceTimeline(stageEl);
@@ -189,25 +194,33 @@ export function HeroSection() {
       return () => ctx.revert();
     });
 
-    // Desktop scroll-driven pin, shrink, card reveal, and seamless reverse playback
+    // Desktop scroll-driven panoramic atmospheric shift, horizon rules, & directional telemetry reveal
     mm.add(GSAP_MEDIA_QUERIES.desktopMotion, () => {
       const ctx = gsap.context(() => {
         const mediaFrame = stageEl.querySelector('[data-hero-media-frame]');
         const videoLayer = stageEl.querySelector('[data-hero-video-layer]');
-        const scrimLayer = stageEl.querySelector('[data-hero-scrim]');
+        const scrollVeil = stageEl.querySelector('[data-hero-scroll-veil]');
+        const horizonRules = stageEl.querySelectorAll('[data-hero-horizon-rule]');
         const introLayer = stageEl.querySelector('[data-hero-intro]');
         const cardsStage = stageEl.querySelector('[data-hero-cards]');
-        const overlayCards = stageEl.querySelectorAll('[data-overlay-card]');
+        const showcaseHeader = stageEl.querySelector('[data-hero-showcase-header]');
+        const centerCards = stageEl.querySelectorAll('[data-overlay-card="center"]');
+        const leftCards = stageEl.querySelectorAll('[data-overlay-card="left"]');
+        const rightCards = stageEl.querySelectorAll('[data-overlay-card="right"]');
         const scrollRing = stageEl.querySelector('[data-hero-scroll-ring]');
 
-        // Reset initial container geometry before timeline setup
+        // Keep full-bleed widescreen panorama ready with zero shrinking box
         if (mediaFrame) {
           gsap.set(mediaFrame, {
-            width: '100%',
-            height: '100%',
-            borderRadius: '0px',
+            clipPath: 'inset(0px 0px round 0px)',
             boxShadow: '0 0 0 rgba(14, 27, 18, 0)',
           });
+        }
+        if (scrollVeil) {
+          gsap.set(scrollVeil, { opacity: 0 });
+        }
+        if (horizonRules.length) {
+          gsap.set(horizonRules, { scaleX: 0, opacity: 0, transformOrigin: '50% 50%' });
         }
         if (cardsStage) {
           gsap.set(cardsStage, { autoAlpha: 0 });
@@ -230,7 +243,7 @@ export function HeroSection() {
           scrollTrigger: {
             trigger: stageEl,
             start: 'top top',
-            end: '+=165%',
+            end: '+=155%',
             scrub: 0.65,
             pin: true,
             anticipatePin: 1,
@@ -243,13 +256,14 @@ export function HeroSection() {
           },
         });
 
-        // Step 1: Intro text & bottom cards gracefully fade upward
+        // Step 1: Printed hero headline & CTAs dissolve cleanly upward with subtle scale drift
         if (introLayer) {
           tl.to(
             introLayer,
             {
               autoAlpha: 0,
-              y: -48,
+              y: -52,
+              scale: 0.97,
               ease: 'power2.inOut',
               duration: 0.34,
             },
@@ -257,83 +271,110 @@ export function HeroSection() {
           );
         }
 
-        // Step 2: Lighten dark vignette slightly as video shrinks onto clean light canvas
-        if (scrimLayer) {
-          tl.to(
-            scrimLayer,
-            {
-              opacity: 0.5,
-              ease: 'power2.inOut',
-              duration: 0.45,
-            },
-            0.08
-          );
-        }
-
-        // Step 3: Smoothly shrink centered full-bleed video box into a rounded square card
+        // Step 2: Atmospheric emerald canopy veil + subtle wide panoramic frame trim (never small!)
         if (mediaFrame) {
           tl.to(
             mediaFrame,
             {
-              width: 'clamp(380px, 34vw, 480px)',
-              height: 'clamp(390px, 56vh, 490px)',
-              borderRadius: '32px',
-              boxShadow: '0 24px 64px -16px rgba(14, 27, 18, 0.25)',
+              clipPath: 'inset(16px 20px round 24px)',
               ease: 'power2.inOut',
-              duration: 0.56,
+              duration: 0.48,
             },
-            0.06
+            0.08
           );
         }
 
         if (videoLayer) {
           tl.fromTo(
             videoLayer,
-            { scale: 1.04 },
+            { scale: 1, yPercent: 0 },
             {
-              scale: 1,
+              scale: 1.08,
+              yPercent: -3,
               ease: 'power2.inOut',
-              duration: 0.56,
+              duration: 0.68,
             },
-            0.06
+            0.04
           );
         }
 
-        // Step 4: Reveal authentic GreenCo overlay detail cards over & around the shrunken video
+        if (scrollVeil) {
+          tl.to(
+            scrollVeil,
+            {
+              opacity: 1,
+              ease: 'power2.inOut',
+              duration: 0.46,
+            },
+            0.08
+          );
+        }
+
+        if (horizonRules.length) {
+          tl.to(
+            horizonRules,
+            {
+              scaleX: 1,
+              opacity: 1,
+              stagger: 0.06,
+              duration: 0.42,
+              ease: 'power3.out',
+            },
+            0.26
+          );
+        }
+
+        // Step 3: Reveal telemetry showcase stage + directional left/center/right wing cards
         if (cardsStage) {
           tl.to(
             cardsStage,
             {
               autoAlpha: 1,
-              duration: 0.2,
+              duration: 0.18,
               ease: 'power1.out',
             },
+            0.34
+          );
+        }
+
+        if (showcaseHeader) {
+          tl.fromTo(
+            showcaseHeader,
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out' },
+            0.36
+          );
+        }
+
+        if (centerCards.length) {
+          tl.fromTo(
+            centerCards,
+            { opacity: 0, y: 44, scale: 0.9 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'power3.out' },
+            0.38
+          );
+        }
+
+        if (leftCards.length) {
+          tl.fromTo(
+            leftCards,
+            { opacity: 0, x: -56, y: 14 },
+            { opacity: 1, x: 0, y: 0, stagger: 0.07, duration: 0.42, ease: 'power3.out' },
+            0.4
+          );
+        }
+
+        if (rightCards.length) {
+          tl.fromTo(
+            rightCards,
+            { opacity: 0, x: 56, y: 14 },
+            { opacity: 1, x: 0, y: 0, stagger: 0.07, duration: 0.42, ease: 'power3.out' },
             0.42
           );
         }
 
-        if (overlayCards.length) {
-          tl.fromTo(
-            overlayCards,
-            {
-              opacity: 0,
-              y: 28,
-              scale: 0.92,
-            },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              stagger: 0.06,
-              duration: 0.38,
-              ease: 'power3.out',
-            },
-            0.44
-          );
-        }
-
-        // Slight hold at peak composition before releasing into page sections
-        tl.to({}, { duration: 0.16 });
+        // Hold peak panoramic showcase cleanly before scrolling into Overview sections
+        tl.to({}, { duration: 0.18 });
       }, stageEl);
 
       return () => ctx.revert();
@@ -404,6 +445,29 @@ export function HeroSection() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09150E]/70 via-[#0B1A12]/50 to-[#09150E]/75"
             aria-hidden="true"
           />
+
+          {/* Atmospheric scroll veil & subtle emerald radial spotlight replacing small-box shrink */}
+          <div
+            data-hero-scroll-veil
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                'radial-gradient(ellipse 68% 58% at 50% 50%, rgba(16,83,45,0.28) 0%, rgba(9,26,17,0.72) 55%, rgba(6,19,12,0.88) 100%)',
+            }}
+          />
+
+          {/* Architectural hairline horizon rules drawn symmetrically during scroll */}
+          <div
+            data-hero-horizon-rule
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-[14%] h-px bg-gradient-to-r from-transparent via-[#4ADE80]/35 to-transparent"
+          />
+          <div
+            data-hero-horizon-rule
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 bottom-[10%] h-px bg-gradient-to-r from-transparent via-[#4ADE80]/35 to-transparent"
+          />
         </div>
 
         {/* Initial Full-Bleed Hero Foreground (Fades upward seamlessly on scroll) */}
@@ -425,15 +489,11 @@ export function HeroSection() {
               aria-label={HERO_DATA.headline}
               className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white drop-shadow-sm sm:text-5xl lg:text-[4rem] xl:text-[4.35rem]"
             >
-              <span className="block overflow-hidden pb-[0.06em]">
-                <span data-hero-line className="inline-block will-change-transform">
-                  Transforming Industry.
-                </span>
+              <span aria-hidden="true" className="block pb-[0.06em]">
+                {renderPrintedLine('Transforming Industry.')}
               </span>{' '}
-              <span className="block overflow-hidden pb-[0.08em]">
-                <span data-hero-line className="inline-block text-[#B8FAD6] will-change-transform">
-                  Advancing Sustainability.
-                </span>
+              <span aria-hidden="true" className="block pb-[0.08em]">
+                {renderPrintedLine('Advancing Sustainability.', 'text-[#B8FAD6]')}
               </span>
             </h1>
 
@@ -630,16 +690,25 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Floating Original GreenCo Cards Stage (Desktop scroll-pinned showcase) */}
+        {/* Panoramic Telemetry & Wing Overlay Showcase Stage (Desktop scroll-pinned showcase) */}
         <div
           data-hero-cards
           className="pointer-events-none absolute inset-0 z-30 hidden items-center justify-center lg:flex"
         >
-          <div className="relative h-[74vh] w-full max-w-5xl">
-            {/* 1. Center Radial Score / Adoption Ring overlaid on shrunken video */}
+          <div className="relative h-[78vh] w-full max-w-6xl">
+            {/* Editorial section tag along upper horizon rule */}
             <div
-              data-overlay-card
-              className="pointer-events-auto absolute left-1/2 top-1/2 flex w-60 -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-3xl border border-white/25 bg-[#101D15]/55 px-5 py-6 text-center text-white shadow-2xl backdrop-blur-md"
+              data-hero-showcase-header
+              className="absolute left-1/2 top-[3%] flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-white/20 bg-[#071D12]/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B8FAD6] shadow-lg backdrop-blur-md"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
+              <span>GreenCo National Impact Telemetry</span>
+            </div>
+
+            {/* 1. Center Radial Score / Adoption Ring over expansive forest panorama */}
+            <div
+              data-overlay-card="center"
+              className="pointer-events-auto absolute left-1/2 top-[53%] flex w-64 -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-3xl border border-white/25 bg-[#0C1F15]/68 px-6 py-7 text-center text-white shadow-2xl backdrop-blur-md"
             >
               <span className="text-[11px] font-medium uppercase tracking-wider text-white/80">
                 {HERO_OVERLAY_CARDS.centerScore.eyebrow}
@@ -696,8 +765,8 @@ export function HeroSection() {
 
             {/* 2. Top-Left Footprint Bars Card (Verified greenco.in counts) */}
             <div
-              data-overlay-card
-              className="pointer-events-auto absolute left-6 top-[10%] w-64 rounded-2xl border border-white/25 bg-[#4B5850]/85 p-4 text-white shadow-xl backdrop-blur-md xl:left-12"
+              data-overlay-card="left"
+              className="pointer-events-auto absolute left-6 top-[16%] w-64 rounded-2xl border border-white/25 bg-[#14291E]/75 p-4 text-white shadow-xl backdrop-blur-md xl:left-10"
             >
               <span className="mb-3 block text-[11px] font-semibold uppercase tracking-wider text-white/80">
                 National Footprint
@@ -724,8 +793,8 @@ export function HeroSection() {
 
             {/* 3. Bottom-Left Vision Gauge Card */}
             <div
-              data-overlay-card
-              className="pointer-events-auto absolute bottom-[12%] left-10 w-44 rounded-2xl border border-white/25 bg-[#5D6B62]/85 p-3.5 text-center text-white shadow-lg backdrop-blur-md xl:left-16"
+              data-overlay-card="left"
+              className="pointer-events-auto absolute bottom-[10%] left-10 w-48 rounded-2xl border border-white/25 bg-[#14291E]/75 p-3.5 text-center text-white shadow-lg backdrop-blur-md xl:left-16"
             >
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/80">
                 {HERO_OVERLAY_CARDS.missionMini.label}
@@ -755,8 +824,8 @@ export function HeroSection() {
 
             {/* 4. Top-Right Flagship Certifications Card */}
             <div
-              data-overlay-card
-              className="pointer-events-auto absolute right-6 top-[12%] w-64 rounded-2xl border border-white/25 bg-[#4E5C53]/85 p-4 text-white shadow-xl backdrop-blur-md xl:right-12"
+              data-overlay-card="right"
+              className="pointer-events-auto absolute right-6 top-[16%] w-64 rounded-2xl border border-white/25 bg-[#14291E]/75 p-4 text-white shadow-xl backdrop-blur-md xl:right-10"
             >
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />
@@ -781,8 +850,8 @@ export function HeroSection() {
 
             {/* 5. Middle-Right Institutional Seal Card */}
             <div
-              data-overlay-card
-              className="pointer-events-auto absolute right-14 top-[48%] flex items-center gap-3 rounded-2xl border border-[#166534]/20 bg-white/95 px-4 py-3 text-forest shadow-xl backdrop-blur-md xl:right-24"
+              data-overlay-card="right"
+              className="pointer-events-auto absolute right-14 top-[48%] flex items-center gap-3 rounded-2xl border border-[#166534]/20 bg-white/95 px-4 py-3 text-forest shadow-xl backdrop-blur-md xl:right-20"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#22C55E] bg-[#DCFCE7] text-[10px] font-extrabold tracking-tight text-forest">
                 CII
@@ -798,8 +867,8 @@ export function HeroSection() {
 
             {/* 6. Bottom-Right Financial & RE Savings Card */}
             <div
-              data-overlay-card
-              className="pointer-events-auto absolute bottom-[12%] right-6 flex items-center gap-3 rounded-2xl border border-white/25 bg-[#526057]/85 px-4 py-3 text-white shadow-xl backdrop-blur-md xl:right-14"
+              data-overlay-card="right"
+              className="pointer-events-auto absolute bottom-[10%] right-6 flex items-center gap-3 rounded-2xl border border-white/25 bg-[#14291E]/75 px-4 py-3 text-white shadow-xl backdrop-blur-md xl:right-12"
             >
               <div>
                 <span className="block text-[11px] text-white/80">
@@ -816,17 +885,6 @@ export function HeroSection() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Responsive Metrics Strip & Mobile Card Summary Below Stage */}
-      <div className="border-t border-border bg-white py-10">
-        <Container size="wide">
-          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
-            {HERO_FOOTPRINT_METRICS.map((metric) => (
-              <HeroMetricTile key={metric.label} metric={metric} />
-            ))}
-          </div>
-        </Container>
       </div>
     </section>
   );

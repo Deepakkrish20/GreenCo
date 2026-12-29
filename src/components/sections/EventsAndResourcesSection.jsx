@@ -1,12 +1,23 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, BookOpen, Calendar, ExternalLink } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  ExternalLink,
+  FileText,
+  Film,
+  FolderKanban,
+  GraduationCap,
+  Newspaper,
+} from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
 import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
-import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
@@ -41,11 +52,20 @@ const CHRONOLOGICAL_CALENDAR = [
   },
 ];
 
+const KNOWLEDGE_VOLUME_META = [
+  { icon: FileText, edition: 'Technical Framework • v3', tag: 'Handbooks & Reports' },
+  { icon: FolderKanban, edition: '128 Verified Journeys', tag: 'Plant Case Archive' },
+  { icon: Newspaper, edition: 'Sectoral Briefings', tag: 'Articles & Insights' },
+  { icon: Film, edition: 'Official CII-GreenCo Media', tag: 'Films & Press' },
+  { icon: GraduationCap, edition: 'CII Training Platform', tag: 'Online Modules' },
+];
+
 /**
- * Distinct Chronological Triptych 2026 National Calendar + Horizontal Knowledge Hub Shelf
+ * Distinct Chronological Triptych 2026 National Calendar + Kinetic Expanding Knowledge Deck
  * + Closing Forest Portal CTA Banner.
  */
 export function EventsAndResourcesSection() {
+  const [activeResourceIdx, setActiveResourceIdx] = useState(0);
   return (
     <Section
       id="events-resources"
@@ -234,59 +254,202 @@ export function EventsAndResourcesSection() {
           </div>
         </div>
 
-        {/* Part 2: Architectural Knowledge Hub Horizontal Index Strip */}
+        {/* Part 2: Kinetic Expanding Horizontal Accordion Archive Deck */}
         <Reveal>
-          <div className="space-y-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-8">
+            <div className="flex flex-col justify-between gap-5 border-b border-border pb-6 lg:flex-row lg:items-end">
               <SectionHeading
                 eyebrow="Knowledge Hub"
                 title="Guides & Publications."
                 description="Official GreenCo technical handbooks, annual sustainability reports, and case studies."
               />
-              <Link
-                to={ROUTES.RESOURCES}
-                className="shrink-0 text-xs font-bold uppercase tracking-widest text-primary underline decoration-primary/40 underline-offset-4 hover:text-forest"
-              >
-                Browse All Resources →
-              </Link>
+
+              <div className="flex shrink-0 flex-wrap items-center gap-3">
+                {/* Stepped Navigation Controls + Active Volume Indicator */}
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/15 bg-[#F4F8F5] p-1">
+                  <button
+                    type="button"
+                    aria-label="Previous Publication Volume"
+                    onClick={() =>
+                      setActiveResourceIdx(
+                        (prev) => (prev - 1 + HOME_RESOURCES_LINKS.length) % HOME_RESOURCES_LINKS.length
+                      )
+                    }
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-forest shadow-2xs transition-colors hover:bg-[#14532D] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <span className="px-2.5 font-mono text-[11px] font-bold text-forest tabular-nums">
+                    0{activeResourceIdx + 1} / 0{HOME_RESOURCES_LINKS.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Next Publication Volume"
+                    onClick={() =>
+                      setActiveResourceIdx((prev) => (prev + 1) % HOME_RESOURCES_LINKS.length)
+                    }
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-forest shadow-2xs transition-colors hover:bg-[#14532D] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <Link
+                  to={ROUTES.RESOURCES}
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#14532D] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-fast hover:-translate-y-0.5 hover:bg-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span>Browse All Resources</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-fast group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {/* Interactive 5-Blade Horizontal Expanding Filmstrip Deck */}
+            <div className="flex flex-col gap-3 lg:h-[420px] lg:flex-row lg:items-stretch">
               {HOME_RESOURCES_LINKS.map((resource, idx) => {
-                const tileBody = (
-                  <div className="group wave-hover-card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface-natural p-5 transition-all duration-300 hover:-translate-y-1 hover:border-forest/40 hover:bg-white hover:shadow-md">
-                    <WaveHoverLayer />
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-forest shadow-xs transition-colors group-hover:bg-forest group-hover:text-white">
-                          <BookOpen className="h-4 w-4" aria-hidden="true" />
+                const isActive = idx === activeResourceIdx;
+                const meta = KNOWLEDGE_VOLUME_META[idx] || KNOWLEDGE_VOLUME_META[0];
+                const Icon = meta.icon;
+
+                const bladeInner = (
+                  <div
+                    className={cn(
+                      'relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.75rem] border p-6 transition-all duration-500 ease-out',
+                      isActive
+                        ? 'border-[#166534] bg-white shadow-[0_28px_64px_-22px_rgba(20,83,45,0.22)]'
+                        : 'border-[#14532D]/12 bg-[#F3F8F5] hover:border-[#166534]/40 hover:bg-[#EBF4EE]'
+                    )}
+                  >
+                    {/* Active blade continuous ambient orbital geometry */}
+                    {isActive && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-14 -top-14 h-56 w-56"
+                      >
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+                          className="h-full w-full rounded-full border border-dashed border-[#166534]/20 p-6"
+                        >
+                          <div className="h-full w-full rounded-full border border-[#22C55E]/20" />
+                        </motion.div>
+                      </div>
+                    )}
+
+                    {/* Top Bar: Large Editorial Index + Icon */}
+                    <div className="relative z-10 flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={cn(
+                            'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300',
+                            isActive
+                              ? 'scale-105 border-[#14532D] bg-[#14532D] text-white shadow-sm'
+                              : 'border-[#14532D]/12 bg-white text-forest'
+                          )}
+                        >
+                          <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <span className="font-mono text-[10px] font-bold text-foreground-muted">
-                          0{idx + 1}
-                        </span>
+
+                        {isActive && (
+                          <motion.span
+                            initial={{ opacity: 0, x: -8 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.25, ease: MOTION_EASE.out }}
+                            className="inline-flex rounded-full border border-[#14532D]/15 bg-[#E6F4EC] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-forest"
+                          >
+                            {meta.tag}
+                          </motion.span>
+                        )}
                       </div>
 
-                      <h3 className="mt-4 font-display text-sm font-bold leading-snug text-forest group-hover:text-primary">
-                        {resource.label}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-foreground-secondary">
-                        {resource.description}
-                      </p>
+                      <span
+                        className={cn(
+                          'font-display font-bold tabular-nums transition-all duration-300',
+                          isActive
+                            ? 'text-4xl tracking-tight text-[#14532D]/18 sm:text-5xl'
+                            : 'text-xl text-foreground-muted'
+                        )}
+                      >
+                        0{idx + 1}
+                      </span>
                     </div>
 
-                    <div className="mt-4 flex items-center gap-1 text-[11px] font-semibold text-primary">
-                      <span>{resource.external ? 'Open Portal' : 'Access Guide'}</span>
-                      {resource.external ? (
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                      ) : (
-                        <ArrowRight
-                          className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </div>
+                    {/* Resting Vertical Connector Line (Desktop Unexpanded Blades Only) */}
+                    {!isActive && (
+                      <div className="my-4 hidden flex-1 items-center justify-center lg:flex" aria-hidden="true">
+                        <div className="h-full w-px bg-[#14532D]/12 transition-colors group-hover:bg-[#166534]/35" />
+                      </div>
+                    )}
+
+                    {/* Expanded Animated Content Reveal OR Resting Blade Footer */}
+                    {isActive ? (
+                      <motion.div
+                        key={`expanded-${resource.label}`}
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, ease: MOTION_EASE.out }}
+                        className="relative z-10 mt-6 space-y-5"
+                      >
+                        <div>
+                          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-primary">
+                            {meta.edition}
+                          </p>
+                          <h3 className="mt-1.5 font-display text-2xl font-bold leading-snug tracking-tight text-forest sm:text-[1.65rem]">
+                            {resource.label}
+                          </h3>
+                          <p className="mt-2.5 max-w-md text-sm leading-relaxed text-foreground-secondary">
+                            {resource.description}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center justify-between border-t border-[#14532D]/10 pt-4">
+                          <span className="inline-flex items-center gap-2 rounded-full bg-[#14532D] px-5 py-2.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#166534]">
+                            <span>{resource.external ? 'Open Portal' : 'Access Guide'}</span>
+                            {resource.external ? (
+                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : (
+                              <ArrowRight
+                                className="h-3.5 w-3.5 transition-transform duration-fast group-hover:translate-x-1"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </span>
+                          <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-widest text-foreground-muted sm:inline">
+                            CII-Godrej GBC Archive
+                          </span>
+                        </div>
+                      </motion.div>
+                    ) : (
+                      <div className="relative z-10 mt-4 flex items-end justify-between gap-2 lg:mt-0 lg:flex-col lg:items-start">
+                        <div>
+                          <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
+                            {meta.tag}
+                          </span>
+                          <h3 className="mt-1 font-display text-sm font-bold leading-snug text-forest group-hover:text-primary">
+                            {resource.label}
+                          </h3>
+                        </div>
+
+                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#14532D]/15 bg-white text-forest transition-transform duration-300 group-hover:translate-x-0.5 group-hover:border-[#14532D] group-hover:bg-[#14532D] group-hover:text-white lg:mt-3">
+                          {resource.external ? (
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 );
+
+                const sharedClasses = cn(
+                  'group block min-w-0 rounded-[1.75rem] transition-[flex] duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                  isActive ? 'lg:flex-[3.2]' : 'lg:flex-1'
+                );
+                const sharedStyle = { transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' };
 
                 return resource.external ? (
                   <a
@@ -294,14 +457,43 @@ export function EventsAndResourcesSection() {
                     href={resource.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block h-full"
+                    onMouseEnter={() => setActiveResourceIdx(idx)}
+                    onFocus={() => setActiveResourceIdx(idx)}
+                    style={sharedStyle}
+                    className={sharedClasses}
                   >
-                    {tileBody}
+                    {bladeInner}
                   </a>
                 ) : (
-                  <Link key={resource.label} to={resource.to} className="block h-full">
-                    {tileBody}
+                  <Link
+                    key={resource.label}
+                    to={resource.to}
+                    onMouseEnter={() => setActiveResourceIdx(idx)}
+                    onFocus={() => setActiveResourceIdx(idx)}
+                    style={sharedStyle}
+                    className={sharedClasses}
+                  >
+                    {bladeInner}
                   </Link>
+                );
+              })}
+            </div>
+
+            {/* Bottom Progress Ribbon Indicators */}
+            <div className="flex items-center justify-center gap-2" aria-hidden="true">
+              {HOME_RESOURCES_LINKS.map((resource, idx) => {
+                const isActive = idx === activeResourceIdx;
+                return (
+                  <button
+                    key={resource.label}
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => setActiveResourceIdx(idx)}
+                    className={cn(
+                      'relative h-1.5 rounded-full transition-all duration-300',
+                      isActive ? 'w-10 bg-[#14532D]' : 'w-2.5 bg-[#14532D]/20 hover:bg-[#14532D]/45'
+                    )}
+                  />
                 );
               })}
             </div>
