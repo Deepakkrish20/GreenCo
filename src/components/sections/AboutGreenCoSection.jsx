@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowRight, Compass, Eye, Flag, Target } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Reveal } from '@/components/animations/Reveal';
+import { GoldBrushAccent } from '@/components/shared/GoldBrushAccent';
 import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { Button } from '@/components/ui/Button';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
@@ -181,6 +182,9 @@ export function AboutGreenCoSection() {
         ref={stageRef}
         className="relative overflow-hidden bg-[#143D25] pb-28 pt-16 text-white sm:pb-36 sm:pt-24 lg:pb-44 lg:pt-28"
       >
+        <GoldBrushAccent variant="cornerTopRight" tone="dark" />
+        <GoldBrushAccent variant="dividerRibbon" tone="dark" />
+
         {/* Subtle Parallax Campus Texture Masked into Soft Botanical Sage Canvas */}
         <div
           data-about-bg
@@ -276,10 +280,11 @@ export function AboutGreenCoSection() {
       </div>
 
       {/* Part 2: Floating Elevated Editorial Card Overlapping the Forest Wave Canvas */}
-      <div id="about-pillars" className="relative z-20 -mt-16 pb-20 sm:-mt-24 sm:pb-24">
-        <Container size="wide">
+      <div id="about-pillars" className="relative z-20 -mt-16 overflow-x-clip pb-20 sm:-mt-24 sm:pb-24">
+        <GoldBrushAccent variant="cornerBottomLeft" tone="light" />
+        <Container size="wide" className="relative z-10">
           <Reveal>
-            <div className="overflow-hidden rounded-[2rem] border border-border/80 bg-[#F7F9F5] shadow-[0_32px_80px_-24px_rgba(20,83,45,0.22)]">
+            <div className="overflow-hidden rounded-[2rem] border border-[#C6A464]/35 bg-[#F7F9F5] shadow-[0_32px_80px_-24px_rgba(20,83,45,0.22)]">
               {/* Top Interactive Pillars Spread */}
               <div className="grid grid-cols-1 border-b border-border lg:grid-cols-12">
                 {/* Left Column: Frosted Forest Architectural Pillar Tab Selector */}

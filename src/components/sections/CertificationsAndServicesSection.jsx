@@ -5,6 +5,7 @@ import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
 import { StaggerGroup, StaggerItem } from '@/components/animations/StaggerGroup';
 import { SectionHeading } from '@/components/sections/SectionHeading';
+import { GoldBrushAccent } from '@/components/shared/GoldBrushAccent';
 import { WaveHoverLayer } from '@/components/shared/WaveHoverLayer';
 import { ROUTES } from '@/constants/routes';
 import { CERTIFICATIONS_AND_SERVICES_DATA } from '@/data/home';
@@ -19,8 +20,16 @@ const CERT_ICONS = [Recycle, Droplets, Leaf];
  */
 export function CertificationsAndServicesSection() {
   return (
-    <Section id="certifications-services" surface="white" spacing="lg">
-      <Container size="wide" className="space-y-24">
+    <Section
+      id="certifications-services"
+      surface="white"
+      spacing="lg"
+      className="relative overflow-x-clip border-t border-[#C6A464]/25"
+    >
+      <GoldBrushAccent variant="cornerTopRight" tone="light" />
+      <GoldBrushAccent variant="dividerRibbon" tone="light" />
+
+      <Container size="wide" className="relative z-10 space-y-24">
         {/* Part 1: Redesigned Asymmetric Specialized Recognition + Half-Wave Hover Cards */}
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Sticky Editorial Anchor Column */}

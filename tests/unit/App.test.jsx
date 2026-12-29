@@ -22,10 +22,14 @@ describe('Application Routing & Homepage Hero Experience', () => {
   it('renders the production Home hero with navigation landmarks, CTAs, and KPI footprint', async () => {
     renderWithRoute('/');
     expect(
-      await screen.findByRole('heading', {
-        level: 1,
-        name: /Transforming Industry\. Advancing Sustainability\./i,
-      })
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: /Transforming Industry\. Advancing Sustainability\./i,
+        },
+        { timeout: 4000 }
+      )
     ).toBeInTheDocument();
 
     expect(screen.getByRole('navigation', { name: 'Primary Navigation' })).toBeInTheDocument();

@@ -17,6 +17,7 @@ import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
 import { SectionHeading } from '@/components/sections/SectionHeading';
+import { GoldBrushAccent } from '@/components/shared/GoldBrushAccent';
 import { SmoothScrollContext } from '@/context/scrollContext';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { COLLECTIVE_ACTION_DATA } from '@/data/home';
@@ -303,8 +304,11 @@ export function CollectiveActionSection() {
       surface="natural"
       spacing="default"
       style={{ backgroundColor: '#E9F3EC' }}
-      className="relative flex min-h-screen items-center overflow-hidden border-t border-[#14532D]/10 py-16 lg:py-20"
+      className="relative flex min-h-screen items-center overflow-hidden border-t border-[#C6A464]/35 py-16 lg:py-20"
     >
+      <GoldBrushAccent variant="cornerTopLeft" tone="light" />
+      <GoldBrushAccent variant="cornerBottomRight" tone="light" />
+
       <Container size="wide" className="relative z-10 space-y-8">
         {/* Top Asymmetric Split Editorial Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#14532D]/12 pb-7 lg:flex-row lg:items-end">

@@ -5,6 +5,7 @@ import { ArrowRight, BarChart3, ShieldCheck } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { SectionHeading } from '@/components/sections/SectionHeading';
+import { GoldBrushAccent } from '@/components/shared/GoldBrushAccent';
 import { TextLink } from '@/components/ui/TextLink';
 import { MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
@@ -300,9 +301,12 @@ export function NationalFootprintSection() {
       id="national-footprint"
       surface="natural"
       spacing="lg"
-      className="relative overflow-hidden border-t border-border/60"
+      className="relative overflow-hidden border-t border-[#C6A464]/30"
     >
-      <Container size="wide" className="space-y-16">
+      <GoldBrushAccent variant="sweepTop" tone="light" />
+      <GoldBrushAccent variant="cornerBottomRight" tone="light" />
+
+      <Container size="wide" className="relative z-10 space-y-16">
         {/* Act 1: Transparent Editorial Title + Sovereign Financial Crest */}
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div data-scorecard-curtain className="lg:col-span-7">

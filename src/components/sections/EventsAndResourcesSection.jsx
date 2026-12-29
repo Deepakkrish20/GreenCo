@@ -18,6 +18,7 @@ import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
 import { CTABanner } from '@/components/sections/CTABanner';
 import { SectionHeading } from '@/components/sections/SectionHeading';
+import { GoldBrushAccent } from '@/components/shared/GoldBrushAccent';
 import { EXTERNAL_PORTALS } from '@/constants/navigation';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
@@ -71,9 +72,12 @@ export function EventsAndResourcesSection() {
       id="events-resources"
       surface="white"
       spacing="lg"
-      className="relative overflow-hidden"
+      className="relative overflow-hidden border-t border-[#C6A464]/25"
     >
-      <Container size="wide" className="space-y-20">
+      <GoldBrushAccent variant="cornerTopRight" tone="light" />
+      <GoldBrushAccent variant="cornerBottomLeft" tone="light" />
+
+      <Container size="wide" className="relative z-10 space-y-20">
         {/* Part 1: Chronological Editorial Calendar Triptych */}
         <div>
           <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-end">

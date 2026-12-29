@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
+import { GoldBrushAccent } from '@/components/shared/GoldBrushAccent';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
 import { RATING_FRAMEWORK_DATA } from '@/data/home';
@@ -34,6 +35,9 @@ export function RatingFrameworkSection() {
       spacing="lg"
       className="relative overflow-hidden bg-[#182920] text-[#F6F4EC]"
     >
+      <GoldBrushAccent variant="cornerTopLeft" tone="dark" />
+      <GoldBrushAccent variant="cornerBottomRight" tone="dark" />
+
       {/* Soft warm champagne architectural vignette (no neon cyber glow) */}
       <div
         className="pointer-events-none absolute -right-48 -top-48 h-[32rem] w-[32rem] rounded-full bg-[#C6A464]/10 blur-3xl"

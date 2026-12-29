@@ -6,6 +6,7 @@ import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { Reveal } from '@/components/animations/Reveal';
 import { SectionHeading } from '@/components/sections/SectionHeading';
+import { GoldBrushAccent } from '@/components/shared/GoldBrushAccent';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
@@ -47,8 +48,11 @@ export function RatedCompaniesSection() {
       id="rated-companies"
       surface="mist"
       spacing="lg"
-      className="relative overflow-hidden border-t border-border/60"
+      className="relative overflow-hidden border-t border-[#C6A464]/30"
     >
+      <GoldBrushAccent variant="sweepTop" tone="light" />
+      <GoldBrushAccent variant="cornerBottomLeft" tone="light" />
+
       {/* Oversized Subtle Editorial Watermark */}
       <div
         className="pointer-events-none absolute -right-10 top-8 select-none font-display text-[7rem] font-extrabold tracking-tighter text-forest opacity-5 sm:text-[11rem]"
