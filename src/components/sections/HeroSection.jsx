@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowDown,
@@ -68,12 +68,126 @@ export function HeroSection() {
     return () => window.clearInterval(timer);
   }, [announcements.length]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const stageEl = pinStageRef.current;
     if (!stageEl) return undefined;
 
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
+
+    const buildEntranceTimeline = (stageNode) => {
+      const videoShell = stageNode.querySelector('[data-hero-video-shell]');
+      const apertureRing = stageNode.querySelector('[data-hero-aperture]');
+      const eyebrow = stageNode.querySelector('[data-hero-eyebrow]');
+      const headlineLines = stageNode.querySelectorAll('[data-hero-line]');
+      const enterItems = stageNode.querySelectorAll('[data-hero-enter]');
+      const dockItems = stageNode.querySelectorAll('[data-hero-dock]');
+
+      // Hold background video hidden initially so crisp typography establishes first
+      if (videoShell) {
+        gsap.set(videoShell, { opacity: 0, scale: 1.07, transformOrigin: '50% 50%' });
+      }
+      if (apertureRing) {
+        gsap.set(apertureRing, { opacity: 0.5, scale: 0.88, transformOrigin: '50% 50%' });
+      }
+
+      const introTl = gsap.timeline({ defaults: { force3D: true } });
+
+      // Phase 1: Pure, glitch-free typography reveal over deep forest studio canvas
+      if (eyebrow) {
+        introTl.fromTo(
+          eyebrow,
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity' },
+          0
+        );
+      }
+
+      if (headlineLines.length) {
+        introTl.fromTo(
+          headlineLines,
+          { yPercent: 108 },
+          {
+            yPercent: 0,
+            duration: 0.72,
+            stagger: 0.11,
+            ease: 'power4.out',
+            clearProps: 'transform',
+          },
+          0.06
+        );
+      }
+
+      if (enterItems.length) {
+        introTl.fromTo(
+          enterItems,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0.34
+        );
+      }
+
+      // Phase 2: After text settles, slowly fade and de-zoom real industrial video behind it
+      if (videoShell) {
+        introTl.to(
+          videoShell,
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 1.5,
+            ease: 'power2.inOut',
+            clearProps: 'transform',
+          },
+          0.85
+        );
+      }
+
+      if (apertureRing) {
+        introTl.to(
+          apertureRing,
+          {
+            scale: 1.24,
+            opacity: 0,
+            duration: 1.25,
+            ease: 'power2.out',
+          },
+          0.85
+        );
+      }
+
+      if (dockItems.length) {
+        introTl.fromTo(
+          dockItems,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.58,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          1.12
+        );
+      }
+
+      return introTl;
+    };
+
+    // Mobile & tablet choreography (same text-first -> slow video reveal without ScrollTrigger pin)
+    mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        buildEntranceTimeline(stageEl);
+      }, stageEl);
+      return () => ctx.revert();
+    });
 
     // Desktop scroll-driven pin, shrink, card reveal, and seamless reverse playback
     mm.add(GSAP_MEDIA_QUERIES.desktopMotion, () => {
@@ -84,7 +198,7 @@ export function HeroSection() {
         const introLayer = stageEl.querySelector('[data-hero-intro]');
         const cardsStage = stageEl.querySelector('[data-hero-cards]');
         const overlayCards = stageEl.querySelectorAll('[data-overlay-card]');
-        const introItems = stageEl.querySelectorAll('[data-hero-enter]');
+        const scrollRing = stageEl.querySelector('[data-hero-scroll-ring]');
 
         // Reset initial container geometry before timeline setup
         if (mediaFrame) {
@@ -99,20 +213,16 @@ export function HeroSection() {
           gsap.set(cardsStage, { autoAlpha: 0 });
         }
 
-        // Subtle initial hero load entrance
-        if (introItems.length) {
-          gsap.fromTo(
-            introItems,
-            { y: 24, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.9,
-              stagger: 0.08,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-            }
-          );
+        const introTl = buildEntranceTimeline(stageEl);
+
+        if (scrollRing) {
+          gsap.to(scrollRing, {
+            rotation: 360,
+            duration: 10,
+            repeat: -1,
+            ease: 'none',
+            transformOrigin: '50% 50%',
+          });
         }
 
         // Master bidirectional ScrollTrigger timeline
@@ -125,6 +235,11 @@ export function HeroSection() {
             pin: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (self.progress > 0.015 && introTl.progress() < 1) {
+                introTl.progress(1);
+              }
+            },
           },
         });
 
@@ -238,30 +353,49 @@ export function HeroSection() {
         {/* Centered Shrinking Background Video Container */}
         <div
           data-hero-media-frame
-          className="absolute inset-0 m-auto h-full w-full overflow-hidden bg-[#0E1B12]"
+          className="absolute inset-0 m-auto h-full w-full overflow-hidden bg-[#071D12]"
         >
+          {/* Rich studio botanical backdrop visible during Phase 1 text-first reveal */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                'radial-gradient(ellipse 78% 62% at 50% 42%, rgba(34,197,94,0.16), rgba(16,83,45,0.28) 46%, rgba(6,22,13,0.96) 86%)',
+            }}
+          />
+
+          {/* Subtle optical aperture ring expanding right as the video fades in */}
+          <div
+            data-hero-aperture
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-[44%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#4ADE80]/20 sm:h-[580px] sm:w-[580px]"
+          />
+
           <div data-hero-video-layer className="relative h-full w-full will-change-transform">
-            {reelScenes.map((scene, idx) => {
-              const isActive = idx === activeSceneIdx;
-              return (
-                <video
-                  key={scene.id}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload={idx === 0 ? 'auto' : 'metadata'}
-                  poster={idx === 0 ? HERO_DATA.video.poster : undefined}
-                  aria-label={scene.label}
-                  className={cn(
-                    'absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out',
-                    isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
-                  )}
-                >
-                  <source src={scene.src} type="video/mp4" />
-                </video>
-              );
-            })}
+            <div data-hero-video-shell className="relative h-full w-full will-change-[transform,opacity]">
+              {reelScenes.map((scene, idx) => {
+                const isActive = idx === activeSceneIdx;
+                return (
+                  <video
+                    key={scene.id}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload={idx === 0 ? 'auto' : 'metadata'}
+                    poster={idx === 0 ? HERO_DATA.video.poster : undefined}
+                    aria-label={scene.label}
+                    className={cn(
+                      'absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out',
+                      isActive ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+                    )}
+                  >
+                    <source src={scene.src} type="video/mp4" />
+                  </video>
+                );
+              })}
+            </div>
           </div>
 
           {/* Balanced natural botanical vignette for crisp text contrast over sunlit horizon */}
@@ -280,7 +414,7 @@ export function HeroSection() {
           {/* Centered Main Headline + Dual Pill CTAs */}
           <div className="mx-auto my-auto flex max-w-4xl flex-col items-center text-center">
             <p
-              data-hero-enter
+              data-hero-eyebrow
               className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 px-4 py-1.5 text-xs font-medium tracking-wide text-white/95 backdrop-blur-md"
             >
               <Leaf className="h-3.5 w-3.5 text-[#4ADE80]" aria-hidden="true" />
@@ -288,15 +422,24 @@ export function HeroSection() {
             </p>
 
             <h1
-              data-hero-enter
+              aria-label={HERO_DATA.headline}
               className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white drop-shadow-sm sm:text-5xl lg:text-[4rem] xl:text-[4.35rem]"
             >
-              {HERO_DATA.headline}
+              <span className="block overflow-hidden pb-[0.06em]">
+                <span data-hero-line className="inline-block will-change-transform">
+                  Transforming Industry.
+                </span>
+              </span>{' '}
+              <span className="block overflow-hidden pb-[0.08em]">
+                <span data-hero-line className="inline-block text-[#B8FAD6] will-change-transform">
+                  Advancing Sustainability.
+                </span>
+              </span>
             </h1>
 
             <p
               data-hero-enter
-              className="mt-5 max-w-2xl text-sm font-normal leading-relaxed text-white/90 sm:text-base lg:text-lg"
+              className="mt-4 max-w-2xl text-sm font-normal leading-relaxed text-white/90 sm:text-base lg:text-lg"
             >
               {HERO_DATA.subheadline}
             </p>
@@ -332,12 +475,12 @@ export function HeroSection() {
           </div>
 
           {/* Bottom Row: Video Card + Scroll Ring + Official 2026 Events Switcher */}
-          <div
-            data-hero-enter
-            className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end"
-          >
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
             {/* Bottom-left Interactive 4-Frame Reel Widget + Video Archive Link */}
-            <div className="hidden items-center gap-3 rounded-xl border border-white/25 bg-black/50 p-2.5 pr-4 text-left backdrop-blur-md md:inline-flex">
+            <div
+              data-hero-dock
+              className="hidden items-center gap-3 rounded-xl border border-white/25 bg-black/50 p-2.5 pr-4 text-left backdrop-blur-md md:inline-flex"
+            >
               <Link
                 to={HERO_DATA.video.href}
                 aria-label="Open GreenCo Video Archive"
@@ -394,12 +537,20 @@ export function HeroSection() {
             </div>
 
             {/* Center Circular Scroll Ring */}
-            <div
-              className="hidden flex-col items-center gap-1.5 text-white/80 lg:flex"
-              aria-hidden="true"
+            <button
+              type="button"
+              data-hero-dock
+              onClick={() => window.scrollTo({ top: window.innerHeight * 0.92, behavior: 'smooth' })}
+              aria-label="Scroll to GreenCo Overview"
+              className="group hidden cursor-pointer flex-col items-center gap-1.5 text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80] lg:flex"
             >
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/25 backdrop-blur-sm">
-                <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full -rotate-90">
+              <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/25 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                <svg
+                  data-hero-scroll-ring
+                  viewBox="0 0 48 48"
+                  className="absolute inset-0 h-full w-full -rotate-90"
+                  aria-hidden="true"
+                >
                   <circle
                     cx="24"
                     cy="24"
@@ -411,15 +562,18 @@ export function HeroSection() {
                     strokeLinecap="round"
                   />
                 </svg>
-                <ArrowDown className="h-4 w-4 animate-bounce text-white" />
+                <ArrowDown className="h-4 w-4 text-white transition-transform duration-300 group-hover:translate-y-0.5" />
               </div>
               <span className="text-[10px] font-medium uppercase tracking-widest text-white/75">
                 Scroll
               </span>
-            </div>
+            </button>
 
             {/* Bottom-right Official 2026 Events Card */}
-            <div className="w-full max-w-xs rounded-xl border border-black/10 bg-white/95 p-3.5 text-left text-foreground shadow-xl backdrop-blur-md">
+            <div
+              data-hero-dock
+              className="w-full max-w-xs rounded-xl border border-black/10 bg-white/95 p-3.5 text-left text-foreground shadow-xl backdrop-blur-md"
+            >
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary">
