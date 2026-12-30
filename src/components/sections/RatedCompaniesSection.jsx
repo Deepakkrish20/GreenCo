@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { MOTION_DURATION, MOTION_EASE } from '@/constants/motion';
 import { ROUTES } from '@/constants/routes';
-import { RECENT_RATED_COMPANIES } from '@/data/home';
+import { INDUSTRY_LEADERS_META, RECENT_RATED_COMPANIES } from '@/data/home';
 import { cn } from '@/utils/cn';
 
 const TIER_FILTERS = ['All', 'Platinum+', 'Platinum', 'Gold & Silver'];
@@ -66,9 +66,9 @@ export function RatedCompaniesSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="Success Stories & Rated Leaders"
-              title="Recent GreenCo Rated Companies."
-              description="Verified outcomes and leading Indian manufacturing plants certified under CII-GreenCo environmental standards."
+              eyebrow={INDUSTRY_LEADERS_META.eyebrow}
+              title={INDUSTRY_LEADERS_META.title}
+              description={INDUSTRY_LEADERS_META.description}
             />
           </Reveal>
 
@@ -272,29 +272,49 @@ export function RatedCompaniesSection() {
           </div>
         </div>
 
-        {/* Sleek Bottom Strip + Full Directory Action */}
-        <Reveal delay={0.1} className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-foreground-secondary">
-            <span className="inline-flex h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-            <span>
-              Interactive preview across all {RECENT_RATED_COMPANIES.length} featured CII-GreenCo
-              showcase units.
-            </span>
-          </div>
+        {/* Collaborative Field Walkthrough Feature Strip + Full Directory Action */}
+        <Reveal delay={0.1}>
+          <div className="flex flex-col justify-between gap-5 rounded-3xl border border-[#C6A464]/35 bg-white/90 p-5 shadow-xs backdrop-blur-sm lg:flex-row lg:items-center">
+            <div className="flex items-center gap-4">
+              <div className="h-16 w-28 shrink-0 overflow-hidden rounded-2xl border border-[#C6A464]/30 shadow-xs sm:h-20 sm:w-36">
+                <img
+                  src={INDUSTRY_LEADERS_META.walkthroughVisual.src}
+                  alt={INDUSTRY_LEADERS_META.walkthroughVisual.alt}
+                  width={144}
+                  height={80}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <div>
+                <span className="inline-block rounded-full bg-[#E9F3EC] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-forest">
+                  {INDUSTRY_LEADERS_META.walkthroughVisual.tag}
+                </span>
+                <p className="mt-1 font-display text-sm font-bold text-forest sm:text-base">
+                  {INDUSTRY_LEADERS_META.walkthroughVisual.caption}
+                </p>
+                <p className="text-xs text-foreground-secondary">
+                  Previewing {RECENT_RATED_COMPANIES.length} benchmarked multi-sector facilities
+                  across India.
+                </p>
+              </div>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button asChild variant="outline" size="lg" className="rounded-full bg-white">
-              <Link to={ROUTES.IMPACT_SUCCESS_STORIES}>
-                Explore Case Studies
-                <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" className="rounded-full">
-              <Link to={ROUTES.COMPANIES}>
-                View All Rated Companies
-                <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild variant="outline" size="lg" className="rounded-full bg-white">
+                <Link to={ROUTES.IMPACT_SUCCESS_STORIES}>
+                  Explore Case Studies
+                  <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" className="rounded-full">
+                <Link to={ROUTES.COMPANIES}>
+                  View Rated Directory
+                  <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </Reveal>
       </Container>

@@ -389,33 +389,44 @@ export function AboutGreenCoSection() {
                     </AnimatePresence>
                   </div>
 
-                  {/* Embedded Facility Horizon Strip */}
+                  {/* Embedded Whole-GreenCo Institutional Showcase & Layered Photo Stack */}
                   <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
-                    <div className="flex items-center gap-3.5">
-                      <img
-                        src={ABOUT_GREENCO_DATA.image.src}
-                        alt={ABOUT_GREENCO_DATA.image.alt}
-                        width={80}
-                        height={48}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-12 w-20 rounded-xl border border-border object-cover shadow-xs"
-                      />
+                    <div className="group/photos flex items-center gap-4">
+                      <div className="relative flex h-14 w-28 shrink-0 items-center">
+                        <img
+                          src={ABOUT_GREENCO_DATA.showcaseVisuals[1].src}
+                          alt={ABOUT_GREENCO_DATA.showcaseVisuals[1].alt}
+                          width={72}
+                          height={48}
+                          loading="lazy"
+                          decoding="async"
+                          className="absolute left-0 top-1.5 h-11 w-16 -rotate-6 rounded-xl border-2 border-white object-cover shadow-sm transition-transform duration-300 group-hover/photos:-translate-x-1 group-hover/photos:-rotate-10"
+                        />
+                        <img
+                          src={ABOUT_GREENCO_DATA.showcaseVisuals[0].src}
+                          alt={ABOUT_GREENCO_DATA.showcaseVisuals[0].alt}
+                          width={84}
+                          height={52}
+                          loading="lazy"
+                          decoding="async"
+                          className="relative z-10 ml-7 h-13 w-20 rounded-xl border-2 border-[#C6A464]/50 bg-white object-cover shadow-md transition-transform duration-300 group-hover/photos:translate-x-1 group-hover/photos:scale-105"
+                        />
+                      </div>
                       <div>
                         <span className="block text-xs font-bold text-forest">
-                          Voluntary Facility-Level Assessment
+                          CII–Godrej GBC Ecosystem
                         </span>
                         <span className="block text-xs text-foreground-secondary">
-                          Bridging manufacturing & service sector decarbonization
+                          Advisory, decarbonization, circularity & voluntary benchmarks
                         </span>
                       </div>
                     </div>
 
                     <Link
-                      to={ROUTES.RATING}
+                      to={ROUTES.ABOUT}
                       className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-forest"
                     >
-                      <span>View 1,000-pt System</span>
+                      <span>Explore CII GreenCo</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>

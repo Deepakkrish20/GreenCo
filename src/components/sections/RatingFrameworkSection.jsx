@@ -65,20 +65,20 @@ export function RatingFrameworkSection() {
 
           <Reveal delay={0.08} className="flex flex-wrap items-center gap-3">
             <Link
-              to={`${ROUTES.RATING}#process`}
+              to={ROUTES.SOLUTIONS}
               className="group inline-flex items-center gap-2 rounded-full bg-[#F6F4EC] px-6 py-3 text-sm font-semibold text-[#143A24] shadow-md transition-all duration-fast hover:-translate-y-0.5 hover:bg-[#E8E4D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D3B67A]"
             >
-              <span>View Assessment Process</span>
+              <span>Explore Advisory & Solutions</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-fast group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>
             <Link
-              to={`${ROUTES.RATING}#scorecard`}
+              to={`${ROUTES.RATING}#process`}
               className="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-[#FAF8F2] transition-colors duration-fast hover:border-[#D3B67A]/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D3B67A]"
             >
-              Key Benefits
+              View 1,000-Pt Rating Process
             </Link>
           </Reveal>
         </div>

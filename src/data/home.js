@@ -9,7 +9,7 @@ export const HERO_DATA = {
   eyebrow: 'CII GreenCo Council • Measure • Improve • Transform',
   headline: 'Transforming Industry. Advancing Sustainability.',
   subheadline:
-    'Making Indian industry greener, smarter and more competitive through the flagship CII GreenCo Rating, life-cycle advisory, and collective sustainability leadership.',
+    'Making Indian industry greener, smarter and more competitive through CII–Godrej GBC advisory, decarbonization pathways, circularity coalitions, regional forums, and flagship green benchmarks.',
   primaryCta: {
     label: 'Apply for GreenCo Rating',
     href: EXTERNAL_PORTALS.PORTAL_LOGIN,
@@ -22,7 +22,7 @@ export const HERO_DATA = {
   video: {
     src: '/media/greenco-hero.mp4',
     poster: '/images/hero-sustainable-facility.jpg',
-    title: 'GreenCo Rating System Overview',
+    title: 'CII GreenCo Sustainability Ecosystem Overview',
     href: `${ROUTES.RESOURCES}#videos`,
     reel: [
       {
@@ -80,28 +80,28 @@ export const HERO_DATA = {
 
 export const HERO_OVERLAY_CARDS = {
   centerScore: {
-    eyebrow: 'National Adoption',
-    value: '1,000+',
-    unit: 'Rated Units',
-    sublabel: '1,500+ Companies Working on GreenCo',
+    eyebrow: 'National Ecosystem',
+    value: '1,500+',
+    unit: 'Engaged Units',
+    sublabel: '1,500+ Companies Advancing GreenCo',
   },
   footprintBars: [
-    { label: 'Working Units', value: '1,500+', barWidth: '94%', tone: 'bg-emerald-400' },
-    { label: 'Rated Companies', value: '1,000+', barWidth: '82%', tone: 'bg-emerald-400' },
-    { label: 'SMEs Working', value: '150', barWidth: '58%', tone: 'bg-amber-300' },
-    { label: 'Rated SMEs', value: '120', barWidth: '50%', tone: 'bg-emerald-300' },
+    { label: 'Engaged Units', value: '1,500+', barWidth: '94%', tone: 'bg-emerald-400' },
+    { label: 'Rated Leaders', value: '1,000+', barWidth: '82%', tone: 'bg-emerald-400' },
+    { label: 'SMEs Engaged', value: '150', barWidth: '58%', tone: 'bg-amber-300' },
+    { label: 'Certified SMEs', value: '120', barWidth: '50%', tone: 'bg-emerald-300' },
     { label: 'Railway Units', value: '102', barWidth: '46%', tone: 'bg-lime-300' },
-    { label: 'GreenCo Forums', value: '12', barWidth: '34%', tone: 'bg-teal-300' },
+    { label: 'City Forums', value: '12', barWidth: '34%', tone: 'bg-teal-300' },
   ],
   certifications: {
-    title: 'Our Certifications',
-    status: '3 Specialized Standards Active',
+    title: 'Transformation Focus',
+    status: '3 Core Pathways Active',
     items: ['Zero Waste to Landfill', 'Water Neutrality', 'Net Zero Operational Carbon'],
   },
   benchmarkBadge: {
-    label: 'Rating Tiers',
+    label: 'CII-GreenCo Standard',
     value: 'Platinum+',
-    subtitle: 'Bronze to Platinum+ • Voluntary Life-Cycle Standard',
+    subtitle: 'Flagship Life-Cycle Benchmark • Bronze to Platinum+',
   },
   savingsCallout: {
     label: 'Monetary Savings',
@@ -110,7 +110,7 @@ export const HERO_OVERLAY_CARDS = {
   },
   missionMini: {
     label: 'CII-Godrej GBC',
-    value: 'Since 2011',
+    value: 'Hyderabad CoE',
   },
 };
 
@@ -143,13 +143,13 @@ export const HERO_FOOTPRINT_METRICS = [
 ];
 
 /**
- * About GreenCo narrative, pillars, and verified adoption metrics from index.php.
+ * About CII GreenCo institutional narrative, pillars, and ecosystem metrics from greenco.in.
  */
 export const ABOUT_GREENCO_DATA = {
-  eyebrow: 'Discover GreenCo',
-  title: 'A Pioneering Standard Built With Indian Industry.',
+  eyebrow: 'Discover CII GreenCo',
+  title: 'Advancing India’s Industrial Green Transition.',
   description:
-    'Launched in 2011 by CII-Godrej Green Business Centre, the CII GreenCo Rating System was developed as a voluntary standard through extensive stakeholder consultation with industry leaders, policymakers, and environmental experts—going beyond regulatory compliance toward continual life-cycle excellence.',
+    'Steered by CII–Sohrabji Godrej Green Business Centre (Hyderabad), GreenCo unites manufacturing leaders, service enterprises, policymakers, and domain specialists beyond regulatory compliance—driving life-cycle resource efficiency, net-zero carbon pathways, and circular growth.',
   pillars: [
     {
       key: 'purpose',
@@ -159,20 +159,20 @@ export const ABOUT_GREENCO_DATA = {
     {
       key: 'vision',
       label: 'Vision',
-      text: "GreenCo rating system aspires to be Indian industry's benchmark for environmental performance.",
+      text: 'Position Indian industry as a global benchmark for ecological stewardship, circular growth, and climate competitiveness.',
     },
     {
       key: 'mission',
       label: 'Mission',
-      text: 'Help Indian industry make a substantial improvement in environmental performance, saving both natural and financial resources.',
+      text: 'Help Indian industry achieve substantial, measurable environmental performance—conserving both natural resources and financial capital.',
     },
     {
       key: 'strategy',
       label: 'Strategy',
       points: [
-        'Create a GreenCo movement across the country.',
-        'Build widespread awareness on green practices in Indian industry.',
-        'Partner with enterprises across diverse manufacturing and service sectors.',
+        'Build a nationwide industrial green movement spanning SMEs, large enterprises, railways, and PSUs.',
+        'Accelerate decarbonization, technical advisory, green supply chains, and regional city forums.',
+        'Champion voluntary life-cycle leadership and clean technology adoption across sectors.',
       ],
     },
   ],
@@ -180,27 +180,40 @@ export const ABOUT_GREENCO_DATA = {
     src: '/images/hero-sustainable-facility.jpg',
     alt: 'Aerial view of CII-GreenCo benchmark green manufacturing and renewable energy facility',
   },
+  showcaseVisuals: [
+    {
+      src: '/images/industry-collaboration-walkthrough.jpg',
+      alt: 'Indian sustainability engineers inspecting clean-tech plant telemetry along factory walkway',
+      caption: 'Shop-Floor Advisory & Audits',
+    },
+    {
+      src: '/images/ecological-forest-canopy.jpg',
+      alt: 'Protected native green canopy surrounding sustainable industrial operations',
+      caption: 'Ecology & Biodiversity',
+    },
+  ],
   adoptionGrid: [
-    { value: 1500, suffix: '+', label: 'Companies Working on GreenCo Ratings' },
-    { value: 1000, suffix: '+', label: 'GreenCo Rated Companies' },
-    { value: 102, suffix: '', label: 'Railway Units Certified' },
-    { value: 12, suffix: '', label: 'Active GreenCo Forums' },
-    { value: 16, suffix: '', label: 'Forum Participating Companies' },
-    { value: 5136, prefix: '₹', suffix: ' Cr', label: 'Savings by GreenCo Companies' },
-    { value: 150, suffix: '', label: 'SMEs Working on Rating' },
-    { value: 120, suffix: '', label: 'GreenCo Rated SMEs' },
-    { value: 35, prefix: '₹', suffix: 'M / yr', label: 'Annual Savings by GreenCo SMEs' },
+    { value: 1500, suffix: '+', label: 'Enterprises Engaged Across India' },
+    { value: 1000, suffix: '+', label: 'Certified GreenCo Campuses' },
+    { value: 102, suffix: '', label: 'Indian Railway Units Transformed' },
+    { value: 12, suffix: '', label: 'City-Level GreenCo Forums' },
+    { value: 16, suffix: '', label: 'Participating Firms Per Chapter' },
+    { value: 5136, prefix: '₹', suffix: ' Cr', label: 'Cumulative Resource Savings' },
+    { value: 150, suffix: '', label: 'MSMEs in Sustainability Transition' },
+    { value: 120, suffix: '', label: 'MSMEs Achieving Green Benchmarks' },
+    { value: 35, prefix: '₹', suffix: 'M / yr', label: 'Annual Cost Savings for MSMEs' },
   ],
 };
 
 /**
- * Official 1,000-point rating matrix and tier hierarchy from aboutgreencorating.php.
+ * Nine core sustainability domains driving whole-enterprise ecological excellence
+ * alongside the flagship voluntary 1,000-point benchmark.
  */
 export const RATING_FRAMEWORK_DATA = {
-  eyebrow: 'Rating Framework',
-  title: '1,000-Point Holistic Performance Evaluation.',
+  eyebrow: 'Core Sustainability Scope',
+  title: 'Nine Ecological Domains Guiding Industry.',
   description:
-    'Applicable to both manufacturing plants and service facilities (minimum 3 years in operation, 2 years for new units), valid for 3 years from award and completed within a 6-month cycle.',
+    'GreenCo empowers factories, infrastructure networks, and service campuses to measure and transform performance across nine life-cycle areas—anchored by a voluntary 1,000-point benchmark framework over a 6-month cycle.',
   levels: [
     { tier: 'Platinum+', note: 'Highest distinction for industry leaders' },
     { tier: 'Platinum', note: 'Benchmark holistic performance' },
@@ -411,26 +424,32 @@ export const NATIONAL_SCORECARD_DATA = {
  * Verified specialized certifications & technical services from index.php lines 682–785.
  */
 export const CERTIFICATIONS_AND_SERVICES_DATA = {
-  certificationsEyebrow: 'Specialized Recognition',
-  certificationsTitle: 'Targeted Sustainability Certifications.',
+  certificationsEyebrow: 'Focused Transformation Pathways',
+  certificationsTitle: 'Circularity, Water Positivity & Operational Net Zero.',
   certifications: [
     {
       tier: 'Zero Waste',
-      title: 'CII GreenCo Zero Waste to Landfill Certification',
+      title: 'Zero Waste to Landfill & Material Circularity',
       description:
-        'Independent verification recognizing industrial sites achieving near-total waste diversion from landfill through circular recovery and reuse.',
+        'Independent verification and advisory enabling industrial sites to achieve near-total landfill diversion through closed-loop recovery and reuse.',
+      to: ROUTES.SOLUTIONS_WATER_WASTE,
+      image: '/images/clean-industrial-plant.jpg',
     },
     {
       tier: 'Water Stewardship',
-      title: 'CII GreenCo Water Neutrality Certification',
+      title: 'Water Neutrality & Smart Watershed Practice',
       description:
-        'Validates watershed stewardship, closed-loop recycling, and balanced water positive operations across industrial campuses.',
+        'Validates watershed stewardship, closed-loop recycling, zero liquid discharge (ZLD), and water-positive operations across industrial campuses.',
+      to: ROUTES.SOLUTIONS_WATER_WASTE,
+      image: '/images/ecological-forest-canopy.jpg',
     },
     {
       tier: 'Decarbonization',
-      title: 'CII GreenCo Net Zero Operational Carbon Certification',
+      title: 'Operational Net Zero & Clean Power Transition',
       description:
-        'Recognizes verified deep decarbonization pathways across Scope 1 and Scope 2 operational emissions and clean power transition.',
+        'Accelerates verified deep decarbonization across Scope 1 and Scope 2 operational emissions and industrial renewable power integration.',
+      to: ROUTES.SOLUTIONS_NET_ZERO,
+      image: '/images/zero-carbon-wind.jpg',
     },
   ],
   servicesEyebrow: 'Advisory & Technical Services',
@@ -474,6 +493,19 @@ export const CERTIFICATIONS_AND_SERVICES_DATA = {
         'Physical and transition climate risk modeling across manufacturing plants and supply chains.',
     },
   ],
+};
+
+export const INDUSTRY_LEADERS_META = {
+  eyebrow: 'Sectoral Transformation Stories',
+  title: 'Industry Pioneers Advancing Sustainability.',
+  description:
+    'Manufacturing plants, engineering centers, and industrial campuses collaborating with CII-GreenCo across automotive, steel, energy, pharmaceuticals, and paperboards.',
+  walkthroughVisual: {
+    src: '/images/industry-collaboration-walkthrough.jpg',
+    alt: 'Sustainability engineers and executives inspecting plant clean-tech performance telemetry',
+    tag: 'Shop-Floor Benchmarking',
+    caption: 'Cross-Industry Replication Across 1,000+ Campuses',
+  },
 };
 
 /**

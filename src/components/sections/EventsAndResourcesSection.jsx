@@ -509,8 +509,8 @@ export function EventsAndResourcesSection() {
           <CTABanner
             variant="forest"
             eyebrow="Measure • Improve • Transform"
-            title="Ready to make your facility greener, smarter and more competitive?"
-            description="Submit your plant assessment via the CII GreenCo Portal or schedule a direct technical consultation with CII-Godrej GBC engineers."
+            title="Ready to make your organization greener, smarter and more competitive?"
+            description="Partner with CII–Godrej GBC engineers for technical advisory, net-zero decarbonization roadmaps, sector coalitions, regional forums, or voluntary GreenCo Rating assessments."
             primaryAction={{
               label: 'Apply for GreenCo Rating',
               href: EXTERNAL_PORTALS.PORTAL_LOGIN,

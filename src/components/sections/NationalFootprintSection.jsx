@@ -330,8 +330,8 @@ export function NationalFootprintSection() {
                 {NATIONAL_SCORECARD_DATA.highlightMetric.value}
               </div>
               <div className="mt-2">
-                <TextLink to={`${ROUTES.RATING}#scorecard`} showArrow>
-                  View Detailed Scorecard
+                <TextLink to={ROUTES.IMPACT} showArrow>
+                  Explore Impact Dashboard
                 </TextLink>
               </div>
             </div>

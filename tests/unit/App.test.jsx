@@ -43,20 +43,20 @@ describe('Application Routing & Homepage Hero Experience', () => {
 
     expect(screen.getAllByAltText('Confederation of Indian Industry')).toHaveLength(2);
     expect(screen.getAllByAltText('GreenCo')).toHaveLength(2);
-    expect(screen.getByText(/1,500\+ Companies Working on GreenCo/i)).toBeInTheDocument();
+    expect(screen.getByText(/1,500\+ Companies Advancing GreenCo/i)).toBeInTheDocument();
     expect(screen.getAllByText(/CII GreenCo Summit 2026/i).length).toBeGreaterThan(0);
 
-    // Module 02 homepage sections
+    // Module 02 homepage sections (Whole-GreenCo aligned headings)
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /A Pioneering Standard Built With Indian Industry\./i,
+        name: /Advancing India’s Industrial Green Transition\./i,
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /1,000-Point Holistic Performance Evaluation\./i,
+        name: /Nine Ecological Domains Guiding Industry\./i,
       })
     ).toBeInTheDocument();
     expect(
@@ -68,7 +68,7 @@ describe('Application Routing & Homepage Hero Experience', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /Targeted Sustainability Certifications\./i,
+        name: /Circularity, Water Positivity & Operational Net Zero\./i,
       })
     ).toBeInTheDocument();
     expect(
@@ -80,7 +80,7 @@ describe('Application Routing & Homepage Hero Experience', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /Recent GreenCo Rated Companies\./i,
+        name: /Industry Pioneers Advancing Sustainability\./i,
       })
     ).toBeInTheDocument();
 

@@ -38,21 +38,50 @@ export function CertificationsAndServicesSection() {
               <SectionHeading
                 eyebrow={CERTIFICATIONS_AND_SERVICES_DATA.certificationsEyebrow}
                 title={CERTIFICATIONS_AND_SERVICES_DATA.certificationsTitle}
-                description="Standalone, facility-level verification pathways recognizing deep breakthroughs in circularity, water positivity, and operational net zero."
+                description="Targeted industrial transformation pathways spanning zero-waste circularity, net-positive water stewardship, and deep operational decarbonization."
               />
             </Reveal>
 
             <Reveal delay={0.08}>
               <div className="space-y-4 border-t border-border pt-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                  Hover cards to inspect pathway focus
-                </p>
+                {/* Architectural Twin-Frame Photo Vignette */}
+                <div className="overflow-hidden rounded-2xl border border-[#C6A464]/35 bg-[#F4F8F5] p-2.5 shadow-xs">
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="overflow-hidden rounded-xl">
+                      <img
+                        src="/images/clean-industrial-plant.jpg"
+                        alt="Clean industrial efficiency plant infrastructure"
+                        width={240}
+                        height={135}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-24 w-full object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    </div>
+                    <div className="overflow-hidden rounded-xl">
+                      <img
+                        src="/images/zero-carbon-wind.jpg"
+                        alt="Zero-carbon wind turbines generating clean industrial power"
+                        width={240}
+                        height={135}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-24 w-full object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between px-1 text-[11px] font-semibold text-forest">
+                    <span>Industrial Field Impact</span>
+                    <span className="font-mono text-primary">RE • ZLD • Circular</span>
+                  </div>
+                </div>
+
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    to={ROUTES.RATING}
+                    to={ROUTES.SOLUTIONS}
                     className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold text-white transition-all duration-fast hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span>Explore Rating Criteria</span>
+                    <span>Explore Solutions &amp; Pathways</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -69,7 +98,7 @@ export function CertificationsAndServicesSection() {
               return (
                 <Reveal key={cert.title} delay={idx * 0.06}>
                   <Link
-                    to={`${ROUTES.RATING}#certifications`}
+                    to={cert.to || `${ROUTES.RATING}#certifications`}
                     data-cert-wave-card
                     className="group relative block overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#14532D]/40 hover:shadow-[0_24px_55px_-22px_rgba(20,83,45,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
@@ -100,8 +129,8 @@ export function CertificationsAndServicesSection() {
 
                     {/* Split Card Content: Upper 50% crisp White / Lower 50% transitions smoothly over green wave */}
                     <div className="relative z-10 flex flex-col">
-                      {/* Upper ~50% Zone (Always clean white backdrop + dark ink) */}
-                      <div className="flex flex-wrap items-center justify-between gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-7">
+                      {/* Upper ~50% Zone (Always clean white backdrop + dark ink + inset photo vignette) */}
+                      <div className="flex items-center justify-between gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-7">
                         <div className="flex items-center gap-4">
                           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-surface-mist text-forest transition-transform duration-300 group-hover:scale-105">
                             <Icon className="h-5 w-5" aria-hidden="true" />
@@ -120,6 +149,20 @@ export function CertificationsAndServicesSection() {
                             </h3>
                           </div>
                         </div>
+
+                        {cert.image && (
+                          <div className="hidden h-16 w-28 shrink-0 overflow-hidden rounded-2xl border border-[#C6A464]/35 bg-surface-natural shadow-xs sm:block">
+                            <img
+                              src={cert.image}
+                              alt={cert.title}
+                              width={112}
+                              height={64}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            />
+                          </div>
+                        )}
                       </div>
 
                       {/* Lower ~50% Wave Zone (Transitions to crisp ivory text over the rising forest green wave) */}
@@ -129,7 +172,7 @@ export function CertificationsAndServicesSection() {
                         </p>
 
                         <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-forest/20 bg-surface-natural px-4 py-2 text-xs font-semibold text-forest transition-all duration-500 group-hover:border-white/30 group-hover:bg-white group-hover:text-forest group-focus-visible:bg-white sm:self-end">
-                          <span>Explore Certification</span>
+                          <span>Explore Pathway</span>
                           <ArrowRight
                             className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
                             aria-hidden="true"
